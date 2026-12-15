@@ -14,6 +14,38 @@ title: "最新アップデート・差分アーカイブ一覧"
   
     <div class="index-card">
       <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031727-4278903563289240.html">Hotfix 1.0.31 アチーブメント修正とメモリリーク対策</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 03:17</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031533-9643473055319888.html">Ver.1.1.33404 アクション・ボス挙動修正パッチノート</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 03:15</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031513-5672270074282024.html">バージョン1.3.1.2 安定性・パフォーマンスパッチ分析</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 03:15</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031504-7448731263500640.html">Stardew Valley v1.6.15パッチ：伝説の魚の池が上方修正、UIとクラッシュの修正まとめ</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 03:15</div>
+    </div>
+
+    <div class="index-card">
+      <div>
         <span class="badge badge-oss">🛠️ OSS / INFRA</span>
         <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-025851-455229168v400rc2.html">Immich v4.0.0-rc.2 リリースノートと破壊的変更情報</a></h3>
       </div>
