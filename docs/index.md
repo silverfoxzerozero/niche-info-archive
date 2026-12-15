@@ -15,6 +15,38 @@ title: "最新アップデート・差分アーカイブ一覧"
     <div class="index-card">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062921-4278837121319113.html">パッチ1.0.30 アップデート解析と実益データ</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 06:29</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062907-2984919765420776.html">ShapeHero Factory タワーディフェンスフェス関連アップデート情報</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 06:29</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062846-7524138834723321.html">Hollow Knight: Silksong - Sea of Sorrow配信開始</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 06:28</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062804-9775938650505290.html">CK バージョン1.3.1.1 ホットフィックス解析</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 06:28</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
         <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031727-4278903563289240.html">Hotfix 1.0.31 アチーブメント修正とメモリリーク対策</a></h3>
       </div>
       <div class="index-date">2026-12-16 03:17</div>
