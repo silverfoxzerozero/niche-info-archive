@@ -38,7 +38,6 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
   <button class="filter-btn" data-cat="GAME">🎮 ゲームアプデ</button>
   <button class="filter-btn" data-cat="OSS">🛠️ OSS・インフラ</button>
   <button class="filter-btn" data-cat="BOOKMARK">★ しおり済み</button>
-  <button type="button" id="randomArticleBtn" class="filter-btn random-pick-btn">🎲 気まぐれ書庫めくり</button>
 </div>
 
 <input type="text" id="searchInput" class="search-input" placeholder="🔍 作品名・ツール名・キーワードで絞り込み（例: Stardew, Valheim, Docker, Immich）">
