@@ -34,7 +34,8 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ro
 #reading-progress { position: fixed; top: 0; left: 0; width: 0%; height: 2px; background: linear-gradient(90deg, var(--amber), #fbbf24); z-index: 9999; pointer-events: none; transition: width 0.08s linear; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1, h2, h3, .badge, .impact-pill, .filter-btn, .btn-cta, .nav-x-pill, .bookmark-toggle-btn, .quick-jump-bar a, .site-logo, .target-title { word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, .index-card h3 a { word-break: normal; overflow-wrap: break-word; }
+.badge, .impact-pill, .filter-btn, .nav-x-pill, .site-logo { white-space: nowrap; }
 .site-nav { background: rgba(8, 12, 22, 0.88); border-bottom: 1px solid var(--border); padding: 14px 20px 10px; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
 .nav-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .site-logo, .site-logo-title, .nav-links > a, .nav-x-pill { white-space: nowrap; flex-shrink: 0; }
@@ -267,7 +268,7 @@ if (relPage === 'index.html') relPage = '';
 
 (function enhanceLangSwitcher() {
   function detectLinkLang(el) {
-    const dl = (el.getAttribute('data-lang') || el.getAttribute('hreflang') || '').toLowerCase();
+    const dl = (el.getAttribute('data-lang') || el.getAttribute('hreflang') || '').toLowerCase().trim();
     if (dl === 'ja' || LANGS.includes(dl)) return dl;
     const href = el.getAttribute('href') || '';
     try {
@@ -293,9 +294,8 @@ if (relPage === 'index.html') relPage = '';
       el.setAttribute('href', targetUrl);
       el.addEventListener('click', function(e) {
         if (isCurrent) { e.preventDefault(); return; }
-        if (!relPage) { e.preventDefault(); window.location.href = langIndexUrl; return; }
         e.preventDefault();
-        fetch(targetUrl, { method: 'HEAD' }).then(function(res) { window.location.href = res.ok ? targetUrl : langIndexUrl; }).catch(function() { window.location.href = langIndexUrl; });
+        window.location.href = targetUrl;
       });
     }
   });
@@ -516,7 +516,7 @@ document.querySelectorAll('.insight-body').forEach(function(bodyEl) {
 (function cleanupEmptyAndGenericSections() {
   const GENERIC_MARKER = '影響範囲と新しい可能性を棚卸しする';
   const PLACEHOLDER_MARKER = '{{PREEMPTIVE_MEMO_HTML}}';
-  document.querySelectorAll('.action-timeline-box').forEach(function(box) {
+  document.querySelectorAll('.target-box, .action-timeline-box').forEach(function(box) {
     const text = (box.textContent || '').trim();
     const items = Array.from(box.querySelectorAll('li')).filter(function(li) { return (li.textContent || '').trim().length > 0; });
     if (text.indexOf(GENERIC_MARKER) !== -1 || text.indexOf(PLACEHOLDER_MARKER) !== -1 || items.length === 0) {
