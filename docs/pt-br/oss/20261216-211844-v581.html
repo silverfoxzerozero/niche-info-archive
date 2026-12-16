@@ -1,0 +1,147 @@
+---
+layout: default
+title: "【Docker Compose】Resolução rigorosa de projetos e melhorias nos ganchos (hooks)"
+date: 2026-12-16
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-16</span>
+</nav>
+
+<div class="pr-notice">
+  <strong>【PR】</strong> 当書庫はアフィリエイトプログラムに参加しています。
+</div>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★☆☆（Novos recursos / Mudanças de especificação）</span>
+      <time datetime="2026-12-16">覚書日: 2026-12-16</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★☆☆ / Novos recursos / Mudanças de especificação</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-16</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>【Docker Compose】Resolução rigorosa de projetos e melhorias nos ganchos (hooks)</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>【Docker Compose】Resolução rigorosa de projetos e melhorias nos ganchos (hooks)</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 気づき・手順</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>Engenheiros que gerenciam múltiplos ambientes Docker Compose em servidores domésticos</li>
+<li>Administradores de self-hosting que utilizam o ciclo de vida de containers e recursos de hooks</li>
+<li>Desenvolvedores que já tiveram problemas com erros de resolução de projetos durante o deploy</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>O comportamento de resolução de projetos foi organizado, aplicando prioridade a nomes únicos e validações mais rigorosas de serviços.</li>
+<li>O timing e o escopo de execução do hook pre_stop, executado antes de parar os containers, foram devidamente corrigidos.</li>
+<li>O processo de espera por réplicas usando --wait ou service_completed_successfully tornou-se mais confiável.</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Comportamento de resolução de projetos</strong></td><td class="col-old">Erros no carregamento de projetos às vezes eram ocultados e a ordem de resolução era ambígua.</td><td class="col-new">A prioridade de nomes únicos e a validação rigorosa de serviços foram aplicadas, notificando os erros corretamente.</td><td>Facilita a detecção precoce de inicializações com nomes de projetos não intencionais e erros de configuração.</td></tr>
+<tr><td><strong>Timing de execução do hook pre_stop</strong></td><td class="col-old">Havia casos em que o hook não rodava antes da execução do plano de parada do container ou travava no meio.</td><td class="col-new">Foi corrigido para garantir que o hook pre_stop seja executado antes que os containers sejam parados.</td><td>Scripts de encerramento e pós-processamento agora rodam de forma garantida, permitindo um cleanup seguro.</td></tr>
+<tr><td><strong>Processo de espera por réplicas</strong></td><td class="col-old">O monitoramento com --wait ou o estado de conclusão podia falhar em detectar o término de algumas réplicas.</td><td class="col-new">Melhorado para aguardar com precisão a conclusão de todas as réplicas.</td><td>Aumenta a estabilidade de deploys que envolvem múltiplas réplicas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の視点：この更新がひらく新しい可能性（気づき）</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      【Resumo em 3 linhas】<br>・Os mecanismos de resolução de projetos e validação de serviços ficaram mais rigorosos.<br>・O timing de execução do hook pre_stop foi aprimorado, tornando o processamento pré-parada confiável.<br>・O tratamento de espera por réplicas foi corrigido, aumentando a estabilidade durante o deploy.<br><br>【Fluxo】<br>・Passo 1 → Revise o compose.yaml atual e as variáveis de ambiente, confirmando a unicidade do nome do projeto.<br>・Passo 2 → Atualize o Docker Compose para a v5.8.1 e verifique o funcionamento.<br>・Passo 3 → Teste se há problemas no comportamento de parada e deploy em ambientes que utilizam hooks pre_stop ou réplicas.<br><br>【Notas de Validação e Prioridade】<br># Verificar versão<br>docker compose version<br><br># Executar dry-run incluindo validação rigorosa de serviços<br>docker compose config<br><br>【3 passos para executar agora】<br>1. Verifique a versão atual do Docker Compose no seu ambiente local.<br>2. Execute o comando para aplicar a atualização para a versão mais recente.<br>3. Utilize o comando config com um compose.yaml frequente para validar se há problemas nas configurações.
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box">
+    <h2>🧭 今すぐ実行する3ステップ（チェックリスト）</h2>
+    <ul class="action-checklist">
+      <li>
+        <div class="action-step-title">1. 影響範囲と新しい可能性を棚卸しする</div>
+        <div class="action-step-desc">上記の比較表と「銀狐の視点」を照らし合わせ、ご自身の環境・運用・プレイスタイルにどう活かせるかを整理します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">2. 公式の一次情報で前提条件を確認する</div>
+        <div class="action-step-desc">公式発表元（<a href="https://github.com/docker/compose/releases/tag/v5.8.1" target="_blank" rel="noopener">https://github.com/docker/compose/releases/tag/v5.8.1</a>）にて、対象バージョンや細かな適用条件を確認します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">3. 必要な環境・装備を整えて実践へ移す</div>
+        <div class="action-step-desc">必要に応じて「Livro técnico de operação de containers Docker」などの関連機材や資料を準備し、検証環境や実践ワークフローへ取り入れます。</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sec-next-needs" class="target-box" aria-label="このあと必要になること">
+    <div class="target-title">🧭 このあと必要になること（銀狐の先回りメモ）</div>
+    
+  </section>
+
+  <section class="cta-box">
+    <div class="cta-badge">PR・課題解決＆快適化アイテム</div>
+    <h3>「Livro técnico de operação de containers Docker」の最新価格・在庫をチェック</h3>
+    <p>今回のアップデート・仕様変更に合わせて揃えておきたい関連機材・参考資料です。</p>
+    <div class="cta-buttons">
+      <a href="https://www.amazon.co.jp/s?k=Livro%20t%C3%A9cnico%20de%20opera%C3%A7%C3%A3o%20de%20containers%20Docker" target="_blank" rel="nofollow noopener" class="btn-cta btn-amazon">Amazonで探す &rarr;</a>
+      <a href="https://search.rakuten.co.jp/search/mall/Livro%20t%C3%A9cnico%20de%20opera%C3%A7%C3%A3o%20de%20containers%20Docker/" target="_blank" rel="nofollow noopener" class="btn-cta btn-rakuten">楽天市場で比較する &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートや公的要項を読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。Xでは毎晩のおすすめ酔酒と良肴も発信中。</p>
+      </div>
+    </div>
+    <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">Xで銀狐を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/docker/compose/releases/tag/v5.8.1" target="_blank" rel="noopener">https://github.com/docker/compose/releases/tag/v5.8.1</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
