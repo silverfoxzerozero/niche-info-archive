@@ -22,6 +22,14 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 
 <div class="index-grid">
   
+    <div class="index-card" data-category="GAME" data-title="【Core Keeper】MODセキュリティ強化とクラフト消費不具合の修正">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-193226-5672383014307807.html">【Core Keeper】MODセキュリティ強化とクラフト消費不具合の修正</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 19:32</div>
+    </div>
+
     <div class="index-card" data-category="OSS" data-title="【Traefik】CVE脆弱性修正とクロスプロバイダー参照拒否の適用">
       <div>
         <span class="badge badge-oss">🛠️ OSS / INFRA</span>
