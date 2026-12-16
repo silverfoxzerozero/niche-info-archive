@@ -59,36 +59,41 @@ title: "文字だけ要点ダイジェスト試作｜銀狐の書庫"
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#10 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-031504-7448731263500640.html">【Stardew Valley】伝説の魚の池が上方修正され金策効率が向上</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-031513-5672270074282024.html">【Core Keeper】パフォーマンス改善と進行不能バグの修正パッチ</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#11 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-025843-2887440046817633.html">【RimWorld】Unityから独自エンジン移行・Mod互換性と性能大幅向上注意</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-031504-7448731263500640.html">【Stardew Valley】伝説の魚の池が上方修正！金策効率アップと金曜クロバス購入バグ修正まとめ</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#12 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-025808-4278903563291153.html">【Valheim】バイオーム意図せぬ変化とXboxクラッシュの修正</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-025843-2887440046817633.html">【RimWorld】Unityから独自エンジン移行・Mod互換性と性能大幅向上注意</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#13 | 2026-12-16 | ゲームアプデ</div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-025808-4278903563291153.html">【Valheim】バイオーム意図せぬ変化とXboxクラッシュの修正</a></div>
+ <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
+ </div>
+<div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
+ <div style="font-size:0.78rem;color:#94a3b8;">#14 | 2026-12-16 | ゲームアプデ</div>
  <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-025802-7638843022574117.html">【ShapeHero Factory】インクの流速バグ修正とスコア判定の仕様変更</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
- <div style="font-size:0.78rem;color:#94a3b8;">#14 | 2026-12-16 | OSS・インフラ</div>
+ <div style="font-size:0.78rem;color:#94a3b8;">#15 | 2026-12-16 | OSS・インフラ</div>
  <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/oss/20261216-023953-tory15045751v572.html">【Docker Compose】down -v実行時のボリューム削除挙動変更に注意</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
- <div style="font-size:0.78rem;color:#94a3b8;">#15 | 2026-12-16 | OSS・インフラ</div>
+ <div style="font-size:0.78rem;color:#94a3b8;">#16 | 2026-12-16 | OSS・インフラ</div>
  <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/oss/20261216-023644-tory15045751v571.html">【Docker Compose】設定誤検知やイメージ削除の挙動修正に要注意</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
- <div style="font-size:0.78rem;color:#94a3b8;">#16 | 2026-12-16 | ゲームアプデ</div>
+ <div style="font-size:0.78rem;color:#94a3b8;">#17 | 2026-12-16 | ゲームアプデ</div>
  <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-023604-6361985249509911.html">【Stardew Valley】開発中の1.7アプデでクリントとサンディが結婚候補に浮上</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
