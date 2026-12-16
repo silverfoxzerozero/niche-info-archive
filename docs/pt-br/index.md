@@ -35,7 +35,7 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 
 <div class="filter-bar">
   <button class="filter-btn active" data-cat="ALL">Todos</button>
-  <button class="filter-btn" data-cat="GAME">🎮 Jogos</button>
+  <button class="filter-btn" data-cat="GAME">🎮 Games</button>
   <button class="filter-btn" data-cat="OSS">🛠️ OSS e Infra</button>
   <button class="filter-btn" data-cat="BOOKMARK">★ Salvos</button>
   <button type="button" id="randomArticleBtn" class="filter-btn random-pick-btn">🎲 Artigo Aleatório</button>
