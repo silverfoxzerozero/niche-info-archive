@@ -1,38 +1,32 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: "ja" }}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title }} | 銀狐の書庫（GINKO ARCHIVE）</title>
-  <meta property="og:site_name" content="銀狐の書庫 // GINKO ARCHIVE">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="{{ page.title }} | 銀狐の書庫">
-  <meta property="og:image" content="https://silverfoxzerozero.github.io/niche-info-archive/assets/ogp-shoko.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title }} | 銀狐の書庫">
-  <meta name="twitter:image" content="https://silverfoxzerozero.github.io/niche-info-archive/assets/ogp-shoko.png">{{GA4_SCRIPT}}
-  <script>
-    window.__ginkoAvatarFallback = function(img) {
-      if (!img || img.dataset.fbDone === '1') return;
-      var step = img.dataset.fb || '0';
-      var src = img.getAttribute('src') || '';
-      if (step === '0') {
-        img.dataset.fb = '1';
-        if (src.indexOf('avatar-ginko.jpg') !== -1) { img.src = src.replace('avatar-ginko.jpg', 'avatar-ginko.png'); return; }
-      }
-      if (step === '0' || step === '1') {
-        img.dataset.fb = '2';
-        if (/avatar-ginko\.(jpg|png)/.test(src)) { img.src = src.replace(/avatar-ginko\.(jpg|png)/, 'ogp-shoko.png'); return; }
-      }
-      img.dataset.fbDone = '1';
-      var cls = img.className || 'ginko-avatar';
-      var alt = (img.getAttribute('alt') || '書庫主・銀狐').replace(/"/g, '&quot;');
-      var wrap = document.createElement('span');
-      wrap.innerHTML = '<svg class="' + cls + '" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + alt + '"><defs><radialGradient id="ginkoMoonBg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#080c16"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#ginkoMoonBg)"/><circle cx="46" cy="18" r="8" fill="#fbbf24" opacity="0.22"/><circle cx="46" cy="18" r="5" fill="#fde68a" opacity="0.85"/><path d="M18 46 L22 24 L16 14 L27 21 L37 21 L48 14 L42 24 L46 46 L32 54 Z" fill="#e2e8f0"/><path d="M22 24 L16 14 L25 20 Z" fill="#94a3b8"/><path d="M42 24 L48 14 L39 20 Z" fill="#94a3b8"/><path d="M24 38 L32 54 L40 38 L32 42 Z" fill="#cbd5e1"/><circle cx="26" cy="32" r="2.2" fill="#f59e0b"/><circle cx="38" cy="32" r="2.2" fill="#f59e0b"/><circle cx="32" cy="43" r="2" fill="#0f172a"/></svg>';
-      if (img.parentNode && wrap.firstChild) img.parentNode.replaceChild(wrap.firstChild, img);
-    };
-  </script>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title }} | 銀狐の書庫（GINKO ARCHIVE）</title>
+<meta property="og:site_name" content="銀狐の書庫 // GINKO ARCHIVE">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title }} | 銀狐の書庫">
+<meta property="og:image" content="https://silverfoxzerozero.github.io/niche-info-archive/assets/ogp-shoko.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title }} | 銀狐の書庫">
+<meta name="twitter:image" content="https://silverfoxzerozero.github.io/niche-info-archive/assets/ogp-shoko.png">{{GA4_SCRIPT}}
+<script>
+window.__ginkoAvatarFallback = function(img) {
+  if (!img || img.dataset.fbDone === '1') return;
+  var step = img.dataset.fb || '0';
+  var src = img.getAttribute('src') || '';
+  if (step === '0') { img.dataset.fb = '1'; if (src.indexOf('avatar-ginko.jpg') !== -1) { img.src = src.replace('avatar-ginko.jpg', 'avatar-ginko.png'); return; } }
+  if (step === '0' || step === '1') { img.dataset.fb = '2'; if (/avatar-ginko\.(jpg|png)/.test(src)) { img.src = src.replace(/avatar-ginko\.(jpg|png)/, 'ogp-shoko.png'); return; } }
+  img.dataset.fbDone = '1';
+  var cls = img.className || 'ginko-avatar';
+  var alt = (img.getAttribute('alt') || '書庫主・銀狐').replace(/"/g, '&quot;');
+  var wrap = document.createElement('span');
+  wrap.innerHTML = '<svg class="' + cls + '" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + alt + '"><defs><radialGradient id="ginkoMoonBg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#080c16"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#ginkoMoonBg)"/><circle cx="46" cy="18" r="8" fill="#fbbf24" opacity="0.22"/><circle cx="46" cy="18" r="5" fill="#fde68a" opacity="0.85"/><path d="M18 46 L22 24 L16 14 L27 21 L37 21 L48 14 L42 24 L46 46 L32 54 Z" fill="#e2e8f0"/><path d="M22 24 L16 14 L25 20 Z" fill="#94a3b8"/><path d="M42 24 L48 14 L39 20 Z" fill="#94a3b8"/><path d="M24 38 L32 54 L40 38 L32 42 Z" fill="#cbd5e1"/><circle cx="26" cy="32" r="2.2" fill="#f59e0b"/><circle cx="38" cy="32" r="2.2" fill="#f59e0b"/><circle cx="32" cy="43" r="2" fill="#0f172a"/></svg>';
+  if (img.parentNode && wrap.firstChild) img.parentNode.replaceChild(wrap.firstChild, img);
+};
+</script>
+<style>
 :root { --bg: #080c16; --surface: #111827; --surface-light: #1a2336; --text: #f1f5f9; --text-muted: #94a3b8; --silver: #e2e8f0; --accent: #7dd3fc; --amber: #f59e0b; --border: #28354d; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -225,368 +219,360 @@ h2 { font-size: 1.16rem; border-bottom: 1px solid var(--border); padding-bottom:
   .quick-jump-bar a { min-height: 36px; display: inline-flex; align-items: center; }
   .search-shortcut-hint { display: none; }
 }
-  </style>
+</style>
 </head>
 <body>
-  <div id="reading-progress" aria-hidden="true"></div>
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a href="{{ site.baseurl }}/" class="site-logo"><img src="{{ site.baseurl }}/assets/avatar-ginko.jpg" alt="" class="ginko-avatar-sm" onerror="window.__ginkoAvatarFallback(this)"> 銀狐の書庫 <span>// GINKO ARCHIVE</span></a>
-      <div class="nav-links">
-        <a href="{{ site.baseurl }}/">書庫一覧</a>
-        <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">🥃 銀狐のおすすめ酔酒と良肴 (X)</a>
-      </div>
+<div id="reading-progress" aria-hidden="true"></div>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="{{ site.baseurl }}/" class="site-logo"><img src="{{ site.baseurl }}/assets/avatar-ginko.jpg" alt="" class="ginko-avatar-sm" onerror="window.__ginkoAvatarFallback(this)"> 銀狐の書庫 <span>// GINKO ARCHIVE</span></a>
+    <div class="nav-links">
+      <a href="{{ site.baseurl }}/">書庫一覧</a>
+      <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">🥃 銀狐のおすすめ酔酒と良肴 (X)</a>
     </div>
-    <div class="lang-bar-wrap">
-      <div class="lang-bar-inner"><span class="lang-switcher"><a href="/niche-info-archive/" data-lang="ja" class="is-active-lang">🇯🇵 日本語</a><a href="/niche-info-archive/en/" data-lang="en">🇺🇸 English</a><a href="/niche-info-archive/pl/" data-lang="pl">🇵🇱 Polski</a><a href="/niche-info-archive/tr/" data-lang="tr">🇹🇷 Türkçe</a><a href="/niche-info-archive/pt-br/" data-lang="pt-br">🇧🇷 Português</a><a href="/niche-info-archive/uk/" data-lang="uk">🇺🇦 Українська</a><a href="/niche-info-archive/th/" data-lang="th">🇹🇭 ไทย</a></span></div>
-    </div>
-  </header>
-  <main class="container">
-    {{ content }}
-    <footer class="site-footer">
-      Curated by <strong>銀狐</strong> &mdash; 最新情報・要点覚書 ＆ <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener">@silverfoxzer0</a>
-    </footer>
-  </main>
-  <script>
+  </div>
+  <div class="lang-bar-wrap">
+    <div class="lang-bar-inner"><span class="lang-switcher"><a href="/niche-info-archive/" data-lang="ja" class="is-active-lang">🇯🇵 日本語</a><a href="/niche-info-archive/en/" data-lang="en">🇺🇸 English</a><a href="/niche-info-archive/pl/" data-lang="pl">🇵🇱 Polski</a><a href="/niche-info-archive/tr/" data-lang="tr">🇹🇷 Türkçe</a><a href="/niche-info-archive/pt-br/" data-lang="pt-br">🇧🇷 Português</a><a href="/niche-info-archive/uk/" data-lang="uk">🇺🇦 Українська</a><a href="/niche-info-archive/th/" data-lang="th">🇹🇭 ไทย</a></span></div>
+  </div>
+</header>
+<main class="container">
+  {{ content }}
+  <footer class="site-footer">
+    Curated by <strong>銀狐</strong> &mdash; 最新情報・要点覚書 ＆ <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener">@silverfoxzer0</a>
+  </footer>
+</main>
+<script>
 document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('img.ginko-avatar, img.ginko-avatar-sm').forEach(function(img) {
-    img.addEventListener('error', function() { window.__ginkoAvatarFallback(this); });
-    if (img.complete && img.naturalWidth === 0) window.__ginkoAvatarFallback(img);
+document.querySelectorAll('img.ginko-avatar, img.ginko-avatar-sm').forEach(function(img) {
+  img.addEventListener('error', function() { window.__ginkoAvatarFallback(this); });
+  if (img.complete && img.naturalWidth === 0) window.__ginkoAvatarFallback(img);
+});
+
+const LANGS = ['en', 'pl', 'tr', 'pt-br', 'uk', 'th'];
+const rawPath = window.location.pathname || '/';
+const BASE = (rawPath === '/niche-info-archive' || rawPath.startsWith('/niche-info-archive/')) ? '/niche-info-archive' : (function() {
+  const logo = document.querySelector('.site-logo');
+  if (!logo) return '';
+  try { const p = new URL(logo.getAttribute('href') || '/', window.location.origin).pathname.replace(/\/+$/, ''); return p === '/' ? '' : p; } catch (e) { return ''; }
+})();
+let stripped = rawPath;
+if (BASE && (stripped === BASE || stripped.startsWith(BASE + '/'))) stripped = stripped.slice(BASE.length);
+stripped = stripped.replace(/^\/+/, '');
+let currentLang = 'ja', relPage = stripped;
+for (let i = 0; i < LANGS.length; i++) {
+  const l = LANGS[i];
+  if (stripped === l || stripped.startsWith(l + '/')) { currentLang = l; relPage = stripped.slice(l.length).replace(/^\/+/, ''); break; }
+}
+if (relPage === 'index.html') relPage = '';
+
+(function enhanceLangSwitcher() {
+  function detectLinkLang(el) {
+    const dl = (el.getAttribute('data-lang') || el.getAttribute('hreflang') || '').toLowerCase();
+    if (dl === 'ja' || LANGS.includes(dl)) return dl;
+    const href = el.getAttribute('href') || '';
+    try {
+      let p = new URL(href, window.location.origin).pathname;
+      if (BASE && p.startsWith(BASE + '/')) p = p.slice(BASE.length);
+      p = p.replace(/^\/+/, '');
+      for (let i = 0; i < LANGS.length; i++) { if (p === LANGS[i] || p.startsWith(LANGS[i] + '/')) return LANGS[i]; }
+    } catch (e) {}
+    const txt = (el.textContent || '').toLowerCase();
+    for (let i = 0; i < LANGS.length; i++) { if (txt.includes(LANGS[i])) return LANGS[i]; }
+    return 'ja';
+  }
+  document.querySelectorAll('.lang-switcher a, .lang-switcher span').forEach(function(el) {
+    const lang = detectLinkLang(el);
+    const isCurrent = (lang === currentLang);
+    el.classList.toggle('is-active', isCurrent);
+    el.classList.toggle('active', isCurrent);
+    if (isCurrent) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    if (el.tagName === 'A') {
+      const langDir = (lang === 'ja') ? '' : lang;
+      const langIndexUrl = langDir ? (BASE + '/' + langDir + '/') : (BASE + '/');
+      const targetUrl = relPage ? (langIndexUrl + relPage) : langIndexUrl;
+      el.setAttribute('href', targetUrl);
+      el.addEventListener('click', function(e) {
+        if (isCurrent) { e.preventDefault(); return; }
+        if (!relPage) { e.preventDefault(); window.location.href = langIndexUrl; return; }
+        e.preventDefault();
+        fetch(targetUrl, { method: 'HEAD' }).then(function(res) { window.location.href = res.ok ? targetUrl : langIndexUrl; }).catch(function() { window.location.href = langIndexUrl; });
+      });
+    }
   });
+})();
 
-  // Smart language switcher: active highlight + current-page path routing + 404 fallback
-  (function enhanceLangSwitcher() {
-    const LANGS = ['en', 'pl', 'tr', 'pt-br', 'uk', 'th'];
-    const logoLink = document.querySelector('.site-logo');
-    let baseRoot = '/';
-    if (logoLink) {
-      try {
-        baseRoot = new URL(logoLink.getAttribute('href') || '/', window.location.origin).pathname;
-        if (!baseRoot.endsWith('/')) baseRoot += '/';
-      } catch (e) { baseRoot = '/'; }
-    }
-    const rawPath = window.location.pathname || '/';
-    const relPath = rawPath.startsWith(baseRoot) ? rawPath.slice(baseRoot.length) : rawPath.replace(/^\/+/, '');
-    let currentLang = 'ja';
-    let pageSubPath = relPath;
-    for (let i = 0; i < LANGS.length; i++) {
-      const l = LANGS[i];
-      if (relPath === l || relPath.startsWith(l + '/')) {
-        currentLang = l;
-        pageSubPath = relPath.slice(l.length).replace(/^\/+/, '');
-        break;
-      }
-    }
-    if (pageSubPath === 'index.html') pageSubPath = '';
+const I18N = {
+en:{nav:'Archive Index',navX:'🥃 Ginko Picks & Sake (X)',h1:'🦊 Ginko Archive: Updates & Notes',sub:'Curated, practical patch notes and technical summaries across indie games, OSS infrastructure, gear specs, and grants—distilled without fluff.',acc:'🦊 First Time Here? About Ginko Archive & Editorial Policy',fAll:'All',fGame:'🎮 Game Updates',fOss:'🛠️ OSS & Infra',fGear:'⚙️ Gear & Specs',fSub:'📑 Grants',fBm:'★ Bookmarked',rnd:'🎲 Random Pick',ph:'🔍 Filter by title, tool, or keyword (e.g. Stardew, Valheim, Docker, Immich)',sc:'Shortcut: <kbd>/</kbd> to search',cnt:['Showing ',' of '],bmAdd:'☆ Bookmark this article',bmSv:'★ Bookmarked',rt:['⏱ ~',' min read'],jSum:'⚡ Summary',jTbl:'📊 Comparison',jIns:'🦊 Ginko Insight',jAct:'🧭 Action Memo',tgt:'🎯 Who Should Check This Update',sSum:'⚡ 3-Point Summary',sTbl:'📊 Changes & Spec Comparison (Before / After)',th:['Item / Target','Before / Baseline','After / New Spec','Impact & Notes'],sIns:'🦊 Ginko Insight',sAct:'🧭 Action Memo',sNxt:'🧭 Next Steps (Ginko Action Memo)',cur:'About the Curator — Ginko',curX:'Follow Ginko on X →',src:'Official Source: '},
+pl:{nav:'Spis archiwum',navX:'🥃 Polecane trunki Ginko (X)',h1:'🦊 Archiwum Ginko: Aktualizacje i notatki',sub:'Wyselekcjonowane podsumowania aktualizacji gier indie, narzędzi OSS, sprzętu i programów wsparcia — bez zbędnego szumu.',acc:'🦊 Pierwszy raz tutaj? O Archiwum Ginko i zasadach redakcji',fAll:'Wszystkie',fGame:'🎮 Gry',fOss:'🛠️ OSS i Infra',fGear:'⚙️ Sprzęt',fSub:'📑 Dotacje',fBm:'★ Zakładki',rnd:'🎲 Losowy wpis',ph:'🔍 Szukaj po tytule lub słowie kluczowym (np. Stardew, Valheim, Docker)',sc:'Skrót: <kbd>/</kbd> aby szukać',cnt:['Wyświetlono: ',' z '],bmAdd:'☆ Dodaj do zakładek',bmSv:'★ W zakładkach',rt:['⏱ Czas czytania: ~',' min'],jSum:'⚡ Podsumowanie',jTbl:'📊 Porównanie',jIns:'🦊 Analiza Ginko',jAct:'🧭 Plan działania',tgt:'🎯 Dla kogo jest ta aktualizacja',sSum:'⚡ 3-punktowe podsumowanie',sTbl:'📊 Zestawienie zmian (Przed / Po)',th:['Element / Cel','Przed / Dotychczas','Po / Nowe','Wpływ i uwagi'],sIns:'🦊 Analiza Ginko',sAct:'🧭 Plan działania',sNxt:'🧭 Kolejne kroki (Notatka Ginko)',cur:'O autorze — Ginko',curX:'Zobacz Ginko na X →',src:'Oficjalne źródło: '},
+tr:{nav:'Arşiv Dizini',navX:'🥃 Ginko Önerileri (X)',h1:'🦊 Ginko Arşivi: Güncellemeler ve Notlar',sub:'Bağımsız oyunlar, OSS altyapısı, donanım özellikleri ve destek programları için özenle derlenmiş teknik özetler.',acc:'🦊 İlk Kez mi Geliyorsunuz? Ginko Arşivi ve Yayın Politikası',fAll:'Tümü',fGame:'🎮 Oyun',fOss:'🛠️ OSS ve Altyapı',fGear:'⚙️ Donanım',fSub:'📑 Hibeler',fBm:'★ Yer İmleri',rnd:'🎲 Rastgele Seç',ph:'🔍 Oyun, araç veya anahtar kelime ara (örn. Stardew, Valheim, Docker)',sc:'Kısayol: arama için <kbd>/</kbd>',cnt:['Gösterilen: ',' / '],bmAdd:'☆ Yer imine ekle',bmSv:'★ Yer imlerinde',rt:['⏱ Okuma süresi: ~',' dk'],jSum:'⚡ Özet',jTbl:'📊 Karşılaştırma',jIns:'🦊 Ginko Yorumu',jAct:'🧭 Önlem Notu',tgt:'🎯 Bu Güncellemeyi Kimler İncelemeli?',sSum:'⚡ 3 Maddelik Özet',sTbl:'📊 Değişiklik ve Özellik Karşılaştırması (Önce / Sonra)',th:['Öğe / Hedef','Önceki Durum','Yeni Durum','Etki ve Notlar'],sIns:'🦊 Ginko Yorumu',sAct:'🧭 Önlem Notu',sNxt:'🧭 Sonraki Adımlar (Ginko Önlem Notu)',cur:'Küratör Hakkında — Ginko',curX:"Ginko'yu X'te Takip Et →",src:'Resmi Kaynak: '},
+'pt-br':{nav:'Índice do Arquivo',navX:'🥃 Dicas do Ginko (X)',h1:'🦊 Arquivo Ginko: Atualizações e Notas',sub:'Resumos práticos e objetivos sobre jogos indie, infraestrutura OSS, especificações de hardware e editais públicos.',acc:'🦊 Primeira vez aqui? Sobre o Arquivo Ginko e Política Editorial',fAll:'Todos',fGame:'🎮 Jogos',fOss:'🛠️ OSS e Infra',fGear:'⚙️ Hardware',fSub:'📑 Subsídios',fBm:'★ Salvos',rnd:'🎲 Aleatório',ph:'🔍 Filtrar por título, ferramenta ou palavra-chave (ex: Stardew, Valheim, Docker)',sc:'Atalho: <kbd>/</kbd> para buscar',cnt:['Exibindo ',' de '],bmAdd:'☆ Salvar artigo',bmSv:'★ Salvo',rt:['⏱ Leitura: ~',' min'],jSum:'⚡ Resumo',jTbl:'📊 Comparação',jIns:'🦊 Análise Ginko',jAct:'🧭 Plano de Ação',tgt:'🎯 Quem Deve Conferir Esta Atualização',sSum:'⚡ Resumo em 3 Pontos',sTbl:'📊 Comparativo de Mudanças (Antes / Depois)',th:['Item / Alvo','Antes / Base','Depois / Novo','Impacto e Notas'],sIns:'🦊 Análise Ginko',sAct:'🧭 Plano de Ação',sNxt:'🧭 Próximos Passos (Nota do Ginko)',cur:'Sobre o Curador — Ginko',curX:'Seguir Ginko no X →',src:'Fonte Oficial: '},
+uk:{nav:'Архів',navX:'🥃 Добірки Ginko (X)',h1:'🦊 Архів Ginko: Оновлення та нотатки',sub:'Практичні огляди оновлень інді-ігор, OSS-інфраструктури, характеристик обладнання та грантів — без зайвої води.',acc:'🦊 Вперше тут? Про Архів Ginko та редакційну політику',fAll:'Усі',fGame:'🎮 Ігри',fOss:'🛠️ OSS та інфра',fGear:'⚙️ Обладнання',fSub:'📑 Гранти',fBm:'★ Закладки',rnd:'🎲 Випадкова стаття',ph:'🔍 Пошук за назвою чи словом (напр. Stardew, Valheim, Docker)',sc:'Клавіша: <kbd>/</kbd> для пошуку',cnt:['Показано: ',' з '],bmAdd:'☆ Додати в закладки',bmSv:'★ У закладках',rt:['⏱ Час читання: ~',' хв'],jSum:'⚡ Головне',jTbl:'📊 Порівняння',jIns:'🦊 Огляд Ginko',jAct:'🧭 План дій',tgt:'🎯 Кому варто перевірити це оновлення',sSum:'⚡ Коротко у 3 пунктах',sTbl:'📊 Порівняння змін (До / Після)',th:['Елемент / Об’єкт','Було / База','Стало / Нове','Вплив і примітки'],sIns:'🦊 Огляд Ginko',sAct:'🧭 План дій',sNxt:'🧭 Наступні кроки (Нотатка Ginko)',cur:'Про куратора — Ginko',curX:'Ginko у X →',src:'Офіційне джерело: '},
+th:{nav:'คลังบทความ',navX:'🥃 แนะนำโดย Ginko (X)',h1:'🦊 คลังข้อมูล Ginko: อัปเดตและสรุปสำคัญ',sub:'สรุปอัปเดตเกมอินดี้ โครงสร้างพื้นฐาน OSS สเปกอุปกรณ์ และทุนสนับสนุนอย่างกระชับ ใช้งานได้จริง',acc:'🦊 เพิ่งเคยเข้ามา? เกี่ยวกับคลังข้อมูล Ginko และแนวทางการจัดทำ',fAll:'ทั้งหมด',fGame:'🎮 อัปเดตเกม',fOss:'🛠️ OSS และระบบ',fGear:'⚙️ อุปกรณ์',fSub:'📑 ทุนสนับสนุน',fBm:'★ ที่คั่นไว้',rnd:'🎲 สุ่มอ่าน',ph:'🔍 ค้นหาตามชื่อเรื่อง เครื่องมือ หรือคำสำคัญ (เช่น Stardew, Valheim, Docker)',sc:'ทางลัด: กด <kbd>/</kbd> เพื่อค้นหา',cnt:['แสดง ',' จาก '],bmAdd:'☆ คั่นหน้าบทความนี้',bmSv:'★ คั่นหน้าแล้ว',rt:['⏱ เวลาอ่านโดยประมาณ ~',' นาที'],jSum:'⚡ สรุปย่อ',jTbl:'📊 ตารางเทียบ',jIns:'🦊 มุมมอง Ginko',jAct:'🧭 แผนเตรียมตัว',tgt:'🎯 ใครบ้างที่ควรเช็กอัปเดตนี้',sSum:'⚡ สรุปสำคัญ 3 ข้อ',sTbl:'📊 ตารางเปรียบเทียบการเปลี่ยนแปลง (ก่อน / หลัง)',th:['รายการ / เป้าหมาย','ก่อนหน้า / เดิม','หลังอัปเดต / ใหม่','ผลกระทบและข้อควรระวัง'],sIns:'🦊 มุมมอง Ginko',sAct:'🧭 แผนเตรียมตัว',sNxt:'🧭 สิ่งที่ต้องทำต่อ (บันทึกของ Ginko)',cur:'เกี่ยวกับผู้ดูแลคลัง — Ginko',curX:'ติดตาม Ginko บน X →',src:'แหล่งอ้างอิงทางการ: '}
+};
 
-    function detectLinkLang(el) {
-      const dl = (el.getAttribute('data-lang') || el.getAttribute('hreflang') || '').toLowerCase();
-      if (dl === 'ja' || LANGS.includes(dl)) return dl;
-      const href = el.getAttribute('href') || '';
-      try {
-        const p = new URL(href, window.location.origin).pathname;
-        const r = p.startsWith(baseRoot) ? p.slice(baseRoot.length) : p.replace(/^\/+/, '');
-        for (let i = 0; i < LANGS.length; i++) {
-          if (r === LANGS[i] || r.startsWith(LANGS[i] + '/')) return LANGS[i];
-        }
-      } catch (e) {}
-      return 'ja';
-    }
+const t = I18N[currentLang] || null;
+if (t) {
+  document.documentElement.lang = currentLang;
+  const setT = function(sel, val) { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
+  const setH = function(sel, val) { const el = document.querySelector(sel); if (el && val) el.innerHTML = val; };
+  setT('.nav-links > a:first-child', t.nav);
+  setT('.nav-x-pill', t.navX);
+  setT('.breadcrumb a:first-child', t.nav);
+  if (!document.querySelector('.article-card')) { setT('main.container > h1', t.h1); setT('main.container > h1 + p', t.sub); }
+  setT('.ginko-accordion summary', t.acc);
+  setT('.filter-btn[data-cat="ALL"]', t.fAll);
+  setT('.filter-btn[data-cat="GAME"]', t.fGame);
+  setT('.filter-btn[data-cat="OSS"]', t.fOss);
+  setT('.filter-btn[data-cat="GEAR"]', t.fGear);
+  setT('.filter-btn[data-cat="SUBSIDY"]', t.fSub);
+  setT('.filter-btn[data-cat="BOOKMARK"]', t.fBm);
+  setT('#randomArticleBtn', t.rnd);
+  const si = document.getElementById('searchInput');
+  if (si && t.ph) si.setAttribute('placeholder', t.ph);
+  setH('.search-shortcut-hint', t.sc);
+  setT('.quick-jump-bar a[href="#sec-summary"]', t.jSum);
+  setT('.quick-jump-bar a[href="#sec-table"]', t.jTbl);
+  setT('.quick-jump-bar a[href="#sec-insight"]', t.jIns);
+  setT('.quick-jump-bar a[href="#sec-actions"]', t.jAct);
+  setT('.target-box:not(#sec-next-needs) .target-title', t.tgt);
+  setT('#sec-summary h2', t.sSum);
+  setT('#sec-table h2', t.sTbl);
+  const ths = document.querySelectorAll('#sec-table thead th');
+  if (ths.length >= 4) { for (let i = 0; i < 4; i++) ths[i].textContent = t.th[i]; }
+  setT('#sec-insight h2', t.sIns);
+  setT('#sec-actions h2', t.sAct);
+  setT('#sec-next-needs .target-title', t.sNxt);
+  setT('.curator-info strong', t.cur);
+  setT('.curator-card .nav-x-pill', t.curX);
+  setT('.source-footer strong', t.src);
+}
 
-    document.querySelectorAll('.lang-switcher a, .lang-switcher span').forEach(function(el) {
-      const lang = detectLinkLang(el);
-      const isCurrent = (lang === currentLang);
-      el.classList.toggle('is-active', isCurrent);
-      el.classList.toggle('active', isCurrent);
-      if (isCurrent) el.setAttribute('aria-current', 'page');
-      else el.removeAttribute('aria-current');
-
-      if (el.tagName === 'A') {
-        const langIndexUrl = (lang === 'ja') ? baseRoot : (baseRoot + lang + '/');
-        const targetUrl = pageSubPath ? (langIndexUrl + pageSubPath) : langIndexUrl;
-        el.setAttribute('href', targetUrl);
-        el.addEventListener('click', function(e) {
-          if (isCurrent) { e.preventDefault(); return; }
-          if (!pageSubPath) { e.preventDefault(); window.location.href = langIndexUrl; return; }
-          e.preventDefault();
-          fetch(targetUrl, { method: 'HEAD' })
-            .then(function(res) { window.location.href = res.ok ? targetUrl : langIndexUrl; })
-            .catch(function() { window.location.href = langIndexUrl; });
-        });
-      }
-    });
-  })();
-
-  const progressBar = document.getElementById('reading-progress');
-  if (progressBar) {
-    let ticking = false;
-    function updateProgress() {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrolled = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      progressBar.style.width = scrolled.toFixed(1) + '%';
-      ticking = false;
-    }
-    window.addEventListener('scroll', function() {
-      if (!ticking) { window.requestAnimationFrame(updateProgress); ticking = true; }
-    }, { passive: true });
-    updateProgress();
+const progressBar = document.getElementById('reading-progress');
+if (progressBar) {
+  let ticking = false;
+  function updateProgress() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    progressBar.style.width = scrolled.toFixed(1) + '%';
+    ticking = false;
   }
+  window.addEventListener('scroll', function() { if (!ticking) { window.requestAnimationFrame(updateProgress); ticking = true; } }, { passive: true });
+  updateProgress();
+}
 
-  const BOOKMARK_KEY = 'ginko_bookmarks';
-  function getBookmarks() {
-    try { const raw = localStorage.getItem(BOOKMARK_KEY); const parsed = raw ? JSON.parse(raw) : []; return Array.isArray(parsed) ? parsed : []; } catch (e) { return []; }
+const BOOKMARK_KEY = 'ginko_bookmarks';
+function getBookmarks() { try { const raw = localStorage.getItem(BOOKMARK_KEY); const parsed = raw ? JSON.parse(raw) : []; return Array.isArray(parsed) ? parsed : []; } catch (e) { return []; } }
+function saveBookmarks(list) { try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list)); } catch (e) {} }
+function normalizePath(href) { try { return new URL(href, window.location.origin).pathname; } catch (e) { return href; } }
+
+const bookmarkBtn = document.getElementById('bookmark-toggle-btn');
+if (bookmarkBtn) {
+  const currentPath = normalizePath(window.location.pathname);
+  function renderBookmarkBtn() {
+    const saved = getBookmarks().includes(currentPath);
+    bookmarkBtn.classList.toggle('is-bookmarked', saved);
+    bookmarkBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    bookmarkBtn.textContent = saved ? (t ? t.bmSv : '★ しおり済み') : (t ? t.bmAdd : '☆ この記事にしおりを挟む');
   }
-  function saveBookmarks(list) { try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list)); } catch (e) {} }
-  function normalizePath(href) { try { return new URL(href, window.location.origin).pathname; } catch (e) { return href; } }
-
-  const bookmarkBtn = document.getElementById('bookmark-toggle-btn');
-  if (bookmarkBtn) {
-    const currentPath = normalizePath(window.location.pathname);
-    function renderBookmarkBtn() {
-      const saved = getBookmarks().includes(currentPath);
-      bookmarkBtn.classList.toggle('is-bookmarked', saved);
-      bookmarkBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
-      bookmarkBtn.textContent = saved ? '★ しおり済み' : '☆ この記事にしおりを挟む';
-    }
-    bookmarkBtn.addEventListener('click', function() {
-      const list = getBookmarks();
-      const idx = list.indexOf(currentPath);
-      if (idx === -1) list.push(currentPath); else list.splice(idx, 1);
-      saveBookmarks(list);
-      renderBookmarkBtn();
-    });
+  bookmarkBtn.addEventListener('click', function() {
+    const list = getBookmarks();
+    const idx = list.indexOf(currentPath);
+    if (idx === -1) list.push(currentPath); else list.splice(idx, 1);
+    saveBookmarks(list);
     renderBookmarkBtn();
-  }
+  });
+  renderBookmarkBtn();
+}
 
-  const readingBadge = document.getElementById('reading-time-badge');
-  const articleScope = document.querySelector('.article-card, .article-container');
-  if (readingBadge && articleScope) {
-    const textLen = (articleScope.innerText || articleScope.textContent || '').replace(/\s+/g, '').length;
-    const mins = Math.max(1, Math.round(textLen / 500));
-    readingBadge.textContent = '⏱ 読了目安 約' + mins + '分';
-  }
+const readingBadge = document.getElementById('reading-time-badge');
+const articleScope = document.querySelector('.article-card, .article-container');
+if (readingBadge && articleScope) {
+  const textLen = (articleScope.innerText || articleScope.textContent || '').replace(/\s+/g, '').length;
+  const mins = Math.max(1, Math.round(textLen / 500));
+  readingBadge.textContent = t ? (t.rt[0] + mins + t.rt[1]) : ('⏱ 読了目安 約' + mins + '分');
+}
 
-  const buttons = document.querySelectorAll('.filter-btn[data-cat]');
-  const searchInput = document.getElementById('searchInput');
-  const archiveCount = document.getElementById('archive-count');
-  const cards = document.querySelectorAll('.index-card');
-  if (cards.length) {
-    const bookmarks = getBookmarks();
+const buttons = document.querySelectorAll('.filter-btn[data-cat]');
+const searchInput = document.getElementById('searchInput');
+const archiveCount = document.getElementById('archive-count');
+const cards = document.querySelectorAll('.index-card');
+if (cards.length) {
+  const bookmarks = getBookmarks();
+  cards.forEach(function(card) {
+    const link = card.querySelector('a[href]');
+    if (!link) return;
+    const cardPath = normalizePath(link.getAttribute('href'));
+    if (bookmarks.includes(cardPath)) {
+      card.setAttribute('data-bookmarked', 'true');
+      if (!card.querySelector('.bookmark-card-badge')) {
+        const mark = document.createElement('span');
+        mark.className = 'bookmark-card-badge';
+        mark.title = t ? t.bmSv : 'しおり済み';
+        mark.textContent = '★';
+        card.appendChild(mark);
+      }
+    }
+  });
+  let currentCat = 'ALL';
+  function filterCards() {
+    const kw = (searchInput ? searchInput.value : '').toLowerCase().trim();
+    let visible = 0;
     cards.forEach(function(card) {
-      const link = card.querySelector('a[href]');
-      if (!link) return;
-      const cardPath = normalizePath(link.getAttribute('href'));
-      if (bookmarks.includes(cardPath)) {
-        card.setAttribute('data-bookmarked', 'true');
-        if (!card.querySelector('.bookmark-card-badge')) {
-          const mark = document.createElement('span');
-          mark.className = 'bookmark-card-badge';
-          mark.title = 'しおり済み';
-          mark.textContent = '★';
-          card.appendChild(mark);
-        }
-      }
+      const cat = card.getAttribute('data-category') || '';
+      const title = (card.getAttribute('data-title') || '').toLowerCase();
+      const isBookmarked = card.getAttribute('data-bookmarked') === 'true';
+      const matchCat = (currentCat === 'ALL') || (currentCat === 'BOOKMARK' ? isBookmarked : cat === currentCat);
+      const matchKw = (!kw || title.includes(kw));
+      const show = matchCat && matchKw;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visible++;
     });
-    let currentCat = 'ALL';
-    function filterCards() {
-      const kw = (searchInput ? searchInput.value : '').toLowerCase().trim();
-      let visible = 0;
+    if (archiveCount) archiveCount.textContent = t ? (t.cnt[0] + visible + t.cnt[1] + cards.length) : ('表示中: ' + visible + '件 / 全' + cards.length + '件');
+  }
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      buttons.forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      currentCat = this.getAttribute('data-cat');
+      filterCards();
+    });
+  });
+  if (searchInput) searchInput.addEventListener('input', filterCards);
+  filterCards();
+  const randomBtn = document.getElementById('randomArticleBtn');
+  if (randomBtn) {
+    randomBtn.addEventListener('click', function() {
+      const visibleLinks = [], allLinks = [];
       cards.forEach(function(card) {
-        const cat = card.getAttribute('data-category') || '';
-        const title = (card.getAttribute('data-title') || '').toLowerCase();
-        const isBookmarked = card.getAttribute('data-bookmarked') === 'true';
-        const matchCat = (currentCat === 'ALL') || (currentCat === 'BOOKMARK' ? isBookmarked : cat === currentCat);
-        const matchKw = (!kw || title.includes(kw));
-        const show = matchCat && matchKw;
-        card.style.display = show ? 'flex' : 'none';
-        if (show) visible++;
+        const a = card.querySelector('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        allLinks.push(href);
+        if (card.style.display !== 'none') visibleLinks.push(href);
       });
-      if (archiveCount) archiveCount.textContent = '表示中: ' + visible + '件 / 全' + cards.length + '件';
-    }
-    buttons.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        buttons.forEach(function(b) { b.classList.remove('active'); });
-        this.classList.add('active');
-        currentCat = this.getAttribute('data-cat');
-        filterCards();
-      });
-    });
-    if (searchInput) searchInput.addEventListener('input', filterCards);
-    filterCards();
-
-    const randomBtn = document.getElementById('randomArticleBtn');
-    if (randomBtn) {
-      randomBtn.addEventListener('click', function() {
-        const visibleLinks = [], allLinks = [];
-        cards.forEach(function(card) {
-          const a = card.querySelector('a[href]');
-          if (!a) return;
-          const href = a.getAttribute('href');
-          allLinks.push(href);
-          if (card.style.display !== 'none') visibleLinks.push(href);
-        });
-        const pool = visibleLinks.length ? visibleLinks : allLinks;
-        if (pool.length) window.location.href = pool[Math.floor(Math.random() * pool.length)];
-      });
-    }
-  }
-
-  if (searchInput) {
-    document.addEventListener('keydown', function(e) {
-      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const el = document.activeElement, tag = el ? el.tagName : '';
-        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !(el && el.isContentEditable)) {
-          e.preventDefault(); searchInput.focus();
-        }
-      }
+      const pool = visibleLinks.length ? visibleLinks : allLinks;
+      if (pool.length) window.location.href = pool[Math.floor(Math.random() * pool.length)];
     });
   }
+}
 
-  document.querySelectorAll('.insight-body').forEach(function(bodyEl) {
-    const hasStructuredHtml = bodyEl.querySelector('.quick-summary, .visual-flow, .action-checklist');
-    function stripStrayTags(str) {
-      return str.replace(/&lt;\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|br|h[1-6])\b[^&]*&gt;/gi, '').replace(/<\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|h[1-6])\b[^>]*>/gi, '');
+if (searchInput) {
+  document.addEventListener('keydown', function(e) {
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const el = document.activeElement, tag = el ? el.tagName : '';
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !(el && el.isContentEditable)) { e.preventDefault(); searchInput.focus(); }
     }
-    if (hasStructuredHtml) {
-      const walker = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT, null, false);
-      let node;
-      while ((node = walker.nextNode())) {
-        if (/<\/?(?:p|div|ul|ol|li|pre|code)\b/i.test(node.nodeValue)) node.nodeValue = node.nodeValue.replace(/<\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|h[1-6])\b[^>]*>/gi, '');
-      }
+  });
+}
+
+document.querySelectorAll('.insight-body').forEach(function(bodyEl) {
+  const hasStructuredHtml = bodyEl.querySelector('.quick-summary, .visual-flow, .action-checklist');
+  function stripStrayTags(str) { return str.replace(/&lt;\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|br|h[1-6])\b[^&]*&gt;/gi, '').replace(/<\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|h[1-6])\b[^>]*>/gi, ''); }
+  if (hasStructuredHtml) {
+    const walker = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) { if (/<\/?(?:p|div|ul|ol|li|pre|code)\b/i.test(node.nodeValue)) node.nodeValue = node.nodeValue.replace(/<\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|h[1-6])\b[^>]*>/gi, ''); }
+    return;
+  }
+  const rawHtml = bodyEl.innerHTML || '';
+  const lines = rawHtml.split(/<br\s*\/?>|\r?\n/i);
+  const frag = document.createDocumentFragment();
+  let currentSection = '', bulletUl = null, actionUl = null, memoLines = [];
+  function flushBullets() { if (bulletUl) { frag.appendChild(bulletUl); bulletUl = null; } }
+  function flushActions() { if (actionUl) { frag.appendChild(actionUl); actionUl = null; } }
+  function flushMemo() { if (memoLines.length) { const pre = document.createElement('pre'), code = document.createElement('code'); code.textContent = memoLines.join('\n'); pre.appendChild(code); frag.appendChild(pre); memoLines = []; } }
+  function decodeBasic(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
+  lines.forEach(function(rawLine) {
+    const cleaned = decodeBasic(stripStrayTags(rawLine)).trim();
+    if (!cleaned) { flushBullets(); flushActions(); return; }
+    const headerMatch = cleaned.match(/^(【[^】]+】)\s*(.*)$/);
+    if (headerMatch) {
+      flushBullets(); flushActions(); flushMemo();
+      currentSection = headerMatch[1];
+      const h = document.createElement('h3'); h.className = 'insight-section-title'; h.textContent = currentSection; frag.appendChild(h);
+      if (headerMatch[2]) { const p = document.createElement('p'); p.textContent = headerMatch[2]; frag.appendChild(p); }
       return;
     }
-    const rawHtml = bodyEl.innerHTML || '';
-    const lines = rawHtml.split(/<br\s*\/?>|\r?\n/i);
-    const frag = document.createDocumentFragment();
-    let currentSection = '', bulletUl = null, actionUl = null, memoLines = [];
-    function flushBullets() { if (bulletUl) { frag.appendChild(bulletUl); bulletUl = null; } }
-    function flushActions() { if (actionUl) { frag.appendChild(actionUl); actionUl = null; } }
-    function flushMemo() {
-      if (memoLines.length) {
-        const pre = document.createElement('pre'), code = document.createElement('code');
-        code.textContent = memoLines.join('\n'); pre.appendChild(code); frag.appendChild(pre); memoLines = [];
-      }
+    if (currentSection.indexOf('メモ') !== -1) { memoLines.push(cleaned); return; }
+    const actionMatch = cleaned.match(/^(?:[1-9][.．\)]|[①②③④⑤])\s*(.+)$/);
+    if (actionMatch && (currentSection.indexOf('ステップ') !== -1 || currentSection.indexOf('アクション') !== -1 || /^[1-9][.．\)]/.test(cleaned))) {
+      flushBullets(); flushMemo();
+      if (!actionUl) { actionUl = document.createElement('ul'); actionUl.className = 'action-checklist'; }
+      const li = document.createElement('li'); li.textContent = actionMatch[1]; actionUl.appendChild(li); return;
     }
-    function decodeBasic(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
-    lines.forEach(function(rawLine) {
-      const cleaned = decodeBasic(stripStrayTags(rawLine)).trim();
-      if (!cleaned) { flushBullets(); flushActions(); return; }
-      const headerMatch = cleaned.match(/^(【[^】]+】)\s*(.*)$/);
-      if (headerMatch) {
-        flushBullets(); flushActions(); flushMemo();
-        currentSection = headerMatch[1];
-        const h = document.createElement('h3'); h.className = 'insight-section-title'; h.textContent = currentSection; frag.appendChild(h);
-        if (headerMatch[2]) { const p = document.createElement('p'); p.textContent = headerMatch[2]; frag.appendChild(p); }
-        return;
-      }
-      if (currentSection.indexOf('メモ') !== -1) { memoLines.push(cleaned); return; }
-      const actionMatch = cleaned.match(/^(?:[1-9][.．\)]|[①②③④⑤])\s*(.+)$/);
-      if (actionMatch && (currentSection.indexOf('ステップ') !== -1 || currentSection.indexOf('アクション') !== -1 || /^[1-9][.．\)]/.test(cleaned))) {
-        flushBullets(); flushMemo();
-        if (!actionUl) { actionUl = document.createElement('ul'); actionUl.className = 'action-checklist'; }
-        const li = document.createElement('li'); li.textContent = actionMatch[1]; actionUl.appendChild(li); return;
-      }
-      const bulletMatch = cleaned.match(/^(?:・|-|\*)\s*(.+)$/);
-      if (bulletMatch) {
-        flushActions(); flushMemo();
-        if (!bulletUl) { bulletUl = document.createElement('ul'); bulletUl.className = 'insight-bullet-list'; }
-        const li = document.createElement('li'); li.textContent = bulletMatch[1]; bulletUl.appendChild(li); return;
-      }
-      flushBullets(); flushActions(); flushMemo();
-      const p = document.createElement('p'); p.textContent = cleaned; frag.appendChild(p);
-    });
+    const bulletMatch = cleaned.match(/^(?:・|-|\*)\s*(.+)$/);
+    if (bulletMatch) {
+      flushActions(); flushMemo();
+      if (!bulletUl) { bulletUl = document.createElement('ul'); bulletUl.className = 'insight-bullet-list'; }
+      const li = document.createElement('li'); li.textContent = bulletMatch[1]; bulletUl.appendChild(li); return;
+    }
     flushBullets(); flushActions(); flushMemo();
-    if (frag.childNodes.length) { bodyEl.innerHTML = ''; bodyEl.appendChild(frag); }
+    const p = document.createElement('p'); p.textContent = cleaned; frag.appendChild(p);
   });
+  flushBullets(); flushActions(); flushMemo();
+  if (frag.childNodes.length) { bodyEl.innerHTML = ''; bodyEl.appendChild(frag); }
+});
 
-  // Cleanup legacy generic boilerplate checklists and empty optional sections
-  (function cleanupEmptyAndGenericSections() {
-    const GENERIC_MARKER = '影響範囲と新しい可能性を棚卸しする';
-    const PLACEHOLDER_MARKER = '{{PREEMPTIVE_MEMO_HTML}}';
-
-    document.querySelectorAll('.action-timeline-box').forEach(function(box) {
-      const text = (box.textContent || '').trim();
-      const items = Array.from(box.querySelectorAll('li')).filter(function(li) {
-        return (li.textContent || '').trim().length > 0;
-      });
-      if (text.indexOf(GENERIC_MARKER) !== -1 || text.indexOf(PLACEHOLDER_MARKER) !== -1 || items.length === 0) {
-        box.style.display = 'none';
-        if (box.id === 'sec-actions') {
-          document.querySelectorAll('.quick-jump-bar a[href="#sec-actions"]').forEach(function(a) {
-            a.style.display = 'none';
-          });
-        }
-      }
-    });
-
-    if (!document.getElementById('sec-actions')) {
-      document.querySelectorAll('.quick-jump-bar a[href="#sec-actions"]').forEach(function(a) {
-        a.style.display = 'none';
-      });
+(function cleanupEmptyAndGenericSections() {
+  const GENERIC_MARKER = '影響範囲と新しい可能性を棚卸しする';
+  const PLACEHOLDER_MARKER = '{{PREEMPTIVE_MEMO_HTML}}';
+  document.querySelectorAll('.action-timeline-box').forEach(function(box) {
+    const text = (box.textContent || '').trim();
+    const items = Array.from(box.querySelectorAll('li')).filter(function(li) { return (li.textContent || '').trim().length > 0; });
+    if (text.indexOf(GENERIC_MARKER) !== -1 || text.indexOf(PLACEHOLDER_MARKER) !== -1 || items.length === 0) {
+      box.style.display = 'none';
+      if (box.id === 'sec-actions') document.querySelectorAll('.quick-jump-bar a[href="#sec-actions"]').forEach(function(a) { a.style.display = 'none'; });
     }
-
-    document.querySelectorAll('.insight-body').forEach(function(bodyEl) {
-      bodyEl.querySelectorAll('.action-checklist, .insight-bullet-list').forEach(function(listEl) {
-        const listText = (listEl.textContent || '').trim();
-        const hasItems = Array.from(listEl.querySelectorAll('li')).some(function(li) {
-          return (li.textContent || '').trim().length > 0;
-        });
-        if (listText.indexOf(GENERIC_MARKER) !== -1 || !hasItems) {
-          listEl.style.display = 'none';
-        }
-      });
-
-      bodyEl.querySelectorAll('.insight-section-title').forEach(function(titleEl) {
-        if (!(titleEl.textContent || '').trim()) {
-          titleEl.style.display = 'none';
-          return;
-        }
-        let hasVisibleContent = false;
-        let next = titleEl.nextElementSibling;
-        while (next && !next.classList.contains('insight-section-title')) {
-          if (next.style.display !== 'none' && (next.textContent || '').trim().length > 0) {
-            hasVisibleContent = true;
-            break;
-          }
-          next = next.nextElementSibling;
-        }
-        if (!hasVisibleContent) {
-          titleEl.style.display = 'none';
-        }
-      });
-    });
-  })();
-
-  document.querySelectorAll('.insight-body pre').forEach(pre => {
-    if (pre.closest('.code-snippet-box')) return;
-    const box = document.createElement('div'); box.className = 'code-snippet-box';
-    const header = document.createElement('div'); header.className = 'code-snippet-header';
-    header.innerHTML = '<span class="code-lang">SNIPPET</span><button type="button" class="copy-btn">Copy</button>';
-    pre.parentNode.insertBefore(box, pre); box.appendChild(header); box.appendChild(pre);
   });
-
-  document.querySelectorAll('.code-snippet-box .copy-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      const box = this.closest('.code-snippet-box');
-      const codeEl = box ? box.querySelector('code, pre') : null;
-      if (!codeEl || !navigator.clipboard) return;
-      navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => {
-        const orig = this.textContent; this.textContent = 'Copied!'; this.classList.add('copied');
-        setTimeout(() => { this.textContent = orig; this.classList.remove('copied'); }, 1800);
-      });
+  if (!document.getElementById('sec-actions')) document.querySelectorAll('.quick-jump-bar a[href="#sec-actions"]').forEach(function(a) { a.style.display = 'none'; });
+  document.querySelectorAll('.insight-body').forEach(function(bodyEl) {
+    bodyEl.querySelectorAll('.action-checklist, .insight-bullet-list').forEach(function(listEl) {
+      const listText = (listEl.textContent || '').trim();
+      const hasItems = Array.from(listEl.querySelectorAll('li')).some(function(li) { return (li.textContent || '').trim().length > 0; });
+      if (listText.indexOf(GENERIC_MARKER) !== -1 || !hasItems) listEl.style.display = 'none';
+    });
+    bodyEl.querySelectorAll('.insight-section-title').forEach(function(titleEl) {
+      if (!(titleEl.textContent || '').trim()) { titleEl.style.display = 'none'; return; }
+      let hasVisibleContent = false, next = titleEl.nextElementSibling;
+      while (next && !next.classList.contains('insight-section-title')) {
+        if (next.style.display !== 'none' && (next.textContent || '').trim().length > 0) { hasVisibleContent = true; break; }
+        next = next.nextElementSibling;
+      }
+      if (!hasVisibleContent) titleEl.style.display = 'none';
     });
   });
+})();
 
-  document.querySelectorAll('.action-checklist li').forEach(item => {
-    item.setAttribute('role', 'checkbox');
-    item.setAttribute('aria-checked', item.classList.contains('is-checked') ? 'true' : 'false');
-    item.addEventListener('click', function(e) {
-      if (e.target.closest('a')) return;
-      const checked = this.classList.toggle('is-checked');
-      this.setAttribute('aria-checked', checked ? 'true' : 'false');
+document.querySelectorAll('.insight-body pre').forEach(pre => {
+  if (pre.closest('.code-snippet-box')) return;
+  const box = document.createElement('div'); box.className = 'code-snippet-box';
+  const header = document.createElement('div'); header.className = 'code-snippet-header';
+  header.innerHTML = '<span class="code-lang">SNIPPET</span><button type="button" class="copy-btn">Copy</button>';
+  pre.parentNode.insertBefore(box, pre); box.appendChild(header); box.appendChild(pre);
+});
+
+document.querySelectorAll('.code-snippet-box .copy-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const box = this.closest('.code-snippet-box');
+    const codeEl = box ? box.querySelector('code, pre') : null;
+    if (!codeEl || !navigator.clipboard) return;
+    navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => {
+      const orig = this.textContent; this.textContent = 'Copied!'; this.classList.add('copied');
+      setTimeout(() => { this.textContent = orig; this.classList.remove('copied'); }, 1800);
     });
   });
 });
-  </script>
+
+document.querySelectorAll('.action-checklist li').forEach(item => {
+  item.setAttribute('role', 'checkbox');
+  item.setAttribute('aria-checked', item.classList.contains('is-checked') ? 'true' : 'false');
+  item.addEventListener('click', function(e) {
+    if (e.target.closest('a')) return;
+    const checked = this.classList.toggle('is-checked');
+    this.setAttribute('aria-checked', checked ? 'true' : 'false');
+  });
+});
+});
+</script>
 </body>
 </html>
