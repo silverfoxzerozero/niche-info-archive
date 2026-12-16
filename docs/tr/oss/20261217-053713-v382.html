@@ -1,0 +1,132 @@
+<style data-ginko-warmth="true">[data-atmosphere="lounge-glow"] { background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.24), rgba(120, 53, 15, 0.28) 65%, rgba(28, 25, 23, 0.88) 100%) !important; border-color: rgba(251, 191, 36, 0.48) !important; }[data-atmosphere="welcome-lounge"] { background: linear-gradient(145deg, rgba(69, 26, 3, 0.58) 0%, rgba(28, 25, 23, 0.92) 100%) !important; border-color: rgba(251, 191, 36, 0.48) !important; }.index-card { background: rgba(38, 29, 24, 0.82) !important; border: 1px solid rgba(251, 191, 36, 0.25) !important; border-radius: 14px !important; transition: transform 0.2s ease, border-color 0.2s ease; }.index-card:hover { border-color: rgba(251, 191, 36, 0.65) !important; transform: translateY(-2px); }.index-card h3 a { color: #fef3c7 !important; }</style>
+---
+lang: tr
+layout: default
+title: "[Traefik] v3.8.2 Sürümü Yayınlandı: ServersTransport için TLS Seçenekleri Eklendi ve ACME Güncellendi"
+date: 2026-12-17
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-17</span>
+</nav>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★★☆（Özenle Seçilmiş Güncelleme）</span>
+      <time datetime="2026-12-17">覚書日: 2026-12-17</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★★☆ / Özenle Seçilmiş Güncelleme</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-17</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>[Traefik] v3.8.2 Sürümü Yayınlandı: ServersTransport için TLS Seçenekleri Eklendi ve ACME Güncellendi</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>[Traefik] v3.8.2 Sürümü Yayınlandı: ServersTransport için TLS Seçenekleri Eklendi ve ACME Güncellendi</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 銀狐の考察</a>
+    <a href="#sec-actions">🧭 先回りメモ</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>Ev sunucusunda ters vekil sunucu (reverse proxy) olarak Traefik v3 kullanan mühendisler</li>
+<li>Arka uç (backend) servisleri ile TLS iletişimini ve ServersTransport&#39;u ayrıntılı olarak yönetmek isteyenler</li>
+<li>Let&#39;s Encrypt gibi ACME protokollerini ve eklenti özelliklerini güncel tutmak isteyenler</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>HTTP ve TCP ServersTransport&#39;a TLS seçenekleri eklendi, böylece arka uç iletişim şifreleme ayarları daha esnek hale geldi.</li>
+<li>ACME kütüphanesi (lego v5.9.0) ve eklenti ile ilgili araç zinciri güncellendi.</li>
+<li>Kuantum sonrası anahtar paylaşımı ile ilgili TLS belgelerinin iyileştirilmesi ve OpenTelemetry bayt ölçümü birim düzeltmeleri dahildir.</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ServersTransport TLS Seçenekleri</strong></td><td class="col-old">HTTP / TCP ServersTransport&#39;ta özel TLS seçenek ayarları sınırlıydı</td><td class="col-new">HTTP ve TCP ServersTransport&#39;a doğrudan TLS seçenekleri eklendi</td><td>Arka uç sunucularıyla iletişimde şifreleme ve sertifika doğrulama ayrıntı düzeyi hassas bir şekilde kontrol edilebilir</td></tr>
+<tr><td><strong>ACME (lego) Kütüphanesi</strong></td><td class="col-old">Eski lego v5 serisi sürümleri kullanılıyordu</td><td class="col-new">github.com/go-acme/lego/v5, v5.9.0 sürümüne güncellendi</td><td>Let&#39;s Encrypt ve benzeri kaynaklardan sertifika alma sürecindeki kararlılık ve hata düzeltmeleri yansıtıldı</td></tr>
+<tr><td><strong>Eklentiler ve Araç Zinciri</strong></td><td class="col-old">Go araç zinciri ile yaegi/wazero&#39;nun eski sürümleriyle derleniyordu</td><td class="col-new">Go 1.27.5, yaegi v2.0.2 ve wazero v1.12.0 sürümlerine güncellendi</td><td>Wasm eklentileri gibi çalışma ortamları yenilendi, performans ve uyumluluk arttı</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の考察</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      [3 Satırda Özet]<br>Bu v3.8.2 sürümü, temel olarak ServersTransport&#39;a eklenen TLS seçeneklerine odaklanıyor ve arka uç iletişim güvenliğini daha da artırmamıza olanak tanıyor, bu harika.<br>ACME kütüphanesinin güncellenmesi ve eklenti araç zincirinin yenilenmesi de dahil edilmiş, bu da sağlam bir bakım sürümü izlenimi veriyor.<br>Kendi ortamım için, iç kapsayıcılarla iletişim kurarken TLS doğrulama ayarlarını gözden geçirmek adına iyi bir fırsat olacak gibi görünüyor.<br><br>[Akış]<br>Adım 1. Şu anda çalışan Traefik kapsayıcısının sürümünü ve ServersTransport kullanan yönlendirici/servis ayarlarını gözden geçirin.<br>Adım 2. Staging ortamında veya yerelde kapsayıcı imajını v3.8.2&#39;ye yükseltin ve arka uç ile TLS iletişiminde herhangi bir sorun olup olmadığını kontrol edin.<br>Adım 3. Sorun yoksa üretim ortamını güncelleyin ve günlüklerden (log) OpenTelemetry metriklerinin veya sertifika yenileme işlemlerinin normal çalışıp çalışmadığını takip edin.<br><br>[Doğrulama ve Öncelik Notları]<br>1. traefik.yml veya dinamik yapılandırmada (Dynamic Config) serversTransport ayar farklarını kontrol edin.<br>2. Komut satırı veya API üzerinden &quot;traefik healthcheck&quot; komutunu ve metrik çıkış değerlerinin (OpenTelemetry) değişip değişmediğini test edin.<br>3. Kuantum sonrası anahtar paylaşımı ile ilgili belgeler de yayınlandığından, gelecekteki şifreleme yöntemlerine hazırlık olması açısından göz gezdirin.
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box"><h2>🧭 先回りメモ</h2><ul class="action-checklist"><li><div class="action-step-title">1. traefik.yml veya dinamik yapılandırmada (Dynamic Config) serversTransport ayar farklarını kontrol edin.</div></li>
+<li><div class="action-step-title">2. Komut satırı veya API üzerinden &quot;traefik healthcheck&quot; komutunu ve metrik çıkış değerlerinin (OpenTelemetry) değişip değişmediğini test edin.</div></li>
+<li><div class="action-step-title">3. Kuantum sonrası anahtar paylaşımı ile ilgili belgeler de yayınlandığından, gelecekteki şifreleme yöntemlerine hazırlık olması açısından göz gezdirin.</div></li></ul></section>
+
+  <div style="margin:14px 0;padding:12px 16px;background:rgba(125,211,252,0.07);border:1px solid rgba(125,211,252,0.3);border-radius:10px;font-size:0.88rem;">
+ 📚 <strong>この作品・ツールの基本ガイド：</strong>
+ <a href="/niche-info-archive/catalog/#traefik">「Traefik」の魅力・他との違い・最初の一歩を見る &rarr;</a>
+ </div>
+
+  <section class="cta-box sake-relax-box">
+    <div class="cta-badge">🥃 検証・攻略のあとの息抜き｜銀狐の酔酒と良肴</div>
+    <h3>今夜のセッション終わりに、ほっと一息つきませんか？</h3>
+    <p>コードや設定と向き合ったあと、あるいは強敵との死闘を終えた夜は、お気に入りの一杯と肴で肩の力を抜くのが一番です。書庫主・銀狐が今夜おすすめしたい「酔酒と良肴」の記録や、追跡中の作品・ツール図鑑もぜひ覗いてみてください。</p>
+    <div class="cta-buttons">
+      <a href="/niche-info-archive/sake/" class="btn-cta btn-amazon">🥃 今夜の酔酒と良肴を覗く &rarr;</a>
+      <a href="/niche-info-archive/catalog/" class="btn-cta btn-rakuten">📚 追跡作品・ツール図鑑を見る &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートを読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。「酔酒と良肴」では毎晩のおすすめ晩酌ペアリングも記録中。</p>
+      </div>
+    </div>
+    <a href="/niche-info-archive/sake/" class="nav-x-pill">🥃 今夜の酔酒と良肴を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/traefik/traefik/releases/tag/v3.8.2" target="_blank" rel="noopener">https://github.com/traefik/traefik/releases/tag/v3.8.2</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
