@@ -1,0 +1,148 @@
+---
+layout: default
+title: "【Immich】v4.0.0-rc.2検証ガイド！破壊的変更と再開可能アップロード機能"
+date: 2026-12-16
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-16</span>
+</nav>
+
+<div class="pr-notice">
+  <strong>【PR】</strong> 当書庫はアフィリエイトプログラムに参加しています。
+</div>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★★☆（破壊的変更・検証必要）</span>
+      <time datetime="2026-12-16">覚書日: 2026-12-16</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★★☆ / 破壊的変更・検証必要</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-16</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>【Immich】v4.0.0-rc.2検証ガイド！破壊的変更と再開可能アップロード機能</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>【Immich】v4.0.0-rc.2検証ガイド！破壊的変更と再開可能アップロード機能</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 気づき・手順</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>ImmichのメジャーバージョンRC版を早期検証したい自宅サーバー管理者</li>
+<li>API連携やサードパーティツールでImmichの検索機能を利用しているエンジニア</li>
+<li>大容量写真・動画の安定アップロード環境を整えたいユーザー</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>v4.0.0-rc.2がリリースされ、検索APIレスポンス変更などの破壊的変更が導入されました。</li>
+<li>大容量ファイル転送に役立つレジューム可能アップロード（Resumable uploads）が新規実装されました。</li>
+<li>RC版（リリース候補版）のため、検証の際は事前にDBおよびライブラリのバックアップが必須です。</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>.env / IMMICH_VERSION</strong></td><td class="col-old">既存の安定版タグ（v1.x等）</td><td class="col-new">v4.0.0-rc.2 または v4-rc を指定</td><td>RC版テスト環境への切替。本番環境適用時は必ずデータバックアップを実施</td></tr>
+<tr><td><strong>検索APIレスポンス (Server)</strong></td><td class="col-old">検索結果にアルバム（albums）やファセット（facets）が含まれていた</td><td class="col-new">検索レスポンスからアルバムとファセットが削除された</td><td>外部スクリプトやサードパーティ製アプリで検索APIを利用している場合に修整が必要</td></tr>
+<tr><td><strong>バックアップ機能フラグ (Server)</strong></td><td class="col-old">バックアップ用機能フラグが存在していた</td><td class="col-new">バックアップ機能フラグが削除された</td><td>該当フラグに依存した構成がある場合は設定の再確認が必要</td></tr>
+<tr><td><strong>ファイルアップロード (Server)</strong></td><td class="col-old">通信切断時に最初から再アップロードが必要だった</td><td class="col-new">レジューム可能アップロード（Resumable uploads）に対応</td><td>ネットワークが不安定な環境や大容量動画の保存がより安定化</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の視点：この更新がひらく新しい可能性（気づき）</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      【3行まとめ】<br>・v4.0.0-rc.2が登場し、検索APIの仕様変更など次期メジャー版に向けた内部整理が進んでいます。<br>・途中で通信が切れても再開できるレジューム機能が追加され、大容量メディアの保存が格段に便利になります。<br>・メジャーバージョンのRC版ですので、必ずDBと写真データのバックアップを取ってから検証しましょう。<br><br>【流れ】<br>・ステップ1：PostgreSQL DBと写真ボリュームのバックアップを取得する → ステップ2：.envのIMMICH_VERSIONをv4.0.0-rc.2に変更する → ステップ3：docker compose pull ＆＆ docker compose up -d を実行して検証環境を再起動する<br><br>【検証・優先メモ】<br>・.env 設定差分メモ：<br>IMMICH_VERSION=v4.0.0-rc.2<br><br>・更新・再起動コマンド：<br>docker compose pull &amp;&amp; docker compose up -d<br><br>※RC版の検証を行う際は、事故を防ぐため本番用DBのダンプファイル（pg_dump）を必ずお手元に確保しておいてくださいね。<br><br>【今すぐ実行する3ステップ】<br>1. データベースと写真ライブラリのフルバックアップを取得する<br>2. 検証環境の.envでIMMICH_VERSIONをv4.0.0-rc.2に更新する<br>3. コンテナを起動し、検索動作やモバイルアプリからのアップロード処理を確認する
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box">
+    <h2>🧭 今すぐ実行する3ステップ（チェックリスト）</h2>
+    <ul class="action-checklist">
+      <li>
+        <div class="action-step-title">1. 影響範囲と新しい可能性を棚卸しする</div>
+        <div class="action-step-desc">上記の比較表と「銀狐の視点」を照らし合わせ、ご自身の環境・運用・プレイスタイルにどう活かせるかを整理します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">2. 公式の一次情報で前提条件を確認する</div>
+        <div class="action-step-desc">公式発表元（<a href="https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2" target="_blank" rel="noopener">https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2</a>）にて、対象バージョンや細かな適用条件を確認します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">3. 必要な環境・装備を整えて実践へ移す</div>
+        <div class="action-step-desc">必要に応じて「Synology DiskStation NAS」などの関連機材や資料を準備し、検証環境や実践ワークフローへ取り入れます。</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sec-next-needs" class="target-box" aria-label="このあと必要になること">
+    <div class="target-title">🧭 このあと必要になること（銀狐の先回りメモ）</div>
+    
+  </section>
+
+  <section class="cta-box">
+    <div class="cta-badge">PR・課題解決＆快適化アイテム</div>
+    <h3>「Synology DiskStation NAS」の最新価格・在庫をチェック</h3>
+    <p>今回のアップデート・仕様変更に合わせて揃えておきたい関連機材・参考資料です。</p>
+    <div class="cta-buttons">
+      <a href="https://www.amazon.co.jp/s?k=Synology%20DiskStation%20NAS" target="_blank" rel="nofollow noopener" class="btn-cta btn-amazon">Amazonで探す &rarr;</a>
+      <a href="https://search.rakuten.co.jp/search/mall/Synology%20DiskStation%20NAS/" target="_blank" rel="nofollow noopener" class="btn-cta btn-rakuten">楽天市場で比較する &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートや公的要項を読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。Xでは毎晩のおすすめ酔酒と良肴も発信中。</p>
+      </div>
+    </div>
+    <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">Xで銀狐を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2" target="_blank" rel="noopener">https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
