@@ -29,7 +29,7 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
   <a href="/niche-info-archive/sake/" class="hub-banner-card hub-banner-sake">
     <span class="hub-banner-badge">RELAX</span>
     <strong>🥃 今夜の酔酒と良肴（息抜き処）</strong>
-    <p>検証や攻略のあとに。おすすめの銘酒と肴のペアリング＆YouTube Shorts連携コーナーです。</p>
+    <p>検証や攻略のあとに。書庫主・銀狐が選ぶおすすめの銘酒と肴のペアリング記録です。</p>
   </a>
 </div>
 
@@ -48,7 +48,8 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 </div>
 
 <div class="index-grid">
-  <article class="index-card" data-category="OSS" data-title="[Traefik] Розширення та оптимізація налаштувань TLS у ServersTransport для підключення до бекенду"><div><span class="badge badge-oss">🛠️ OSS та Інфра</span><h3><a href="/niche-info-archive/uk/oss/20261216-232325-v3722.html">[Traefik] Розширення та оптимізація налаштувань TLS у ServersTransport для підключення до бекенду</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+  <article class="index-card" data-category="OSS" data-title="[OSS] v382"><div><span class="badge badge-oss">🛠️ OSS та Інфра</span><h3><a href="/niche-info-archive/uk/oss/20261216-233927-v382.html">[OSS] v382</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+<article class="index-card" data-category="OSS" data-title="[Traefik] Розширення та оптимізація налаштувань TLS у ServersTransport для підключення до бекенду"><div><span class="badge badge-oss">🛠️ OSS та Інфра</span><h3><a href="/niche-info-archive/uk/oss/20261216-232325-v3722.html">[Traefik] Розширення та оптимізація налаштувань TLS у ServersTransport для підключення до бекенду</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Immich】Критичні зміни перед v4.0.0 та застереження щодо автентифікації"><div><span class="badge badge-oss">🛠️ OSS та Інфра</span><h3><a href="/niche-info-archive/uk/oss/20261216-231625-v400-rc1.html">【Immich】Критичні зміни перед v4.0.0 та застереження щодо автентифікації</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Docker Compose】Реліз v5.8.0! Можливість визначати разові та регулярні завдання у файлі Compose"><div><span class="badge badge-oss">🛠️ OSS та Інфра</span><h3><a href="/niche-info-archive/uk/oss/20261216-231038-v580.html">【Docker Compose】Реліз v5.8.0! Можливість визначати разові та регулярні завдання у файлі Compose</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="[Immich] Посібник з перевірки v4.0.0-rc.2! Критичні зміни та функція відновлення завантаження"><div><span class="badge badge-oss">🛠️ OSS та Інфра</span><h3><a href="/niche-info-archive/uk/oss/20261216-212931-v400-rc2.html">[Immich] Посібник з перевірки v4.0.0-rc.2! Критичні зміни та функція відновлення завантаження</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
