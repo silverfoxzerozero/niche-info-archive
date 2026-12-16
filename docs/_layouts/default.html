@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title }} | NICHE ARCHIVE 一次情報差分ラボ</title>
+  <title>{{ page.title }} | 銀狐の書庫（GIN-KO ARCHIVE）</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBEKQBL3B5"></script>
   <script>
@@ -14,32 +14,34 @@
   </script>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #151f32;
-      --surface-light: #1e293b;
+      --bg: #080c16;
+      --surface: #111827;
+      --surface-light: #1a2336;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #2d3b55;
+      --silver: #e2e8f0;
+      --accent: #7dd3fc;
+      --amber: #f59e0b;
+      --border: #28354d;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #162038 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.8;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .site-nav {
-      background: linear-gradient(135deg, #020617 0%, #1e1b4b 100%);
+      background: rgba(8, 12, 22, 0.88);
       border-bottom: 1px solid var(--border);
       padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
     .nav-inner {
       max-width: 980px;
@@ -47,14 +49,33 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
     .site-logo {
       font-weight: 800;
-      font-size: 1.15rem;
-      color: #fff;
-      letter-spacing: 0.03em;
+      font-size: 1.12rem;
+      color: var(--silver);
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .site-logo span { color: #38bdf8; }
+    .site-logo span { color: var(--amber); font-weight: 700; font-size: 0.88rem; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+    }
+    .nav-x-pill {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24 !important;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
     .container {
       max-width: 980px;
       margin: 24px auto 64px;
@@ -66,10 +87,10 @@
       margin-bottom: 12px;
     }
     .pr-notice {
-      background: rgba(56, 189, 248, 0.08);
-      border-left: 4px solid var(--accent);
+      background: rgba(125, 211, 252, 0.06);
+      border-left: 3px solid var(--silver);
       padding: 10px 14px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
       border-radius: 6px;
       margin-bottom: 20px;
@@ -79,7 +100,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 28px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
     }
     .meta-row {
       display: flex;
@@ -98,10 +119,10 @@
       font-weight: 700;
       color: #fff;
     }
-    .badge-game { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
-    .badge-oss { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
-    .badge-gear { background: linear-gradient(135deg, #10b981, #059669); }
-    .badge-subsidy { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .badge-game { background: linear-gradient(135deg, #db2777, #7c3aed); }
+    .badge-oss { background: linear-gradient(135deg, #0284c7, #1d4ed8); }
+    .badge-gear { background: linear-gradient(135deg, #059669, #047857); }
+    .badge-subsidy { background: linear-gradient(135deg, #d97706, #b45309); }
     .impact-pill {
       display: inline-flex;
       align-items: center;
@@ -115,17 +136,18 @@
       font-weight: 700;
     }
     h1 {
-      font-size: 1.65rem;
-      line-height: 1.38;
+      font-size: 1.62rem;
+      line-height: 1.4;
       margin: 0 0 18px;
       color: #fff;
+      letter-spacing: 0.02em;
     }
     h2 {
-      font-size: 1.18rem;
-      border-bottom: 2px solid var(--border);
+      font-size: 1.16rem;
+      border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
       margin-top: 32px;
-      color: #fff;
+      color: var(--silver);
     }
     .hero-image-box img {
       width: 100%;
@@ -146,8 +168,8 @@
       color: #fff;
     }
     .target-box {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.32);
       border-radius: 10px;
       padding: 16px 20px;
       margin-top: 22px;
@@ -178,7 +200,7 @@
     }
     .summary-box {
       background: var(--surface-light);
-      border: 1px solid #3b4c68;
+      border: 1px solid #334463;
       border-radius: 10px;
       padding: 18px 22px;
       margin-top: 20px;
@@ -191,14 +213,14 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.92rem;
-      background: #111927;
+      background: #0d1322;
     }
     .spec-table th {
-      background: #090e17;
-      color: #38bdf8;
+      background: #070b14;
+      color: var(--accent);
       text-align: left;
       padding: 12px 14px;
-      border-bottom: 2px solid var(--border);
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     .spec-table td {
@@ -209,21 +231,21 @@
     .spec-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
     .col-old { color: #94a3b8; }
     .col-new {
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.07);
+      color: #bae6fd;
+      background: rgba(125, 211, 252, 0.08);
       font-weight: 600;
     }
     .commentary-box {
-      background: linear-gradient(145deg, #1e293b, #172033);
-      border-left: 4px solid #38bdf8;
+      background: linear-gradient(145deg, #1a2336, #131b2b);
+      border-left: 4px solid var(--amber);
       padding: 18px 22px;
       border-radius: 8px;
       margin-top: 28px;
     }
-    .commentary-box h2 { margin-top: 0; border: none; padding: 0; }
+    .commentary-box h2 { margin-top: 0; border: none; padding: 0; color: #fbbf24; }
     .cta-box {
-      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
-      border: 1px solid #4f46e5;
+      background: linear-gradient(135deg, #171c33 0%, #262247 100%);
+      border: 1px solid #4338ca;
       border-radius: 12px;
       padding: 24px;
       margin-top: 32px;
@@ -231,7 +253,7 @@
     }
     .cta-badge {
       display: inline-block;
-      background: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.12);
       font-size: 0.72rem;
       padding: 2px 10px;
       border-radius: 999px;
@@ -258,8 +280,22 @@
     .btn-cta:hover { transform: translateY(-2px); opacity: 0.92; }
     .btn-amazon { background: linear-gradient(135deg, #f59e0b, #d97706); }
     .btn-rakuten { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .author-card {
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .author-info strong { color: var(--silver); font-size: 0.96rem; }
+    .author-info p { margin: 4px 0 0; font-size: 0.84rem; color: var(--text-muted); }
     .related-box {
-      margin-top: 30px;
+      margin-top: 26px;
       background: var(--surface-light);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -269,12 +305,20 @@
     .related-list { margin: 10px 0 0; padding-left: 18px; }
     .related-list li { margin-bottom: 6px; font-size: 0.92rem; }
     .source-footer {
-      margin-top: 26px;
+      margin-top: 24px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
       font-size: 0.84rem;
       color: var(--text-muted);
       word-break: break-all;
+    }
+    .site-footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
     .filter-bar {
       display: flex;
@@ -294,9 +338,9 @@
       transition: all 0.15s;
     }
     .filter-btn:hover, .filter-btn.active {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
+      background: var(--silver);
+      color: #080c16;
+      border-color: var(--silver);
     }
     .search-input {
       width: 100%;
@@ -325,7 +369,7 @@
       justify-content: space-between;
       transition: border-color 0.2s, transform 0.15s;
     }
-    .index-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .index-card:hover { border-color: var(--amber); transform: translateY(-2px); }
     .index-card h3 { font-size: 1.02rem; margin: 10px 0 8px; line-height: 1.45; }
     .index-card h3 a { color: #fff; }
     .index-date { font-size: 0.78rem; color: var(--text-muted); }
@@ -339,12 +383,18 @@
 <body>
   <header class="site-nav">
     <div class="nav-inner">
-      <a href="{{ site.baseurl }}/" class="site-logo">NICHE<span>ARCHIVE</span> // 一次情報差分ラボ</a>
-      <a href="{{ site.baseurl }}/" style="font-size:0.85rem;">記事一覧へ</a>
+      <a href="{{ site.baseurl }}/" class="site-logo">🦊 銀狐の書庫 <span>// GIN-KO ARCHIVE</span></a>
+      <div class="nav-links">
+        <a href="{{ site.baseurl }}/">書庫一覧</a>
+        <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">🥃 銀狐の酔と肴 (X)</a>
+      </div>
     </div>
   </header>
   <main class="container">
     {{ content }}
+    <footer class="site-footer">
+      Curated by <strong>銀狐</strong> &mdash; 一次情報・差分覚書 ＆ <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener">@silverfoxzer0</a>
+    </footer>
   </main>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
