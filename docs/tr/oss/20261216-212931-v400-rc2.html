@@ -1,0 +1,148 @@
+---
+layout: default
+title: "[Immich] v4.0.0-rc.2 Doğrulama Rehberi! Bozucu Değişiklikler ve Sürdürülebilir Yükleme Özelliği"
+date: 2026-12-16
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-16</span>
+</nav>
+
+<div class="pr-notice">
+  <strong>【PR】</strong> 当書庫はアフィリエイトプログラムに参加しています。
+</div>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★★☆（Bozucu Değişiklikler / Doğrulama Gerekli）</span>
+      <time datetime="2026-12-16">覚書日: 2026-12-16</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★★☆ / Bozucu Değişiklikler / Doğrulama Gerekli</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-16</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>[Immich] v4.0.0-rc.2 Doğrulama Rehberi! Bozucu Değişiklikler ve Sürdürülebilir Yükleme Özelliği</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>[Immich] v4.0.0-rc.2 Doğrulama Rehberi! Bozucu Değişiklikler ve Sürdürülebilir Yükleme Özelliği</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 気づき・手順</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>Immich ana sürüm RC sürümlerini erkenden test etmek isteyen ev sunucusu yöneticileri</li>
+<li>API entegrasyonları veya üçüncü taraf araçlar aracılığıyla Immich arama özelliğini kullanan mühendisler</li>
+<li>Büyük fotoğraf ve videolar için kararlı bir yükleme ortamı kurmak isteyen kullanıcılar</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>Arama API yanıt değişiklikleri gibi bozucu değişiklikler içeren v4.0.0-rc.2 sürümü yayınlandı.</li>
+<li>Büyük dosya aktarımlarına yardımcı olan sürdürülebilir yüklemeler (Resumable uploads) yeni eklendi.</li>
+<li>RC (Sürüm Adayı) sürümü olduğundan, test ederken önceden veritabanı ve kitaplık yedeği alınması zorunludur.</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>.env / IMMICH_VERSION</strong></td><td class="col-old">Mevcut kararlı etiketler (örn. v1.x)</td><td class="col-new">v4.0.0-rc.2 veya v4-rc olarak belirtin</td><td>RC test ortamına geçiş. Canlı ortama uygulamadan önce mutlaka verileri yedekleyin.</td></tr>
+<tr><td><strong>Arama API Yanıtı (Sunucu)</strong></td><td class="col-old">Arama sonuçları albümleri (albums) ve filtreleri (facets) içeriyordu</td><td class="col-new">Albümler ve filtreler arama yanıtından kaldırıldı</td><td>Harici betikler veya üçüncü taraf uygulamalar arama API&#39;sini kullanıyorsa düzeltme yapılması gerekir</td></tr>
+<tr><td><strong>Yedekleme Özelliği Bayrağı (Sunucu)</strong></td><td class="col-old">Yedekleme özellik bayrağı mevcuttu</td><td class="col-new">Yedekleme özellik bayrağı kaldırıldı</td><td>Yapılandırmanız bu bayrağa dayanıyorsa ayarları tekrar kontrol edin</td></tr>
+<tr><td><strong>Dosya Yükleme (Sunucu)</strong></td><td class="col-old">Bağlantı kesildiğinde yüklemeye en baştan başlanması gerekiyordu</td><td class="col-new">Sürdürülebilir yüklemeleri (Resumable uploads) destekler</td><td>Dengesiz ağ ortamlarında veya büyük videoları kaydederken artan kararlılık</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の視点：この更新がひらく新しい可能性（気づき）</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      [3 Satırlık Özet]<br>・v4.0.0-rc.2 yayınlandı ve arama API özellikleri de dahil olmak üzere bir sonraki ana sürüm için dahili düzenlemeler getiriyor.<br>・Kesintiye uğrayan aktarımlara devam edebilen sürdürülebilir yükleme özelliği eklendi, bu da büyük medya depolamasını çok daha kolay hale getiriyor.<br>・Ana sürüm RC olduğu için test etmeden önce mutlaka veritabanınızın ve fotoğraf verilerinizin yedeğini alın.<br><br>[Akış]<br>・1. Adım: PostgreSQL veritabanının ve fotoğraf birimlerinin yedeğini alın -&gt; 2. Adım: .env dosyasındaki IMMICH_VERSION değerini v4.0.0-rc.2 olarak değiştirin -&gt; 3. Adım: Doğrulama ortamını yeniden başlatmak için docker compose pull &amp;&amp; docker compose up -d komutunu çalıştırın<br><br>[Doğrulama / Öncelik Notları]<br>・.env yapılandırma farkı notları:<br>IMMICH_VERSION=v4.0.0-rc.2<br><br>・Güncelleme / Yeniden Başlatma komutu:<br>docker compose pull &amp;&amp; docker compose up -d<br><br>*RC sürümünü test ederken olası kazaları önlemek için canlı veritabanınızın döküm dosyasını (pg_dump) elinizin altında bulundurun.<br><br>[Hemen Uygulanacak 3 Adım]<br>1. Veritabanının ve fotoğraf kitaplığının tam yedeğini alın<br>2. Test ortamının .env dosyasında IMMICH_VERSION bilgisini v4.0.0-rc.2 olarak güncelleyin<br>3. Konteynerleri başlatın ve arama işlemlerini ile mobil uygulamadan yükleme süreçlerini kontrol edin
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box">
+    <h2>🧭 今すぐ実行する3ステップ（チェックリスト）</h2>
+    <ul class="action-checklist">
+      <li>
+        <div class="action-step-title">1. 影響範囲と新しい可能性を棚卸しする</div>
+        <div class="action-step-desc">上記の比較表と「銀狐の視点」を照らし合わせ、ご自身の環境・運用・プレイスタイルにどう活かせるかを整理します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">2. 公式の一次情報で前提条件を確認する</div>
+        <div class="action-step-desc">公式発表元（<a href="https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2" target="_blank" rel="noopener">https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2</a>）にて、対象バージョンや細かな適用条件を確認します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">3. 必要な環境・装備を整えて実践へ移す</div>
+        <div class="action-step-desc">必要に応じて「Synology DiskStation NAS」などの関連機材や資料を準備し、検証環境や実践ワークフローへ取り入れます。</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sec-next-needs" class="target-box" aria-label="このあと必要になること">
+    <div class="target-title">🧭 このあと必要になること（銀狐の先回りメモ）</div>
+    
+  </section>
+
+  <section class="cta-box">
+    <div class="cta-badge">PR・課題解決＆快適化アイテム</div>
+    <h3>「Synology DiskStation NAS」の最新価格・在庫をチェック</h3>
+    <p>今回のアップデート・仕様変更に合わせて揃えておきたい関連機材・参考資料です。</p>
+    <div class="cta-buttons">
+      <a href="https://www.amazon.co.jp/s?k=Synology%20DiskStation%20NAS" target="_blank" rel="nofollow noopener" class="btn-cta btn-amazon">Amazonで探す &rarr;</a>
+      <a href="https://search.rakuten.co.jp/search/mall/Synology%20DiskStation%20NAS/" target="_blank" rel="nofollow noopener" class="btn-cta btn-rakuten">楽天市場で比較する &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートや公的要項を読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。Xでは毎晩のおすすめ酔酒と良肴も発信中。</p>
+      </div>
+    </div>
+    <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">Xで銀狐を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2" target="_blank" rel="noopener">https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
