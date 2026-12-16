@@ -12,12 +12,12 @@ title: "今夜の酔酒と良肴｜銀狐の息抜き処"
 <p style="color:#94a3b8;font-size:0.93rem;">OSSの検証やゲーム攻略で頭を使ったあとに、肩の力を抜いて楽しめるお酒と肴の記録です。ショート動画でもサクッと眺められます。</p>
 
 <section class="cta-box" style="margin-top:18px;margin-bottom:24px;">
-  <div class="cta-badge">YOUTUBE SHORTS // 自動配信チャンネル</div>
-  <h3>🎬 銀狐の酔酒と良肴（YouTube Shorts）</h3>
-  <p>15〜30秒で今夜の一杯と相性抜群のおつまみをサクッと紹介しています。</p>
+  <div class="cta-badge">GINKO LOUNGE // 検証・攻略あとの息抜き処</div>
+  <h3>🥃 今夜の一杯と、相性抜群の良肴ペアリング</h3>
+  <p>コンテナ構築やボス攻略がひと段落したら、肩の力を抜いてゆっくりどうぞ。ショート動画の自動配信パイプラインも順次準備中です。</p>
   <div class="cta-buttons">
-    <a href="https://www.youtube.com/@silverfoxzer0/shorts" target="_blank" rel="noopener" class="btn-cta btn-rakuten">🎬 YouTube Shorts を開く &rarr;</a>
-    <a href="/niche-info-archive/" class="btn-cta btn-amazon">🦊 書庫一覧へ戻る</a>
+    <a href="/niche-info-archive/" class="btn-cta btn-amazon">🦊 書庫一覧へ戻る &rarr;</a>
+    <a href="/niche-info-archive/catalog/" class="btn-cta btn-rakuten">📚 作品・ツール図鑑を見る &rarr;</a>
   </div>
 </section>
 
