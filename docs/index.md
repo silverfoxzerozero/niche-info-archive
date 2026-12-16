@@ -14,6 +14,38 @@ title: "最新アップデート・差分アーカイブ一覧"
   
     <div class="index-card">
       <div>
+        <span class="badge badge-oss">🛠️ OSS / INFRA</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-095200-tory42408804v382.html">Traefik v3.8.2 リリースノートの重要変更点</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 09:52</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-oss">🛠️ OSS / INFRA</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-095143-455229168v400rc1.html">Immich v4.0.0-rc.1 運用注意点と破壊的変更のまとめ</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 09:51</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-095121-7523504123283104.html">【Hollow Knight: Silksong】ホロウナイト：シルクソング 大型無料コンテンツ「Sea of Sorrow」12月11日配信</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 09:51</div>
+    </div>
+
+    <div class="index-card">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-095114-5669733080302756.html">Core Keeper × デイヴ・ザ・ダイバーコラボアプデ解析：新商人コブラと寿司テーマ装備の性能まとめ</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 09:51</div>
+    </div>
+
+    <div class="index-card">
+      <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
         <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062921-4278837121319113.html">パッチ1.0.30 アップデート解析と実益データ</a></h3>
       </div>
