@@ -38,7 +38,6 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
   <button class="filter-btn" data-cat="GAME">🎮 Aktualizacje gier</button>
   <button class="filter-btn" data-cat="OSS">🛠️ OSS i Infra</button>
   <button class="filter-btn" data-cat="BOOKMARK">★ Zapisane</button>
-  <button type="button" id="randomArticleBtn" class="filter-btn random-pick-btn">🎲 Losowy wpis</button>
 </div>
 
 <input type="text" id="searchInput" class="search-input" placeholder="🔍 Szukaj gry, narzędzia lub słowa kluczowego...">
