@@ -4,12 +4,8 @@ layout: default
 title: "銀狐の書庫｜最新アップデート・要点一覧"
 ---
 
-<div class="pr-notice">
-  <strong>【PR】</strong> 当書庫はアフィリエイト広告を利用しています。世界で起こっているマニアックな最新アップデートや仕様変更の要点を構造化して自動配信しています。
-</div>
-
 <h1 style="word-break: keep-all; overflow-wrap: anywhere;">🦊 銀狐の最新情報・要点書庫</h1>
-<p style="color:#94a3b8; font-size:0.93rem;">Bağımsız oyunlar ve açık kaynak araçlar için özenle derlenmiş pratik yama notları.</p>
+<p style="color:#94a3b8; font-size:0.93rem;">海外インディーゲームやOSS・自宅サーバー基盤の一次リリースノートから、実用的な変更点だけを厳選して整理した銀狐の書庫です。</p>
 
 <details class="ginko-accordion">
   <summary>🦊 初めての方へ｜銀狐の書庫について・運営方針</summary>
@@ -17,19 +13,30 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
     <div class="curator-flex">
       <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
       <div class="curator-flex-body">
-        <p>当書庫は、自宅サーバー・コンテナ基盤を運用するインフラエンジニアであり、海外インディーゲームや機材カスタムを愛する「銀狐」が編纂する実用アーカイブです。</p>
-        <p>英語の一次リリースノートや専門資料の丸写し・過剰な煽り表現は行わず、<strong>「実際に何が変わったのか」「自分の環境や遊び方にどう活かせるのか」</strong>という事実と実践手順だけを、図解や比較表とともに整理しています。</p>
+        <p>当書庫は、自宅サーバー・コンテナ基盤を運用するインフラエンジニアであり、海外インディーゲームを愛する「銀狐」が編纂する実用アーカイブです。</p>
+        <p>英語の一次リリースノートの丸写しや過剰な煽り表現は行わず、<strong>「実際に何が変わったのか」「自分の環境や遊び方にどう活かせるのか」</strong>という事実と実践手順だけを、図解や比較表とともに整理しています。</p>
       </div>
     </div>
   </div>
 </details>
 
+<div class="hub-banner-grid">
+  <a href="/niche-info-archive/catalog/" class="hub-banner-card">
+    <span class="hub-banner-badge">CATALOG</span>
+    <strong>📚 追跡作品・ツール図鑑</strong>
+    <p>書庫で追っている全11のゲーム・OSSの魅力、始め方、メジャー技術との接点をまとめました。</p>
+  </a>
+  <a href="/niche-info-archive/sake/" class="hub-banner-card hub-banner-sake">
+    <span class="hub-banner-badge">RELAX</span>
+    <strong>🥃 今夜の酔酒と良肴（息抜き処）</strong>
+    <p>検証や攻略のあとに。おすすめの銘酒と肴のペアリング＆YouTube Shorts連携コーナーです。</p>
+  </a>
+</div>
+
 <div class="filter-bar">
   <button class="filter-btn active" data-cat="ALL">Tümü</button>
   <button class="filter-btn" data-cat="GAME">🎮 Oyun Güncellemeleri</button>
   <button class="filter-btn" data-cat="OSS">🛠️ OSS ve Altyapı</button>
-  <button class="filter-btn" data-cat="GEAR">⚙️ Donanım</button>
-  <button class="filter-btn" data-cat="SUBSIDY">📑 Destekler</button>
   <button class="filter-btn" data-cat="BOOKMARK">★ Yer İmleri</button>
   <button type="button" id="randomArticleBtn" class="filter-btn random-pick-btn">🎲 Rastgele Yazı</button>
 </div>
