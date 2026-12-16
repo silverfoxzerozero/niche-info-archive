@@ -1,0 +1,148 @@
+---
+layout: default
+title: "[Immich] Przewodnik weryfikacji v4.0.0-rc.2! Wstrząsające zmiany i funkcja wznawiania przesyłania"
+date: 2026-12-16
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-16</span>
+</nav>
+
+<div class="pr-notice">
+  <strong>【PR】</strong> 当書庫はアフィリエイトプログラムに参加しています。
+</div>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★★☆（Zmiany przełamujące / Wymagana weryfikacja）</span>
+      <time datetime="2026-12-16">覚書日: 2026-12-16</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★★☆ / Zmiany przełamujące / Wymagana weryfikacja</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-16</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>[Immich] Przewodnik weryfikacji v4.0.0-rc.2! Wstrząsające zmiany i funkcja wznawiania przesyłania</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>[Immich] Przewodnik weryfikacji v4.0.0-rc.2! Wstrząsające zmiany i funkcja wznawiania przesyłania</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 気づき・手順</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>Administratorzy serwerów domowych, którzy chcą wcześnie przetestować wersję RC głównego wydania Immich</li>
+<li>Inżynierowie korzystający z funkcji wyszukiwania Immich poprzez integracje API lub narzędzia zewnętrzne</li>
+<li>Użytkownicy, którzy chcą skonfigurować stabilne środowisko przesyłania dużych zdjęć i filmów</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>Wydano wersję v4.0.0-rc.2, wprowadzając zmiany przełamujące, takie jak modyfikacje odpowiedzi API wyszukiwania.</li>
+<li>Nowo zaimplementowano wznawiane przesyłanie (Resumable uploads), co pomaga w transferze dużych plików.</li>
+<li>Ze względu na wersję RC (Release Candidate), przed testowaniem bezwzględnie wymagana jest kopia zapasowa bazy danych i biblioteki.</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>.env / IMMICH_VERSION</strong></td><td class="col-old">Istniejące stabilne tagi (np. v1.x)</td><td class="col-new">Określ v4.0.0-rc.2 lub v4-rc</td><td>Przełączenie na środowisko testowe RC. Zawsze twórz kopię zapasową danych przed wdrożeniem produkcyjnym.</td></tr>
+<tr><td><strong>Odpowiedź API wyszukiwania (Serwer)</strong></td><td class="col-old">Wyniki wyszukiwania zawierały albumy (albums) i fasetki (facets)</td><td class="col-new">Albumy i fasetki zostały usunięte z odpowiedzi wyszukiwania</td><td>Wymagane poprawki, jeśli skrypty zewnętrzne lub aplikacje firm trzecich używają API wyszukiwania</td></tr>
+<tr><td><strong>Flaga funkcji kopii zapasowej (Serwer)</strong></td><td class="col-old">Istniała flaga funkcji kopii zapasowej</td><td class="col-new">Flaga funkcji kopii zapasowej została usunięta</td><td>Sprawdź ponowne ustawienia, jeśli Twoja konfiguracja zależała od tej flagi</td></tr>
+<tr><td><strong>Przesyłanie plików (Serwer)</strong></td><td class="col-old">Wymagało ponownego przesyłania od początku po przerwaniu połączenia</td><td class="col-new">Obsługuje wznawiane przesyłanie (Resumable uploads)</td><td>Zwiększona stabilność w niestabilnych warunkach sieciowych lub przy zapisywaniu dużych plików wideo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の視点：この更新がひらく新しい可能性（気づき）</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      [Podsumowanie w 3 zdaniach]<br>・Pojawiła się wersja v4.0.0-rc.2, przynosząc wewnętrzne porządki przed kolejnym głównym wydaniem, w tym zmiany w specyfikacji API wyszukiwania.<br>・Dodano funkcję wznawiania przesyłania po przerwaniu połączenia, co znacznie ułatwia zapisywanie dużych plików multimedialnych.<br>・Ponieważ jest to wersja RC wydania głównego, pamiętaj o wykonaniu kopii zapasowej bazy danych i zdjęć przed rozpoczęciem testów.<br><br>[Przebieg]<br>・Krok 1: Utwórz kopię zapasową bazy danych PostgreSQL i wolumenów ze zdjęciami -&gt; Krok 2: Zmień IMMICH_VERSION w .env na v4.0.0-rc.2 -&gt; Krok 3: Uruchom docker compose pull &amp;&amp; docker compose up -d, aby zrestartować środowisko weryfikacyjne<br><br>[Notatki dotyczące weryfikacji / priorytetów]<br>・Notatka o różnicach w konfiguracji .env:<br>IMMICH_VERSION=v4.0.0-rc.2<br><br>・Polecenie aktualizacji / restartu:<br>docker compose pull &amp;&amp; docker compose up -d<br><br>*Podczas testowania wersji RC upewnij się, że masz pod ręką plik zrzutu produkcyjnej bazy danych (pg_dump), aby zapobiec wypadkom.<br><br>[3 kroki do wykonania teraz]<br>1. Wykonaj pełną kopię zapasową bazy danych i biblioteki zdjęć<br>2. Zaktualizuj IMMICH_VERSION do v4.0.0-rc.2 w pliku .env środowiska testowego<br>3. Uruchom kontenery i sprawdź działanie wyszukiwania oraz proces przesyłania z aplikacji mobilnej
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box">
+    <h2>🧭 今すぐ実行する3ステップ（チェックリスト）</h2>
+    <ul class="action-checklist">
+      <li>
+        <div class="action-step-title">1. 影響範囲と新しい可能性を棚卸しする</div>
+        <div class="action-step-desc">上記の比較表と「銀狐の視点」を照らし合わせ、ご自身の環境・運用・プレイスタイルにどう活かせるかを整理します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">2. 公式の一次情報で前提条件を確認する</div>
+        <div class="action-step-desc">公式発表元（<a href="https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2" target="_blank" rel="noopener">https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2</a>）にて、対象バージョンや細かな適用条件を確認します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">3. 必要な環境・装備を整えて実践へ移す</div>
+        <div class="action-step-desc">必要に応じて「Synology DiskStation NAS」などの関連機材や資料を準備し、検証環境や実践ワークフローへ取り入れます。</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sec-next-needs" class="target-box" aria-label="このあと必要になること">
+    <div class="target-title">🧭 このあと必要になること（銀狐の先回りメモ）</div>
+    
+  </section>
+
+  <section class="cta-box">
+    <div class="cta-badge">PR・課題解決＆快適化アイテム</div>
+    <h3>「Synology DiskStation NAS」の最新価格・在庫をチェック</h3>
+    <p>今回のアップデート・仕様変更に合わせて揃えておきたい関連機材・参考資料です。</p>
+    <div class="cta-buttons">
+      <a href="https://www.amazon.co.jp/s?k=Synology%20DiskStation%20NAS" target="_blank" rel="nofollow noopener" class="btn-cta btn-amazon">Amazonで探す &rarr;</a>
+      <a href="https://search.rakuten.co.jp/search/mall/Synology%20DiskStation%20NAS/" target="_blank" rel="nofollow noopener" class="btn-cta btn-rakuten">楽天市場で比較する &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートや公的要項を読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。Xでは毎晩のおすすめ酔酒と良肴も発信中。</p>
+      </div>
+    </div>
+    <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">Xで銀狐を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2" target="_blank" rel="noopener">https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
