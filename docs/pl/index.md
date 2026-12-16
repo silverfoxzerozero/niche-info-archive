@@ -29,7 +29,7 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
   <a href="/niche-info-archive/sake/" class="hub-banner-card hub-banner-sake">
     <span class="hub-banner-badge">RELAX</span>
     <strong>🥃 今夜の酔酒と良肴（息抜き処）</strong>
-    <p>検証や攻略のあとに。おすすめの銘酒と肴のペアリング＆YouTube Shorts連携コーナーです。</p>
+    <p>検証や攻略のあとに。書庫主・銀狐が選ぶおすすめの銘酒と肴のペアリング記録です。</p>
   </a>
 </div>
 
@@ -48,7 +48,8 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 </div>
 
 <div class="index-grid">
-  <article class="index-card" data-category="OSS" data-title="[Traefik] Rozszerzenie i optymalizacja ustawień TLS w ServersTransport dla połączeń z backendem"><div><span class="badge badge-oss">🛠️ OSS i Infra</span><h3><a href="/niche-info-archive/pl/oss/20261216-232325-v3722.html">[Traefik] Rozszerzenie i optymalizacja ustawień TLS w ServersTransport dla połączeń z backendem</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+  <article class="index-card" data-category="OSS" data-title="[OSS] v382"><div><span class="badge badge-oss">🛠️ OSS i Infra</span><h3><a href="/niche-info-archive/pl/oss/20261216-233927-v382.html">[OSS] v382</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+<article class="index-card" data-category="OSS" data-title="[Traefik] Rozszerzenie i optymalizacja ustawień TLS w ServersTransport dla połączeń z backendem"><div><span class="badge badge-oss">🛠️ OSS i Infra</span><h3><a href="/niche-info-archive/pl/oss/20261216-232325-v3722.html">[Traefik] Rozszerzenie i optymalizacja ustawień TLS w ServersTransport dla połączeń z backendem</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Immich】Zmiany wprowadzające brak wstecznej kompatybilności w v4.0.0 i uwagi dotyczące uwierzytelniania"><div><span class="badge badge-oss">🛠️ OSS i Infra</span><h3><a href="/niche-info-archive/pl/oss/20261216-231625-v400-rc1.html">【Immich】Zmiany wprowadzające brak wstecznej kompatybilności w v4.0.0 i uwagi dotyczące uwierzytelniania</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Docker Compose】Wydanie v5.8.0! Możliwość definiowania zadań jednorazowych i cyklicznych w pliku Compose"><div><span class="badge badge-oss">🛠️ OSS i Infra</span><h3><a href="/niche-info-archive/pl/oss/20261216-231038-v580.html">【Docker Compose】Wydanie v5.8.0! Możliwość definiowania zadań jednorazowych i cyklicznych w pliku Compose</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="[Immich] Przewodnik weryfikacji v4.0.0-rc.2! Wstrząsające zmiany i funkcja wznawiania przesyłania"><div><span class="badge badge-oss">🛠️ OSS i Infra</span><h3><a href="/niche-info-archive/pl/oss/20261216-212931-v400-rc2.html">[Immich] Przewodnik weryfikacji v4.0.0-rc.2! Wstrząsające zmiany i funkcja wznawiania przesyłania</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
