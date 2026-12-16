@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "銀狐の書庫｜一次情報・差分覚書一覧"
+title: "銀狐の書庫｜最新アップデート・要点一覧"
 ---
 
 <div class="pr-notice">
-  <strong>【PR】</strong> 当書庫はアフィリエイト広告を利用しています。海外ゲームパッチノート・OSS破壊的変更・機材規格・公的公募の一次情報を構造化して自動配信しています。
+  <strong>【PR】</strong> 当書庫はアフィリエイト広告を利用しています。世界で起こっているマニアックな最新アップデートや仕様変更の要点を構造化して自動配信しています。
 </div>
 
-<h1>🦊 銀狐の一次情報・差分書庫</h1>
-<p style="color:#94a3b8; font-size:0.93rem;">海外ゲームの仕様調整からOSSの破壊的変更、機材規格・公募情報まで——銀狐が一次ソースから実益のある差分だけを抜き出して綴る覚書です。</p>
+<h1>🦊 銀狐の最新情報・要点書庫</h1>
+<p style="color:#94a3b8; font-size:0.93rem;">海外ゲーム・テック・専門機材から暮らしの制度まで、厳選した要点だけを編纂した銀狐の書庫です。知る人ぞ知るニッチ領域の公式更新を、いち早くキャッチアップできます。</p>
 
 <div class="filter-bar">
   <button class="filter-btn active" data-cat="ALL">すべて表示</button>
@@ -102,42 +102,42 @@ title: "銀狐の書庫｜一次情報・差分覚書一覧"
       <div class="index-date">2026-12-16 06:29</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="Hollow Knight: Silksong - Sea of Sorrow配信開始">
+    <div class="index-card" data-category="GAME" data-title="【Hollow Knight: Silksong】大型無料アプデ配信開始！新エリアや新クレストを見落とすな">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062846-7524138834723321.html">Hollow Knight: Silksong - Sea of Sorrow配信開始</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062846-7524138834723321.html">【Hollow Knight: Silksong】大型無料アプデ配信開始！新エリアや新クレストを見落とすな</a></h3>
       </div>
       <div class="index-date">2026-12-16 06:28</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="CK バージョン1.3.1.1 ホットフィックス解析">
+    <div class="index-card" data-category="GAME" data-title="【Core Keeper】アトランティアン・ワーム無限増殖バグの緊急修正">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062804-9775938650505290.html">CK バージョン1.3.1.1 ホットフィックス解析</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062804-9775938650505290.html">【Core Keeper】アトランティアン・ワーム無限増殖バグの緊急修正</a></h3>
       </div>
       <div class="index-date">2026-12-16 06:28</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="Hotfix 1.0.31 アチーブメント修正とメモリリーク対策">
+    <div class="index-card" data-category="GAME" data-title="【Valheim】実績解除バグ修正とPS5版フレームレート安定化">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031727-4278903563289240.html">Hotfix 1.0.31 アチーブメント修正とメモリリーク対策</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031727-4278903563289240.html">【Valheim】実績解除バグ修正とPS5版フレームレート安定化</a></h3>
       </div>
       <div class="index-date">2026-12-16 03:17</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="Ver.1.1.33404 アクション・ボス挙動修正パッチノート">
+    <div class="index-card" data-category="GAME" data-title="【Hollow Knight: Silksong】最新パッチ1.1.33404配信！ボス戦の不具合とトラップ判定の修正まとめ">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031533-9643473055319888.html">Ver.1.1.33404 アクション・ボス挙動修正パッチノート</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031533-9643473055319888.html">【Hollow Knight: Silksong】最新パッチ1.1.33404配信！ボス戦の不具合とトラップ判定の修正まとめ</a></h3>
       </div>
       <div class="index-date">2026-12-16 03:15</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="バージョン1.3.1.2 安定性・パフォーマンスパッチ分析">
+    <div class="index-card" data-category="GAME" data-title="【Core Keeper】パフォーマンス改善と致命的な進行不能バグの修正速報">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031513-5672270074282024.html">バージョン1.3.1.2 安定性・パフォーマンスパッチ分析</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031513-5672270074282024.html">【Core Keeper】パフォーマンス改善と致命的な進行不能バグの修正速報</a></h3>
       </div>
       <div class="index-date">2026-12-16 03:15</div>
     </div>
