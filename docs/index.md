@@ -35,6 +35,30 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 
 <div class="index-grid">
   
+    <div class="index-card" data-category="SUBSIDY" data-title="【Salt and Sacrifice】心臓部のボス不具合修正と快適な操作環境の改善">
+      <div>
+        <span class="badge badge-subsidy">📑 SUBSIDY / PUBLIC</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-203840-7291311726845804.html">【Salt and Sacrifice】心臓部のボス不具合修正と快適な操作環境の改善</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 20:38</div>
+    </div>
+
+    <div class="index-card" data-category="SUBSIDY" data-title="【Salt and Sacrifice】武器挙動やスタミナ調整でビルド構築と協力プレイが快適になるパッチ2.0.0.1変更点まとめ">
+      <div>
+        <span class="badge badge-subsidy">📑 SUBSIDY / PUBLIC</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-203323-7558145049831312.html">【Salt and Sacrifice】武器挙動やスタミナ調整でビルド構築と協力プレイが快適になるパッチ2.0.0.1変更点まとめ</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 20:33</div>
+    </div>
+
+    <div class="index-card" data-category="SUBSIDY" data-title="【Soul's Remnant】ホリデー限定イベント開催と報酬活用法">
+      <div>
+        <span class="badge badge-subsidy">📑 SUBSIDY / PUBLIC</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-203315-3153638369984575.html">【Soul's Remnant】ホリデー限定イベント開催と報酬活用法</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 20:33</div>
+    </div>
+
     <div class="index-card" data-category="SUBSIDY" data-title="【Salt and Sacrifice】武器の挙動やマルチ仕様の調整で広がる快適なメイジ狩り">
       <div>
         <span class="badge badge-subsidy">📑 SUBSIDY / PUBLIC</span>
