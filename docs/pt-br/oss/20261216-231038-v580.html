@@ -1,0 +1,145 @@
+---
+layout: default
+title: "【Docker Compose】v5.8.0 Lançado! Agora é Possível Definir Tarefas Únicas e Agendadas no Arquivo Compose"
+date: 2026-12-16
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-16</span>
+</nav>
+
+<div class="pr-notice">
+  <strong>【PR】</strong> 当書庫はアフィリエイトプログラムに参加しています。
+</div>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★★☆（Nova Funcionalidade / Alteração de Especificação）</span>
+      <time datetime="2026-12-16">覚書日: 2026-12-16</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★★☆ / Nova Funcionalidade / Alteração de Especificação</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-16</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>【Docker Compose】v5.8.0 Lançado! Agora é Possível Definir Tarefas Únicas e Agendadas no Arquivo Compose</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>【Docker Compose】v5.8.0 Lançado! Agora é Possível Definir Tarefas Únicas e Agendadas no Arquivo Compose</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 気づき・手順</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>Pessoas que operam processos de backup de contêineres usando Cron ou ferramentas externas</li>
+<li>Pessoas que desejam padronizar e gerenciar via código tarefas únicas e agendadas no ambiente Compose</li>
+<li>Profissionais de infraestrutura que consideram ou avaliam a adoção do Docker Engine 29.10 ou superior</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>O elemento de nível superior &#39;jobs&#39; foi adicionado ao arquivo Compose, permitindo definir diretamente tarefas únicas e agendadas.</li>
+<li>Para usar a execução agendada, é necessário o Docker Engine 29.10 ou superior e a ativação da extensão &#39;jobs&#39;.</li>
+<li>O registro e o cancelamento automáticos dos jobs são feitos via docker compose up/down, e a execução imediata via comando run também é suportada.</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sintaxe de Definição do Compose / elemento jobs</strong></td><td class="col-old">Tarefas agendadas e backups eram gerenciados separadamente usando Cron externo ou service pontual + comando run, etc.</td><td class="col-new">Descrito no nível superior &#39;jobs:&#39;, permitindo registrar tarefas agendadas diretamente no Engine através das configurações de cron em triggers.schedule.</td><td>Requer Docker Engine 29.10+ e ativação do recurso. Executar &#39;up&#39; em um Engine sem suporte será rejeitado com erro, exigindo verificação prévia.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の視点：この更新がひらく新しい可能性（気づき）</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      【Resumo em 3 Linhas】<br>・Tarefas agendadas (equivalentes ao Cron) e jobs únicos agora podem ser declarados como &#39;jobs&#39; no arquivo Compose.<br>・A execução agendada requer o Docker Engine 29.10 ou superior e a ativação da extensão &#39;org.mobyproject.jobs.v0&#39;.<br>・Sem depender das configurações de Cron do host, processos periódicos como backups agora são concluídos apenas com a definição do Compose.<br><br>【Fluxo】<br>・Verificar versão do Docker Engine e ativar recurso → Adicionar definições de jobs ao arquivo Compose → Verificar comportamento de up/down no ambiente de staging<br><br>【Notas de Verificação / Prioridade】<br>Exemplo de configuração no compose.yaml:<br>jobs:<br>  backup:<br>    image: backup-tool<br>    depends_on: [db]<br>    triggers:<br>      schedule:<br>        - cron: &quot;0 3 * * *&quot;<br><br>Verificação de parâmetro de inicialização do Engine (Requer Engine 29.10+):<br>dockerd --extension-enable org.mobyproject.jobs.v0<br><br>Comando de teste de execução manual:<br>docker compose run backup<br><br>【3 Passos para Executar Agora】<br>1. Verifique as versões do Docker Engine e do Docker Compose no ambiente em operação.<br>2. Organize se os processos de backup operados no Cron do host podem ser migrados para definições de &#39;jobs&#39;.<br>3. Prepare um Docker Engine com a extensão ativada em um ambiente de teste e realize testes de registro de tarefas e execução imediata.
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box">
+    <h2>🧭 今すぐ実行する3ステップ（チェックリスト）</h2>
+    <ul class="action-checklist">
+      <li>
+        <div class="action-step-title">1. 影響範囲と新しい可能性を棚卸しする</div>
+        <div class="action-step-desc">上記の比較表と「銀狐の視点」を照らし合わせ、ご自身の環境・運用・プレイスタイルにどう活かせるかを整理します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">2. 公式の一次情報で前提条件を確認する</div>
+        <div class="action-step-desc">公式発表元（<a href="https://github.com/docker/compose/releases/tag/v5.8.0" target="_blank" rel="noopener">https://github.com/docker/compose/releases/tag/v5.8.0</a>）にて、対象バージョンや細かな適用条件を確認します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">3. 必要な環境・装備を整えて実践へ移す</div>
+        <div class="action-step-desc">必要に応じて「Guia Prático de Operações com Contêineres Docker」などの関連機材や資料を準備し、検証環境や実践ワークフローへ取り入れます。</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sec-next-needs" class="target-box" aria-label="このあと必要になること">
+    <div class="target-title">🧭 このあと必要になること（銀狐の先回りメモ）</div>
+    
+  </section>
+
+  <section class="cta-box">
+    <div class="cta-badge">PR・課題解決＆快適化アイテム</div>
+    <h3>「Guia Prático de Operações com Contêineres Docker」の最新価格・在庫をチェック</h3>
+    <p>今回のアップデート・仕様変更に合わせて揃えておきたい関連機材・参考資料です。</p>
+    <div class="cta-buttons">
+      <a href="https://www.amazon.co.jp/s?k=Guia%20Pr%C3%A1tico%20de%20Opera%C3%A7%C3%B5es%20com%20Cont%C3%AAineres%20Docker" target="_blank" rel="nofollow noopener" class="btn-cta btn-amazon">Amazonで探す &rarr;</a>
+      <a href="https://search.rakuten.co.jp/search/mall/Guia%20Pr%C3%A1tico%20de%20Opera%C3%A7%C3%B5es%20com%20Cont%C3%AAineres%20Docker/" target="_blank" rel="nofollow noopener" class="btn-cta btn-rakuten">楽天市場で比較する &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートや公的要項を読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。Xでは毎晩のおすすめ酔酒と良肴も発信中。</p>
+      </div>
+    </div>
+    <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">Xで銀狐を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/docker/compose/releases/tag/v5.8.0" target="_blank" rel="noopener">https://github.com/docker/compose/releases/tag/v5.8.0</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
