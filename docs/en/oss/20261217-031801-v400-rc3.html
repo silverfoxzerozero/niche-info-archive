@@ -1,0 +1,129 @@
+---
+lang: en
+layout: default
+title: "[Immich] Release of v4.0.0-rc.3 and Impact on Home Server Operations"
+date: 2026-12-17
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-17</span>
+</nav>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★☆☆（Configuration Changes / Prior Verification Required）</span>
+      <time datetime="2026-12-17">覚書日: 2026-12-17</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★☆☆ / Configuration Changes / Prior Verification Required</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-17</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>[Immich] Release of v4.0.0-rc.3 and Impact on Home Server Operations</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>[Immich] Release of v4.0.0-rc.3 and Impact on Home Server Operations</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 銀狐の考察</a>
+    <a href="#sec-actions">🧭 先回りメモ</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>Engineers running Immich on a home server</li>
+<li>Administrators wishing to perform verification on the RC (Release Candidate) version</li>
+<li>People managing container versions in a Docker environment</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>&#39;v4.0.0-rc.3&#39;, a release candidate version for v4.0.0, has been released.</li>
+<li>This build is intended for pre-verification ahead of the major version upgrade.</li>
+<li>When applying to a production environment, it is necessary to check official changelogs and breaking changes in advance.</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Version</strong></td><td class="col-old">v3 series or past RC versions</td><td class="col-new">v4.0.0-rc.3</td><td>Operation verification and testing for the major update will be required.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の考察</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      【3-Line Summary】<br>・v4.0.0-rc.3 has been released as a release candidate for Immich v4.0.0.<br>・Since it is a major version upgrade, you need to carefully assess the impact on existing databases and storage configurations.<br>・The safest approach is to test operations in a verification environment before applying to production.<br><br>【Flow】<br>Step 1 -&gt; Re-confirm the version and backup status of currently running containers.<br>Step 2 -&gt; Prepare a test environment or separate tag, and test database migration behavior with v4.0.0-rc.3.<br>Step 3 -&gt; After verifying that mobile app and API integrations work properly, step-by-step update your production environment.<br><br>【Verification / Priority Notes】<br>1. Check docker-compose.yml for differences in connection info for PostgreSQL/Redis and external storage mount settings.<br>2. In case of unexpected issues, always perform a PostgreSQL dump and storage backup before updating.<br>3. Pre-check operational consistency to ensure the mobile app supports changes in the new version or RC.
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box"><h2>🧭 先回りメモ</h2><ul class="action-checklist"><li><div class="action-step-title">1. Pre-take PostgreSQL Dump</div><div class="action-step-desc">Always back up your database to prepare for unexpected issues before applying a major version.</div></li>
+<li><div class="action-step-title">2. Check docker-compose.yml Diff</div><div class="action-step-desc">Check for missing changes in environment variables or image tags accompanying the version update.</div></li>
+<li><div class="action-step-title">3. Check Mobile App Version Compatibility</div><div class="action-step-desc">When upgrading the server to an RC version, verify if the smartphone app can connect and sync properly.</div></li></ul></section>
+
+  <div style="margin:14px 0;padding:12px 16px;background:rgba(125,211,252,0.07);border:1px solid rgba(125,211,252,0.3);border-radius:10px;font-size:0.88rem;">
+ 📚 <strong>この作品・ツールの基本ガイド：</strong>
+ <a href="/niche-info-archive/catalog/#immich">「Immich」の魅力・他との違い・最初の一歩を見る &rarr;</a>
+ </div>
+
+  <section class="cta-box sake-relax-box">
+    <div class="cta-badge">🥃 検証・攻略のあとの息抜き｜銀狐の酔酒と良肴</div>
+    <h3>今夜のセッション終わりに、ほっと一息つきませんか？</h3>
+    <p>コードや設定と向き合ったあと、あるいは強敵との死闘を終えた夜は、お気に入りの一杯と肴で肩の力を抜くのが一番です。書庫主・銀狐が今夜おすすめしたい「酔酒と良肴」の記録や、追跡中の作品・ツール図鑑もぜひ覗いてみてください。</p>
+    <div class="cta-buttons">
+      <a href="/niche-info-archive/sake/" class="btn-cta btn-amazon">🥃 今夜の酔酒と良肴を覗く &rarr;</a>
+      <a href="/niche-info-archive/catalog/" class="btn-cta btn-rakuten">📚 追跡作品・ツール図鑑を見る &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートを読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。「酔酒と良肴」では毎晩のおすすめ晩酌ペアリングも記録中。</p>
+      </div>
+    </div>
+    <a href="/niche-info-archive/sake/" class="nav-x-pill">🥃 今夜の酔酒と良肴を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.3" target="_blank" rel="noopener">https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.3</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
