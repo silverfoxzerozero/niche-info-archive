@@ -54,26 +54,26 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
       <div class="index-date">2026-12-16 12:27</div>
     </div>
 
-    <div class="index-card" data-category="OSS" data-title="Traefik v3.8.2 リリースノートの重要変更点">
+    <div class="index-card" data-category="OSS" data-title="【Traefik】SSL通信断を防げ！TLSオプション仕様変更と対応手順">
       <div>
         <span class="badge badge-oss">🛠️ OSS / INFRA</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-095200-tory42408804v382.html">Traefik v3.8.2 リリースノートの重要変更点</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-095200-tory42408804v382.html">【Traefik】SSL通信断を防げ！TLSオプション仕様変更と対応手順</a></h3>
       </div>
       <div class="index-date">2026-12-16 09:52</div>
     </div>
 
-    <div class="index-card" data-category="OSS" data-title="Immich v4.0.0-rc.1 運用注意点と破壊的変更のまとめ">
+    <div class="index-card" data-category="OSS" data-title="【Immich】v4.0.0-rc.1移行時の破壊的変更と必須対応">
       <div>
         <span class="badge badge-oss">🛠️ OSS / INFRA</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-095143-455229168v400rc1.html">Immich v4.0.0-rc.1 運用注意点と破壊的変更のまとめ</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-095143-455229168v400rc1.html">【Immich】v4.0.0-rc.1移行時の破壊的変更と必須対応</a></h3>
       </div>
       <div class="index-date">2026-12-16 09:51</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="【Hollow Knight: Silksong】ホロウナイト：シルクソング 大型無料コンテンツ「Sea of Sorrow」12月11日配信">
+    <div class="index-card" data-category="GAME" data-title="【Hollow Knight: Silksong】無料大型コンテンツ海域エリア追加">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-095121-7523504123283104.html">【Hollow Knight: Silksong】ホロウナイト：シルクソング 大型無料コンテンツ「Sea of Sorrow」12月11日配信</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-095121-7523504123283104.html">【Hollow Knight: Silksong】無料大型コンテンツ海域エリア追加</a></h3>
       </div>
       <div class="index-date">2026-12-16 09:51</div>
     </div>
@@ -86,18 +86,18 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
       <div class="index-date">2026-12-16 09:51</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="パッチ1.0.30 アップデート解析と実益データ">
+    <div class="index-card" data-category="GAME" data-title="【Valheim】資源ロストと装備強化の仕様変更及クロスプレイ注意報">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062921-4278837121319113.html">パッチ1.0.30 アップデート解析と実益データ</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062921-4278837121319113.html">【Valheim】資源ロストと装備強化の仕様変更及クロスプレイ注意報</a></h3>
       </div>
       <div class="index-date">2026-12-16 06:29</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="ShapeHero Factory タワーディフェンスフェス関連アップデート情報">
+    <div class="index-card" data-category="GAME" data-title="【ShapeHero Factory】新ヒーローや一括操作機能の追加など攻略環境が激変">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062907-2984919765420776.html">ShapeHero Factory タワーディフェンスフェス関連アップデート情報</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-062907-2984919765420776.html">【ShapeHero Factory】新ヒーローや一括操作機能の追加など攻略環境が激変</a></h3>
       </div>
       <div class="index-date">2026-12-16 06:29</div>
     </div>
