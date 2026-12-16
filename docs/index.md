@@ -110,42 +110,42 @@ title: "最新アップデート・差分アーカイブ一覧"
       <div class="index-date">2026-12-16 03:15</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="Stardew Valley v1.6.15パッチ：伝説の魚の池が上方修正、UIとクラッシュの修正まとめ">
+    <div class="index-card" data-category="GAME" data-title="【Stardew Valley】伝説の魚の池が上方修正！金策効率アップと金曜クロバス購入バグ修正まとめ">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031504-7448731263500640.html">Stardew Valley v1.6.15パッチ：伝説の魚の池が上方修正、UIとクラッシュの修正まとめ</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-031504-7448731263500640.html">【Stardew Valley】伝説の魚の池が上方修正！金策効率アップと金曜クロバス購入バグ修正まとめ</a></h3>
       </div>
       <div class="index-date">2026-12-16 03:15</div>
     </div>
 
-    <div class="index-card" data-category="OSS" data-title="Immich v4.0.0-rc.2 リリースノートと破壊的変更情報">
+    <div class="index-card" data-category="OSS" data-title="【Immich】v4.0系移行の破壊的変更とバックアップ設定の更新に注意">
       <div>
         <span class="badge badge-oss">🛠️ OSS / INFRA</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-025851-455229168v400rc2.html">Immich v4.0.0-rc.2 リリースノートと破壊的変更情報</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-025851-455229168v400rc2.html">【Immich】v4.0系移行の破壊的変更とバックアップ設定の更新に注意</a></h3>
       </div>
       <div class="index-date">2026-12-16 02:58</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="RimWorld アップデート 1.7：独自エンジン「Waylith Engine」への移行とパフォーマンス大幅改善">
+    <div class="index-card" data-category="GAME" data-title="【RimWorld】Unityから独自エンジン移行・Mod互換性と性能大幅向上注意">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-025843-2887440046817633.html">RimWorld アップデート 1.7：独自エンジン「Waylith Engine」への移行とパフォーマンス大幅改善</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-025843-2887440046817633.html">【RimWorld】Unityから独自エンジン移行・Mod互換性と性能大幅向上注意</a></h3>
       </div>
       <div class="index-date">2026-12-16 02:58</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="ホットフィックス 1.0.32 バイオーム配置の修正と安定性向上">
+    <div class="index-card" data-category="GAME" data-title="【Valheim】バイオーム意図せぬ変化とXboxクラッシュの修正">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-025808-4278903563291153.html">ホットフィックス 1.0.32 バイオーム配置の修正と安定性向上</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-025808-4278903563291153.html">【Valheim】バイオーム意図せぬ変化とXboxクラッシュの修正</a></h3>
       </div>
       <div class="index-date">2026-12-16 02:58</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="v1.1.3-v1.1.4 メンテナンスおよび生産フロー修正">
+    <div class="index-card" data-category="GAME" data-title="【ShapeHero Factory】インクの流速バグ修正とスコア判定の仕様変更">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-025802-7638843022574117.html">v1.1.3-v1.1.4 メンテナンスおよび生産フロー修正</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-025802-7638843022574117.html">【ShapeHero Factory】インクの流速バグ修正とスコア判定の仕様変更</a></h3>
       </div>
       <div class="index-date">2026-12-16 02:58</div>
     </div>
