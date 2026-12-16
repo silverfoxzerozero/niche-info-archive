@@ -78,10 +78,10 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
       <div class="index-date">2026-12-16 09:51</div>
     </div>
 
-    <div class="index-card" data-category="GAME" data-title="Core Keeper × デイヴ・ザ・ダイバーコラボアプデ解析：新商人コブラと寿司テーマ装備の性能まとめ">
+    <div class="index-card" data-category="GAME" data-title="【Core Keeper】見逃し厳禁のコラボ実装！新商人コブラから最強ペットと限定武器を入手しよう">
       <div>
         <span class="badge badge-game">🎮 GAME PATCH</span>
-        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-095114-5669733080302756.html">Core Keeper × デイヴ・ザ・ダイバーコラボアプデ解析：新商人コブラと寿司テーマ装備の性能まとめ</a></h3>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-095114-5669733080302756.html">【Core Keeper】見逃し厳禁のコラボ実装！新商人コブラから最強ペットと限定武器を入手しよう</a></h3>
       </div>
       <div class="index-date">2026-12-16 09:51</div>
     </div>
