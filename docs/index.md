@@ -10,6 +10,14 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 <h1>🦊 銀狐の最新情報・要点書庫</h1>
 <p style="color:#94a3b8; font-size:0.93rem;">海外ゲーム・テック・専門機材から暮らしの制度まで、厳選した要点だけを編纂した銀狐の書庫です。知る人ぞ知るニッチ領域の公式更新を、いち早くキャッチアップできます。</p>
 
+<details class="ginko-accordion">
+  <summary>🦊 初めての方へ｜銀狐の書庫について・運営方針</summary>
+  <div class="ginko-accordion-body">
+    <p>当書庫は、自宅サーバー・コンテナ基盤を運用するインフラエンジニアであり、海外インディーゲームや機材カスタムを愛する「銀狐」が編纂する実用アーカイブです。</p>
+    <p>英語の一次リリースノートや専門資料の丸写し・過剰な煽り表現は行わず、<strong>「実際に何が変わったのか」「自分の環境や遊び方にどう活かせるのか」</strong>という事実と実践手順だけを、図解や比較表とともに整理しています。</p>
+  </div>
+</details>
+
 <div class="filter-bar">
   <button class="filter-btn active" data-cat="ALL">すべて表示</button>
   <button class="filter-btn" data-cat="GAME">🎮 ゲームアプデ</button>
