@@ -315,6 +315,64 @@
       color: var(--silver);
       font-size: 0.98rem;
     }
+    .quick-summary {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.05));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .quick-summary ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #fef3c7;
+      font-size: 0.92rem;
+    }
+    .quick-summary li {
+      margin-bottom: 6px;
+      line-height: 1.65;
+    }
+    .quick-summary li:last-child { margin-bottom: 0; }
+    .quick-summary p {
+      margin: 0 0 6px;
+      color: #fef3c7;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .quick-summary p:last-child { margin-bottom: 0; }
+    .visual-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      flex: 1 1 160px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--silver);
+    }
+    .flow-step strong, .flow-step-title {
+      display: block;
+      color: var(--accent);
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 0 2px;
+    }
     .code-snippet-box {
       background: #070b14;
       border: 1px solid var(--border);
@@ -629,6 +687,8 @@
       h1 { font-size: 1.35rem; }
       .btn-cta { width: 100%; }
       .insight-callout, .action-timeline-box { padding: 18px; }
+      .visual-flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); padding: 2px 0; }
     }
   </style>
 </head>
