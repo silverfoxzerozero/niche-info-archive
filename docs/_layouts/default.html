@@ -19,6 +19,35 @@
     gtag('js', new Date());
     gtag('config', 'G-BBEKQBL3B5');
   </script>
+  <script>
+    window.__ginkoAvatarFallback = function(img) {
+      if (!img || img.dataset.fbDone === '1') return;
+      var step = img.dataset.fb || '0';
+      var src = img.getAttribute('src') || '';
+      if (step === '0') {
+        img.dataset.fb = '1';
+        if (src.indexOf('avatar-ginko.jpg') !== -1) {
+          img.src = src.replace('avatar-ginko.jpg', 'avatar-ginko.png');
+          return;
+        }
+      }
+      if (step === '0' || step === '1') {
+        img.dataset.fb = '2';
+        if (/avatar-ginko\.(jpg|png)/.test(src)) {
+          img.src = src.replace(/avatar-ginko\.(jpg|png)/, 'ogp-shoko.png');
+          return;
+        }
+      }
+      img.dataset.fbDone = '1';
+      var cls = img.className || 'ginko-avatar';
+      var alt = (img.getAttribute('alt') || '書庫主・銀狐').replace(/"/g, '&quot;');
+      var wrap = document.createElement('span');
+      wrap.innerHTML = '<svg class="' + cls + '" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + alt + '"><defs><radialGradient id="ginkoMoonBg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#080c16"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#ginkoMoonBg)"/><circle cx="46" cy="18" r="8" fill="#fbbf24" opacity="0.22"/><circle cx="46" cy="18" r="5" fill="#fde68a" opacity="0.85"/><path d="M18 46 L22 24 L16 14 L27 21 L37 21 L48 14 L42 24 L46 46 L32 54 Z" fill="#e2e8f0"/><path d="M22 24 L16 14 L25 20 Z" fill="#94a3b8"/><path d="M42 24 L48 14 L39 20 Z" fill="#94a3b8"/><path d="M24 38 L32 54 L40 38 L32 42 Z" fill="#cbd5e1"/><circle cx="26" cy="32" r="2.2" fill="#f59e0b"/><circle cx="38" cy="32" r="2.2" fill="#f59e0b"/><circle cx="32" cy="43" r="2" fill="#0f172a"/></svg>';
+      if (img.parentNode && wrap.firstChild) {
+        img.parentNode.replaceChild(wrap.firstChild, img);
+      }
+    };
+  </script>
   <style>
     :root {
       --bg: #080c16;
@@ -132,6 +161,27 @@
       margin-bottom: 14px;
       font-size: 0.85rem;
       color: var(--text-muted);
+    }
+    .bookmark-toggle-btn {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: auto;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .bookmark-toggle-btn:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+    .bookmark-toggle-btn.is-bookmarked {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fbbf24;
     }
     .badge {
       display: inline-block;
@@ -741,6 +791,7 @@
       box-shadow: 0 0 10px rgba(148, 163, 184, 0.2);
       object-fit: cover;
       flex-shrink: 0;
+      display: block;
     }
     .curator-flex {
       display: flex;
@@ -834,6 +885,38 @@
       color: #080c16;
       border-color: var(--silver);
     }
+    .random-pick-btn {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+    .random-pick-btn:hover {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.75);
+    }
+    .archive-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .archive-count {
+      font-weight: 600;
+      color: var(--silver);
+    }
+    .search-shortcut-hint kbd {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
     .search-input {
       width: 100%;
       padding: 12px 16px;
@@ -843,7 +926,7 @@
       background: var(--surface);
       color: #fff;
       font-size: 0.95rem;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
     .search-input:focus { outline: none; border-color: var(--accent); }
     .index-grid {
@@ -860,12 +943,21 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
       transition: border-color 0.2s, transform 0.15s;
     }
     .index-card:hover { border-color: var(--amber); transform: translateY(-2px); }
     .index-card h3 { font-size: 1.02rem; margin: 10px 0 8px; line-height: 1.45; }
     .index-card h3 a { color: #fff; }
     .index-date { font-size: 0.78rem; color: var(--text-muted); }
+    .bookmark-card-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      color: #fbbf24;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
     @media (max-width: 640px) {
       body { font-size: 15.5px; line-height: 1.75; }
       .site-nav { padding: 12px 14px; }
@@ -889,6 +981,7 @@
       }
       .filter-btn { flex: 0 0 auto; min-height: 44px; }
       .quick-jump-bar a { min-height: 36px; display: inline-flex; align-items: center; }
+      .search-shortcut-hint { display: none; }
     }
   </style>
 </head>
@@ -896,7 +989,7 @@
   <div id="reading-progress" aria-hidden="true"></div>
   <header class="site-nav">
     <div class="nav-inner">
-      <a href="{{ site.baseurl }}/" class="site-logo"><img src="{{ site.baseurl }}/assets/avatar-ginko.jpg" alt="" class="ginko-avatar-sm"> 銀狐の書庫 <span>// GINKO ARCHIVE</span></a>
+      <a href="{{ site.baseurl }}/" class="site-logo"><img src="{{ site.baseurl }}/assets/avatar-ginko.jpg" alt="" class="ginko-avatar-sm" onerror="window.__ginkoAvatarFallback(this)"> 銀狐の書庫 <span>// GINKO ARCHIVE</span></a>
       <div class="nav-links">
         <a href="{{ site.baseurl }}/">書庫一覧</a>
         <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">🥃 銀狐のおすすめ酔酒と良肴 (X)</a>
@@ -911,6 +1004,12 @@
   </main>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
+      // Avatar fallback check for already-failed images + error listener
+      document.querySelectorAll('img.ginko-avatar, img.ginko-avatar-sm').forEach(function(img) {
+        img.addEventListener('error', function() { window.__ginkoAvatarFallback(this); });
+        if (img.complete && img.naturalWidth === 0) window.__ginkoAvatarFallback(img);
+      });
+
       // Reading progress bar (passive scroll, zero flicker)
       const progressBar = document.getElementById('reading-progress');
       if (progressBar) {
@@ -930,31 +1029,135 @@
         updateProgress();
       }
 
-      // Filter & Search
-      const buttons = document.querySelectorAll('.filter-btn');
+      // LocalStorage Bookmark helpers
+      const BOOKMARK_KEY = 'ginko_bookmarks';
+      function getBookmarks() {
+        try {
+          const raw = localStorage.getItem(BOOKMARK_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+      }
+      function saveBookmarks(list) {
+        try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+      function normalizePath(href) {
+        try { return new URL(href, window.location.origin).pathname; } catch (e) { return href; }
+      }
+
+      // Article Bookmark Toggle
+      const bookmarkBtn = document.getElementById('bookmark-toggle-btn');
+      if (bookmarkBtn) {
+        const currentPath = normalizePath(window.location.pathname);
+        function renderBookmarkBtn() {
+          const saved = getBookmarks().includes(currentPath);
+          bookmarkBtn.classList.toggle('is-bookmarked', saved);
+          bookmarkBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+          bookmarkBtn.textContent = saved ? '★ しおり済み' : '☆ この記事にしおりを挟む';
+        }
+        bookmarkBtn.addEventListener('click', function() {
+          const list = getBookmarks();
+          const idx = list.indexOf(currentPath);
+          if (idx === -1) list.push(currentPath); else list.splice(idx, 1);
+          saveBookmarks(list);
+          renderBookmarkBtn();
+        });
+        renderBookmarkBtn();
+      }
+
+      // Auto reading-time calculation
+      const readingBadge = document.getElementById('reading-time-badge');
+      const articleScope = document.querySelector('.article-card, .article-container');
+      if (readingBadge && articleScope) {
+        const textLen = (articleScope.innerText || articleScope.textContent || '').replace(/\s+/g, '').length;
+        const mins = Math.max(1, Math.round(textLen / 500));
+        readingBadge.textContent = '⏱ 読了目安 約' + mins + '分';
+      }
+
+      // Filter, Search, Bookmarks, Counter & Random Picker on Index
+      const buttons = document.querySelectorAll('.filter-btn[data-cat]');
       const searchInput = document.getElementById('searchInput');
+      const archiveCount = document.getElementById('archive-count');
       const cards = document.querySelectorAll('.index-card');
-      if (buttons.length && cards.length) {
+      if (cards.length) {
+        const bookmarks = getBookmarks();
+        cards.forEach(function(card) {
+          const link = card.querySelector('a[href]');
+          if (!link) return;
+          const cardPath = normalizePath(link.getAttribute('href'));
+          if (bookmarks.includes(cardPath)) {
+            card.setAttribute('data-bookmarked', 'true');
+            if (!card.querySelector('.bookmark-card-badge')) {
+              const mark = document.createElement('span');
+              mark.className = 'bookmark-card-badge';
+              mark.title = 'しおり済み';
+              mark.textContent = '★';
+              card.appendChild(mark);
+            }
+          }
+        });
+
         let currentCat = 'ALL';
         function filterCards() {
           const kw = (searchInput ? searchInput.value : '').toLowerCase().trim();
-          cards.forEach(card => {
+          let visible = 0;
+          cards.forEach(function(card) {
             const cat = card.getAttribute('data-category') || '';
             const title = (card.getAttribute('data-title') || '').toLowerCase();
-            const matchCat = (currentCat === 'ALL' || cat === currentCat);
+            const isBookmarked = card.getAttribute('data-bookmarked') === 'true';
+            const matchCat = (currentCat === 'ALL') || (currentCat === 'BOOKMARK' ? isBookmarked : cat === currentCat);
             const matchKw = (!kw || title.includes(kw));
-            card.style.display = (matchCat && matchKw) ? 'flex' : 'none';
+            const show = matchCat && matchKw;
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
           });
+          if (archiveCount) {
+            archiveCount.textContent = '表示中: ' + visible + '件 / 全' + cards.length + '件';
+          }
         }
-        buttons.forEach(btn => {
+        buttons.forEach(function(btn) {
           btn.addEventListener('click', function() {
-            buttons.forEach(b => b.classList.remove('active'));
+            buttons.forEach(function(b) { b.classList.remove('active'); });
             this.classList.add('active');
             currentCat = this.getAttribute('data-cat');
             filterCards();
           });
         });
         if (searchInput) searchInput.addEventListener('input', filterCards);
+        filterCards();
+
+        const randomBtn = document.getElementById('randomArticleBtn');
+        if (randomBtn) {
+          randomBtn.addEventListener('click', function() {
+            const visibleLinks = [];
+            const allLinks = [];
+            cards.forEach(function(card) {
+              const a = card.querySelector('a[href]');
+              if (!a) return;
+              const href = a.getAttribute('href');
+              allLinks.push(href);
+              if (card.style.display !== 'none') visibleLinks.push(href);
+            });
+            const pool = visibleLinks.length ? visibleLinks : allLinks;
+            if (pool.length) {
+              window.location.href = pool[Math.floor(Math.random() * pool.length)];
+            }
+          });
+        }
+      }
+
+      // Keyboard shortcut '/' to focus searchInput
+      if (searchInput) {
+        document.addEventListener('keydown', function(e) {
+          if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            const el = document.activeElement;
+            const tag = el ? el.tagName : '';
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !(el && el.isContentEditable)) {
+              e.preventDefault();
+              searchInput.focus();
+            }
+          }
+        });
       }
 
       // Enhance bare <pre> blocks inside .insight-body into .code-snippet-box with Copy button
