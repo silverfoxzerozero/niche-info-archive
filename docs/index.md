@@ -1,4 +1,5 @@
 ---
+lang: ja
 layout: default
 title: "銀狐の書庫｜最新アップデート・要点一覧"
 ---
@@ -7,7 +8,7 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
   <strong>【PR】</strong> 当書庫はアフィリエイト広告を利用しています。世界で起こっているマニアックな最新アップデートや仕様変更の要点を構造化して自動配信しています。
 </div>
 
-<h1>🦊 銀狐の最新情報・要点書庫</h1>
+<h1 style="word-break: keep-all; overflow-wrap: anywhere;">🦊 銀狐の最新情報・要点書庫</h1>
 <p style="color:#94a3b8; font-size:0.93rem;">海外ゲーム・テック・専門機材から暮らしの制度まで、厳選した要点だけを編纂した銀狐の書庫です。知る人ぞ知るニッチ領域の公式更新を、いち早くキャッチアップできます。</p>
 
 <details class="ginko-accordion">
@@ -40,7 +41,8 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 </div>
 
 <div class="index-grid">
-  <article class="index-card" data-category="OSS" data-title="【Traefik】バックエンド接続用ServersTransportにおけるTLS設定の拡張と最適化"><div><span class="badge badge-oss">🛠️ OSS</span><h3><a href="/niche-info-archive/oss/20261216-232325-v3722.html">【Traefik】バックエンド接続用ServersTransportにおけるTLS設定の拡張と最適化</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+  <article class="index-card" data-category="OSS" data-title="https://github.com/traefik/traefik/releases/tag/v3.8.2"><div><span class="badge badge-oss">🛠️ OSS</span><h3><a href="/niche-info-archive/oss/20261216-233927-v382.html">https://github.com/traefik/traefik/releases/tag/v3.8.2</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+<article class="index-card" data-category="OSS" data-title="【Traefik】バックエンド接続用ServersTransportにおけるTLS設定の拡張と最適化"><div><span class="badge badge-oss">🛠️ OSS</span><h3><a href="/niche-info-archive/oss/20261216-232325-v3722.html">【Traefik】バックエンド接続用ServersTransportにおけるTLS設定の拡張と最適化</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Immich】v4.0.0に向けた破壊的変更と認証まわりの注意点"><div><span class="badge badge-oss">🛠️ OSS</span><h3><a href="/niche-info-archive/oss/20261216-231625-v400-rc1.html">【Immich】v4.0.0に向けた破壊的変更と認証まわりの注意点</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Docker Compose】v5.8.0登場！Composeファイルで単発・定時実行ジョブが定義可能に"><div><span class="badge badge-oss">🛠️ OSS</span><h3><a href="/niche-info-archive/oss/20261216-231038-v580.html">【Docker Compose】v5.8.0登場！Composeファイルで単発・定時実行ジョブが定義可能に</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Immich】v4.0.0-rc.2検証ガイド！破壊的変更と再開可能アップロード機能"><div><span class="badge badge-oss">🛠️ OSS</span><h3><a href="/niche-info-archive/oss/20261216-212931-v400-rc2.html">【Immich】v4.0.0-rc.2検証ガイド！破壊的変更と再開可能アップロード機能</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
