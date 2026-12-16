@@ -1,0 +1,145 @@
+---
+layout: default
+title: "【Docker Compose】v5.8.0 Released! One-off and Scheduled Jobs Can Now Be Defined in Compose Files"
+date: 2026-12-16
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-16</span>
+</nav>
+
+<div class="pr-notice">
+  <strong>【PR】</strong> 当書庫はアフィリエイトプログラムに参加しています。
+</div>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★★☆（New Feature / Specification Change）</span>
+      <time datetime="2026-12-16">覚書日: 2026-12-16</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★★☆ / New Feature / Specification Change</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-16</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>【Docker Compose】v5.8.0 Released! One-off and Scheduled Jobs Can Now Be Defined in Compose Files</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>【Docker Compose】v5.8.0 Released! One-off and Scheduled Jobs Can Now Be Defined in Compose Files</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 気づき・手順</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>Those operating container backup tasks via Cron or external tools</li>
+<li>Those who want to standardize and code-manage one-off tasks and scheduled execution in Compose environments</li>
+<li>Infrastructure engineers considering or evaluating the adoption of Docker Engine 29.10 or later</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>A top-level &#39;jobs&#39; element has been added to Compose files, enabling direct definition of one-off and scheduled jobs.</li>
+<li>To use scheduled execution, Docker Engine 29.10 or later and activation of the &#39;jobs&#39; extension feature are required.</li>
+<li>Automatic registration and unregistration of jobs are handled via docker compose up/down, with instant execution via the run command also supported.</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Compose Definition Syntax / jobs Element</strong></td><td class="col-old">Scheduled tasks and backup operations were managed separately using external Cron or single-use service + run commands, etc.</td><td class="col-new">Described under top-level &#39;jobs:&#39;, allowing direct registration of scheduled tasks to the Engine side using triggers.schedule cron settings.</td><td>Requires Docker Engine 29.10 or later and feature activation. Execution of &#39;up&#39; on unsupported Engines will be rejected with an error, so prior confirmation is required.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の視点：この更新がひらく新しい可能性（気づき）</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      【3-Line Summary】<br>・Scheduled tasks (Cron equivalent) and one-off jobs can now be declared as &#39;jobs&#39; within Compose files.<br>・Scheduled execution requires Docker Engine 29.10 or later and enabling the &#39;org.mobyproject.jobs.v0&#39; extension.<br>・Without relying on host-side Cron settings, scheduled tasks such as backups can now be completely defined within Compose.<br><br>【Flow】<br>・Check Docker Engine version &amp; enable feature → Add jobs definitions to Compose file → Verify up/down behavior in staging environment<br><br>【Verification / Priority Notes】<br>compose.yaml configuration example:<br>jobs:<br>  backup:<br>    image: backup-tool<br>    depends_on: [db]<br>    triggers:<br>      schedule:<br>        - cron: &quot;0 3 * * *&quot;<br><br>Engine startup parameter check (Requires Engine 29.10+):<br>dockerd --extension-enable org.mobyproject.jobs.v0<br><br>Manual execution test command:<br>docker compose run backup<br><br>【3 Immediate Steps to Take】<br>1. Check the Docker Engine and Docker Compose versions of your currently operating environment.<br>2. Organize whether backup processes currently running via host-side Cron can be migrated to &#39;jobs&#39; definitions.<br>3. Prepare a Docker Engine with the extension enabled in a testing environment, and perform operation tests for job registration and immediate execution.
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box">
+    <h2>🧭 今すぐ実行する3ステップ（チェックリスト）</h2>
+    <ul class="action-checklist">
+      <li>
+        <div class="action-step-title">1. 影響範囲と新しい可能性を棚卸しする</div>
+        <div class="action-step-desc">上記の比較表と「銀狐の視点」を照らし合わせ、ご自身の環境・運用・プレイスタイルにどう活かせるかを整理します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">2. 公式の一次情報で前提条件を確認する</div>
+        <div class="action-step-desc">公式発表元（<a href="https://github.com/docker/compose/releases/tag/v5.8.0" target="_blank" rel="noopener">https://github.com/docker/compose/releases/tag/v5.8.0</a>）にて、対象バージョンや細かな適用条件を確認します。</div>
+      </li>
+      <li>
+        <div class="action-step-title">3. 必要な環境・装備を整えて実践へ移す</div>
+        <div class="action-step-desc">必要に応じて「Docker Container Operations Practical Guide」などの関連機材や資料を準備し、検証環境や実践ワークフローへ取り入れます。</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sec-next-needs" class="target-box" aria-label="このあと必要になること">
+    <div class="target-title">🧭 このあと必要になること（銀狐の先回りメモ）</div>
+    
+  </section>
+
+  <section class="cta-box">
+    <div class="cta-badge">PR・課題解決＆快適化アイテム</div>
+    <h3>「Docker Container Operations Practical Guide」の最新価格・在庫をチェック</h3>
+    <p>今回のアップデート・仕様変更に合わせて揃えておきたい関連機材・参考資料です。</p>
+    <div class="cta-buttons">
+      <a href="https://www.amazon.co.jp/s?k=Docker%20Container%20Operations%20Practical%20Guide" target="_blank" rel="nofollow noopener" class="btn-cta btn-amazon">Amazonで探す &rarr;</a>
+      <a href="https://search.rakuten.co.jp/search/mall/Docker%20Container%20Operations%20Practical%20Guide/" target="_blank" rel="nofollow noopener" class="btn-cta btn-rakuten">楽天市場で比較する &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートや公的要項を読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。Xでは毎晩のおすすめ酔酒と良肴も発信中。</p>
+      </div>
+    </div>
+    <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">Xで銀狐を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/docker/compose/releases/tag/v5.8.0" target="_blank" rel="noopener">https://github.com/docker/compose/releases/tag/v5.8.0</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
