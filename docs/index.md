@@ -22,6 +22,14 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 
 <div class="index-grid">
   
+    <div class="index-card" data-category="OSS" data-title="【Traefik】CVE脆弱性修正とクロスプロバイダー参照拒否の適用">
+      <div>
+        <span class="badge badge-oss">🛠️ OSS / INFRA</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-182755-tory42408804v381.html">【Traefik】CVE脆弱性修正とクロスプロバイダー参照拒否の適用</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 18:27</div>
+    </div>
+
     <div class="index-card" data-category="OSS" data-title="【Traefik】サーバトランスポートのTLSオプション追加による設定仕様変更">
       <div>
         <span class="badge badge-oss">🛠️ OSS / INFRA</span>
