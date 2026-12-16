@@ -14,7 +14,7 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
   <summary>🦊 初めての方へ｜銀狐の書庫について・運営方針</summary>
   <div class="ginko-accordion-body">
     <div class="curator-flex">
-      <img src="{{BASE_URL}}/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy">
+      <img src="{{BASE_URL}}/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
       <div class="curator-flex-body">
         <p>当書庫は、自宅サーバー・コンテナ基盤を運用するインフラエンジニアであり、海外インディーゲームや機材カスタムを愛する「銀狐」が編纂する実用アーカイブです。</p>
         <p>英語の一次リリースノートや専門資料の丸写し・過剰な煽り表現は行わず、<strong>「実際に何が変わったのか」「自分の環境や遊び方にどう活かせるのか」</strong>という事実と実践手順だけを、図解や比較表とともに整理しています。</p>
@@ -29,12 +29,26 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
   <button class="filter-btn" data-cat="OSS">🛠️ OSS・インフラ</button>
   <button class="filter-btn" data-cat="GEAR">⚙️ 機材・パーツ規格</button>
   <button class="filter-btn" data-cat="SUBSIDY">📑 補助金・公募</button>
+  <button class="filter-btn" data-cat="BOOKMARK">★ しおり済み</button>
+  <button type="button" id="randomArticleBtn" class="filter-btn random-pick-btn">🎲 気まぐれ書庫めくり</button>
 </div>
 
 <input type="text" id="searchInput" class="search-input" placeholder="🔍 作品名・ツール名・キーワードで絞り込み（例: Stardew, Valheim, Docker, Immich）">
+<div class="archive-meta-row">
+  <span id="archive-count" class="archive-count"></span>
+  <span class="search-shortcut-hint">ショートカット: <kbd>/</kbd> で検索フォーカス</span>
+</div>
 
 <div class="index-grid">
   
+    <div class="index-card" data-category="SUBSIDY" data-title="【Soul's Remnant】収集や演奏がもっと快適になる修正と機能改善まとめ">
+      <div>
+        <span class="badge badge-subsidy">📑 SUBSIDY / PUBLIC</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-204333-4543833176605603.html">【Soul's Remnant】収集や演奏がもっと快適になる修正と機能改善まとめ</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 20:43</div>
+    </div>
+
     <div class="index-card" data-category="SUBSIDY" data-title="【Salt and Sacrifice】心臓部のボス不具合修正と快適な操作環境の改善">
       <div>
         <span class="badge badge-subsidy">📑 SUBSIDY / PUBLIC</span>
