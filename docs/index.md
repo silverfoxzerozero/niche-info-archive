@@ -22,6 +22,14 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 
 <div class="index-grid">
   
+    <div class="index-card" data-category="OSS" data-title="【Traefik】サーバトランスポートのTLSオプション追加による設定仕様変更">
+      <div>
+        <span class="badge badge-oss">🛠️ OSS / INFRA</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-151134-ry42408804v21166.html">【Traefik】サーバトランスポートのTLSオプション追加による設定仕様変更</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 15:11</div>
+    </div>
+
     <div class="index-card" data-category="OSS" data-title="【Traefik】TLS設定仕様変更による外部公開ルーティング破綻リスク">
       <div>
         <span class="badge badge-oss">🛠️ OSS / INFRA</span>
