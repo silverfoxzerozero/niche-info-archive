@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "最新アップデート・差分アーカイブ一覧"
+title: "銀狐の書庫｜一次情報・差分覚書一覧"
 ---
 
 <div class="pr-notice">
-  <strong>【PR】</strong> 当サイトはアフィリエイト広告を利用しています。海外ゲームパッチノート・OSS破壊的変更・機材規格・公的公募の一次情報を構造化して自動配信しています。
+  <strong>【PR】</strong> 当書庫はアフィリエイト広告を利用しています。海外ゲームパッチノート・OSS破壊的変更・機材規格・公的公募の一次情報を構造化して自動配信しています。
 </div>
 
-<h1>📰 最新アップデート・差分アーカイブ</h1>
-<p style="color:#94a3b8; font-size:0.92rem;">一次ソースの重要変更点・数値差分・実務影響のみを自動抽出してまとめています。</p>
+<h1>🦊 銀狐の一次情報・差分書庫</h1>
+<p style="color:#94a3b8; font-size:0.93rem;">海外ゲームの仕様調整からOSSの破壊的変更、機材規格・公募情報まで——銀狐が一次ソースから実益のある差分だけを抜き出して綴る覚書です。</p>
 
 <div class="filter-bar">
   <button class="filter-btn active" data-cat="ALL">すべて表示</button>
@@ -22,6 +22,38 @@ title: "最新アップデート・差分アーカイブ一覧"
 
 <div class="index-grid">
   
+    <div class="index-card" data-category="OSS" data-title="【Traefik】TLS設定仕様変更による外部公開ルーティング破綻リスク">
+      <div>
+        <span class="badge badge-oss">🛠️ OSS / INFRA</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-122819-ory42408804v3722.html">【Traefik】TLS設定仕様変更による外部公開ルーティング破綻リスク</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 12:28</div>
+    </div>
+
+    <div class="index-card" data-category="OSS" data-title="【Immich】v4.0.0-rc.0の破壊的変更と設定・挙動の変更点">
+      <div>
+        <span class="badge badge-oss">🛠️ OSS / INFRA</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/oss/20261216-122810-455229168v400rc0.html">【Immich】v4.0.0-rc.0の破壊的変更と設定・挙動の変更点</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 12:28</div>
+    </div>
+
+    <div class="index-card" data-category="GAME" data-title="【Hollow Knight: Silksong】ラスト・ジャッジのダメージ減少とマグマ・ベルの仕様変更">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-122759-8748148995130140.html">【Hollow Knight: Silksong】ラスト・ジャッジのダメージ減少とマグマ・ベルの仕様変更</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 12:28</div>
+    </div>
+
+    <div class="index-card" data-category="GAME" data-title="【Core Keeper】Dave the Diverコラボアプデ実装と注目情報まとめ">
+      <div>
+        <span class="badge badge-game">🎮 GAME PATCH</span>
+        <h3><a href="https://silverfoxzerozero.github.io/niche-info-archive/game/20261216-122751-9775237496045643.html">【Core Keeper】Dave the Diverコラボアプデ実装と注目情報まとめ</a></h3>
+      </div>
+      <div class="index-date">2026-12-16 12:27</div>
+    </div>
+
     <div class="index-card" data-category="OSS" data-title="Traefik v3.8.2 リリースノートの重要変更点">
       <div>
         <span class="badge badge-oss">🛠️ OSS / INFRA</span>
