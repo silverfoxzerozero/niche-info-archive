@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ page.lang | default: "ja" }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,15 +10,7 @@
   <meta property="og:image" content="https://silverfoxzerozero.github.io/niche-info-archive/assets/ogp-shoko.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page.title }} | 銀狐の書庫">
-  <meta name="twitter:image" content="https://silverfoxzerozero.github.io/niche-info-archive/assets/ogp-shoko.png">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBEKQBL3B5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-BBEKQBL3B5');
-  </script>
+  <meta name="twitter:image" content="https://silverfoxzerozero.github.io/niche-info-archive/assets/ogp-shoko.png">{{GA4_SCRIPT}}
   <script>
     window.__ginkoAvatarFallback = function(img) {
       if (!img || img.dataset.fbDone === '1') return;
@@ -126,6 +118,41 @@
       display: inline-flex;
       align-items: center;
       min-height: 36px;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+    .lang-switcher a,
+    .lang-switcher span {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-switcher a:hover {
+      background: rgba(125, 211, 252, 0.12);
+      color: var(--silver);
+      text-decoration: none;
+    }
+    .lang-switcher .is-active,
+    .lang-switcher a.active {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
     }
     .container {
       max-width: 980px;
@@ -469,6 +496,25 @@
       margin: 18px 0 8px;
       color: var(--silver);
       font-size: 0.98rem;
+    }
+    .insight-section-title {
+      margin: 18px 0 8px;
+      padding: 4px 10px;
+      border-left: 3px solid var(--amber);
+      background: rgba(245, 158, 11, 0.08);
+      border-radius: 0 6px 6px 0;
+      color: #fde68a;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .insight-bullet-list {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      color: #f8fafc;
+    }
+    .insight-bullet-list li {
+      margin-bottom: 6px;
+      line-height: 1.75;
     }
     .quick-summary {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.05));
@@ -961,7 +1007,10 @@
     @media (max-width: 640px) {
       body { font-size: 15.5px; line-height: 1.75; }
       .site-nav { padding: 12px 14px; }
-      .nav-links { gap: 10px; }
+      .nav-inner { flex-wrap: wrap; }
+      .nav-links { flex-wrap: wrap; gap: 10px; }
+      .lang-switcher { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+      .lang-switcher::-webkit-scrollbar { display: none; }
       .container { margin: 16px auto 48px; padding: 0 14px; }
       .article-card { padding: 18px 14px; border-radius: 12px; }
       h1 { font-size: 1.32rem; }
@@ -992,6 +1041,7 @@
       <a href="{{ site.baseurl }}/" class="site-logo"><img src="{{ site.baseurl }}/assets/avatar-ginko.jpg" alt="" class="ginko-avatar-sm" onerror="window.__ginkoAvatarFallback(this)"> 銀狐の書庫 <span>// GINKO ARCHIVE</span></a>
       <div class="nav-links">
         <a href="{{ site.baseurl }}/">書庫一覧</a>
+        <span class="lang-switcher"><a href="/niche-info-archive/" style="border-color:#f59e0b;color:#fbbf24;font-weight:700;">🇯🇵 日本語</a> <a href="/niche-info-archive/en/">🇺🇸 English</a> <a href="/niche-info-archive/pl/">🇵🇱 Polski</a> <a href="/niche-info-archive/tr/">🇹🇷 Türkçe</a> <a href="/niche-info-archive/pt-br/">🇧🇷 Português</a> <a href="/niche-info-archive/uk/">🇺🇦 Українська</a> <a href="/niche-info-archive/th/">🇹🇭 ไทย</a></span>
         <a href="https://x.com/silverfoxzer0" target="_blank" rel="noopener" class="nav-x-pill">🥃 銀狐のおすすめ酔酒と良肴 (X)</a>
       </div>
     </div>
@@ -1159,6 +1209,124 @@
           }
         });
       }
+
+      // Post-process .insight-body: strip stray raw HTML tags & format structured plain text
+      document.querySelectorAll('.insight-body').forEach(function(bodyEl) {
+        const hasStructuredHtml = bodyEl.querySelector('.quick-summary, .visual-flow, .action-checklist');
+        function stripStrayTags(str) {
+          return str
+            .replace(/&lt;\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|br|h[1-6])\b[^&]*&gt;/gi, '')
+            .replace(/<\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|h[1-6])\b[^>]*>/gi, '');
+        }
+        if (hasStructuredHtml) {
+          const walker = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT, null, false);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (/<\/?(?:p|div|ul|ol|li|pre|code)\b/i.test(node.nodeValue)) {
+              node.nodeValue = node.nodeValue.replace(/<\/?(?:p|div|ul|ol|li|pre|code|span|strong|em|h[1-6])\b[^>]*>/gi, '');
+            }
+          }
+          return;
+        }
+        const rawHtml = bodyEl.innerHTML || '';
+        const lines = rawHtml.split(/<br\s*\/?>|\r?\n/i);
+        const frag = document.createDocumentFragment();
+        let currentSection = '';
+        let bulletUl = null;
+        let actionUl = null;
+        let memoLines = [];
+
+        function flushBullets() {
+          if (bulletUl) { frag.appendChild(bulletUl); bulletUl = null; }
+        }
+        function flushActions() {
+          if (actionUl) { frag.appendChild(actionUl); actionUl = null; }
+        }
+        function flushMemo() {
+          if (memoLines.length) {
+            const pre = document.createElement('pre');
+            const code = document.createElement('code');
+            code.textContent = memoLines.join('\n');
+            pre.appendChild(code);
+            frag.appendChild(pre);
+            memoLines = [];
+          }
+        }
+        function decodeBasic(s) {
+          const t = document.createElement('textarea');
+          t.innerHTML = s;
+          return t.value;
+        }
+
+        lines.forEach(function(rawLine) {
+          const cleaned = decodeBasic(stripStrayTags(rawLine)).trim();
+          if (!cleaned) {
+            flushBullets();
+            flushActions();
+            return;
+          }
+          const headerMatch = cleaned.match(/^(【[^】]+】)\s*(.*)$/);
+          if (headerMatch) {
+            flushBullets();
+            flushActions();
+            flushMemo();
+            currentSection = headerMatch[1];
+            const h = document.createElement('h3');
+            h.className = 'insight-section-title';
+            h.textContent = currentSection;
+            frag.appendChild(h);
+            if (headerMatch[2]) {
+              const p = document.createElement('p');
+              p.textContent = headerMatch[2];
+              frag.appendChild(p);
+            }
+            return;
+          }
+          if (currentSection.indexOf('メモ') !== -1) {
+            memoLines.push(cleaned);
+            return;
+          }
+          const actionMatch = cleaned.match(/^(?:[1-9][.．\)]|[①②③④⑤])\s*(.+)$/);
+          if (actionMatch && (currentSection.indexOf('ステップ') !== -1 || currentSection.indexOf('アクション') !== -1 || /^[1-9][.．\)]/.test(cleaned))) {
+            flushBullets();
+            flushMemo();
+            if (!actionUl) {
+              actionUl = document.createElement('ul');
+              actionUl.className = 'action-checklist';
+            }
+            const li = document.createElement('li');
+            li.textContent = actionMatch[1];
+            actionUl.appendChild(li);
+            return;
+          }
+          const bulletMatch = cleaned.match(/^(?:・|-|\*)\s*(.+)$/);
+          if (bulletMatch) {
+            flushActions();
+            flushMemo();
+            if (!bulletUl) {
+              bulletUl = document.createElement('ul');
+              bulletUl.className = 'insight-bullet-list';
+            }
+            const li = document.createElement('li');
+            li.textContent = bulletMatch[1];
+            bulletUl.appendChild(li);
+            return;
+          }
+          flushBullets();
+          flushActions();
+          flushMemo();
+          const p = document.createElement('p');
+          p.textContent = cleaned;
+          frag.appendChild(p);
+        });
+        flushBullets();
+        flushActions();
+        flushMemo();
+        if (frag.childNodes.length) {
+          bodyEl.innerHTML = '';
+          bodyEl.appendChild(frag);
+        }
+      });
 
       // Enhance bare <pre> blocks inside .insight-body into .code-snippet-box with Copy button
       document.querySelectorAll('.insight-body pre').forEach(pre => {
