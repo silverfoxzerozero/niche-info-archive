@@ -499,62 +499,62 @@ document.addEventListener('DOMContentLoaded', function() {
     if (frag.childNodes.length) { bodyEl.innerHTML = ''; bodyEl.appendChild(frag); }
   });
 
-  // Fallback renderer for #preemptive-memo-list (🧭 先回りメモ)
-  (function ensurePreemptiveMemo() {
-    const memoList = document.getElementById('preemptive-memo-list');
-    if (!memoList) return;
-    const rawText = (memoList.textContent || '').trim();
-    const existingItems = memoList.querySelectorAll('li');
-    const isGenericOrEmpty = existingItems.length === 0 || rawText.indexOf('{{PREEMPTIVE_MEMO_HTML}}') !== -1 || rawText.indexOf('影響範囲と新しい可能性を棚卸しする') !== -1;
-    if (!isGenericOrEmpty) return;
+  // Cleanup legacy generic boilerplate checklists and empty optional sections
+  (function cleanupEmptyAndGenericSections() {
+    const GENERIC_MARKER = '影響範囲と新しい可能性を棚卸しする';
+    const PLACEHOLDER_MARKER = '{{PREEMPTIVE_MEMO_HTML}}';
 
-    const insightBody = document.querySelector('.insight-body');
-    const extracted = [];
-    if (insightBody) {
-      const children = Array.from(insightBody.children);
-      let capture = false;
-      for (let i = 0; i < children.length; i++) {
-        const el = children[i];
-        if (el.classList.contains('insight-section-title')) {
-          capture = /今すぐ実行|先回り|検証・優先|ステップ|アクション/.test(el.textContent || '');
-          continue;
-        }
-        if (!capture) continue;
-        if (el.tagName === 'UL' || el.tagName === 'OL') {
-          el.querySelectorAll('li').forEach(function(li) { const t = (li.textContent || '').trim(); if (t) extracted.push(t); });
-        } else if (el.tagName === 'PRE' || el.classList.contains('code-snippet-box')) {
-          (el.textContent || '').split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean).forEach(function(line) { extracted.push(line); });
-        } else if (el.tagName === 'P') {
-          const t = (el.textContent || '').trim(); if (t) extracted.push(t);
+    document.querySelectorAll('.action-timeline-box').forEach(function(box) {
+      const text = (box.textContent || '').trim();
+      const items = Array.from(box.querySelectorAll('li')).filter(function(li) {
+        return (li.textContent || '').trim().length > 0;
+      });
+      if (text.indexOf(GENERIC_MARKER) !== -1 || text.indexOf(PLACEHOLDER_MARKER) !== -1 || items.length === 0) {
+        box.style.display = 'none';
+        if (box.id === 'sec-actions') {
+          document.querySelectorAll('.quick-jump-bar a[href="#sec-actions"]').forEach(function(a) {
+            a.style.display = 'none';
+          });
         }
       }
-    }
-    if (extracted.length === 0) {
-      document.querySelectorAll('.target-list li, .summary-box li').forEach(function(li) {
-        if (extracted.length < 3) { const t = (li.textContent || '').trim(); if (t) extracted.push(t); }
+    });
+
+    if (!document.getElementById('sec-actions')) {
+      document.querySelectorAll('.quick-jump-bar a[href="#sec-actions"]').forEach(function(a) {
+        a.style.display = 'none';
       });
     }
-    if (extracted.length > 0) {
-      memoList.innerHTML = '';
-      extracted.slice(0, 5).forEach(function(text) {
-        const li = document.createElement('li');
-        const parts = text.split(/[：:](.+)/);
-        const titleDiv = document.createElement('div');
-        titleDiv.className = 'action-step-title';
-        if (parts.length >= 2 && parts[0].length <= 40) {
-          titleDiv.textContent = parts[0].trim();
-          const descDiv = document.createElement('div');
-          descDiv.className = 'action-step-desc';
-          descDiv.textContent = parts[1].trim();
-          li.appendChild(titleDiv);
-          li.appendChild(descDiv);
-        } else {
-          titleDiv.textContent = text;
-          li.appendChild(titleDiv);
+
+    document.querySelectorAll('.insight-body').forEach(function(bodyEl) {
+      bodyEl.querySelectorAll('.action-checklist, .insight-bullet-list').forEach(function(listEl) {
+        const listText = (listEl.textContent || '').trim();
+        const hasItems = Array.from(listEl.querySelectorAll('li')).some(function(li) {
+          return (li.textContent || '').trim().length > 0;
+        });
+        if (listText.indexOf(GENERIC_MARKER) !== -1 || !hasItems) {
+          listEl.style.display = 'none';
         }
-        memoList.appendChild(li);
       });
-    }
+
+      bodyEl.querySelectorAll('.insight-section-title').forEach(function(titleEl) {
+        if (!(titleEl.textContent || '').trim()) {
+          titleEl.style.display = 'none';
+          return;
+        }
+        let hasVisibleContent = false;
+        let next = titleEl.nextElementSibling;
+        while (next && !next.classList.contains('insight-section-title')) {
+          if (next.style.display !== 'none' && (next.textContent || '').trim().length > 0) {
+            hasVisibleContent = true;
+            break;
+          }
+          next = next.nextElementSibling;
+        }
+        if (!hasVisibleContent) {
+          titleEl.style.display = 'none';
+        }
+      });
+    });
   })();
 
   document.querySelectorAll('.insight-body pre').forEach(pre => {
