@@ -59,7 +59,7 @@ title: "文字だけ要点ダイジェスト試作｜銀狐の書庫"
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#10 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-031513-5672270074282024.html">【Core Keeper】パフォーマンス改善と進行不能バグの修正パッチ</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-031513-5672270074282024.html">【Core Keeper】パフォーマンス改善と致命的な進行不能バグの修正速報</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
@@ -95,6 +95,11 @@ title: "文字だけ要点ダイジェスト試作｜銀狐の書庫"
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#17 | 2026-12-16 | ゲームアプデ</div>
  <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-023604-6361985249509911.html">【Stardew Valley】開発中の1.7アプデでクリントとサンディが結婚候補に浮上</a></div>
+ <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
+ </div>
+<div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
+ <div style="font-size:0.78rem;color:#94a3b8;">#18 | 2026-12-16 | ゲームアプデ</div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-031727-4278903563289240.html">【Valheim】実績解除の不具合修正とPS5版フレームレート安定化</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 </div>
