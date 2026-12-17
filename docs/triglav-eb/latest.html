@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>TRIGLAV-EB Prototype v00.18 | 銀狐の書庫</title>
+<title>TRIGLAV-EB Prototype v00.19 | 銀狐の書庫</title>
 <style>
   * { box-sizing: border-box; user-select: none; }
   html, body {
@@ -363,8 +363,8 @@
 <body>
 
 <div class="top-bar">
-  <h1>TRIGLAV-EB Prototype v00.18 <span class="pill">ボス廃止→ダンジョン制・スカイリム級超広大ワールド・徹底自由度サンドボックス</span></h1>
-  <div class="controls">移動: WASD/矢印 | 連撃: Space/Z/J/左クリ押下 | 装備: I | 見た目: V | ペット: P | 街店: B | 帰還: R</div>
+  <h1>TRIGLAV-EB Prototype v00.19 <span class="pill" id="uiTopCompRate">図鑑コンプリート率: 0.00%</span> <span class="pill" id="uiTopAutoSave">AUTOセーブ: 待機中</span></h1>
+  <div class="controls">移動: WASD/矢印 | 連撃: Space/Z/J/左クリ | 役職技: C | 装備: I | 見た目: V | ペット: P | 街店: B | 帰還: R</div>
 </div>
 
 <div class="main-wrap">
@@ -513,6 +513,23 @@
         <label style="font-size:11px;"><strong>名前:</strong> <input id="charNameInput" type="text" maxlength="20" oninput="updateCustomIdentity()" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 7px;font-size:11px;width:130px;"></label>
         <label style="font-size:11px;"><strong>二つ名:</strong> <input id="charTitleInput" type="text" maxlength="24" oninput="updateCustomIdentity()" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 7px;font-size:11px;width:160px;"></label>
         <span style="font-size:10px;color:#94a3b8;">※ 入力中はショートカットキーが無効化されます</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;margin-top:4px;">
+        <strong style="font-size:11px;color:#fde68a;">性別:</strong>
+        <button class="mini-btn" id="genderBtn_male" onclick="setCharacterGender('男性')">男性</button>
+        <button class="mini-btn" id="genderBtn_female" onclick="setCharacterGender('女性')">女性</button>
+        <button class="mini-btn" id="genderBtn_neutral" onclick="setCharacterGender('中性')">中性</button>
+        <button class="mini-btn" id="genderBtn_free" onclick="setCharacterGender('自由')">自由</button>
+        <span id="jobVisualHintBadge" class="pill" style="margin-left:auto;color:#93c5fd;">職業見た目連動中</span>
+      </div>
+    </div>
+    <div class="custom-row">
+      <div style="width:100%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="color:#fde68a;font-size:11px;">■ 拾ったカスタム見た目アイテム（装備して外見カスタム適用）</strong>
+          <button class="mini-btn accent" onclick="grantSampleCustomStyleItem()">カスタム見た目アイテムを入手</button>
+        </div>
+        <div id="customStyleItemInventoryList" class="inv-list" style="margin-top:6px;max-height:110px;"></div>
       </div>
     </div>
     <div class="custom-row">
@@ -4624,7 +4641,7 @@ function freedomSpawnWaveHere() {
 }
 
 
-const SAVE_STORAGE_KEY = "TRIGLAV_EB_AUTOSAVE_V00_17";
+const SAVE_STORAGE_KEY = "TRIGLAV_EB_AUTOSAVE_V00_19";
 const MEGA_MOB_TOTAL = 1000000;
 const MEGA_ITEM_TOTAL = 100000000;
 
@@ -5128,8 +5145,764 @@ function equipMegaPetVisualByNum(num) {
 resizeCanvasToViewport();
 populateWorldEnemies();
 const loadedSave = loadGameFromStorage(false);
-logMsg(loadedSave ? "v00.17起動！オートセーブ読込完了・100万モンスター図鑑(通常/ボス別タブ)・1億アイテム図鑑" : "v00.17起動！Lv.1000/1000SP・格闘技＆武器術100方向10,000マスマップ・1億品種ペット図鑑＆見た目", "log-sys");
+logMsg(loadedSave ? "v00.17起動！オートセーブ読込完了・100万モンスター図鑑(通常/ボス別タブ)・1億アイテム図鑑" : "v00.17起動！地形背景・16軸スキルマップ・1000SP自由割振・性別＆職業別見た目＆役職アクション・ペット目/向き/アクセ・生き物特性＆AUTOセーブ", "log-sys");
 renderUI();
+
+// =====================================================================
+// TRIGLAV-EB v00.19 統合拡張モジュール
+// =====================================================================
+
+// 1) 性別・役職アクション・カスタム見た目アイテム・ペットアクセ・図鑑コンプリート率の初期状態
+if (!state.appearance.gender) state.appearance.gender = "男性";
+if (!Array.isArray(state.customStyleItems)) state.customStyleItems = [];
+if (!state.equippedCustomStyle) state.equippedCustomStyle = { head: null, hair: null, outfit: null, accessory: null };
+if (!state.petAccessories) state.petAccessories = [];
+if (!state.equippedPetAccessory) state.equippedPetAccessory = {}; // petId -> accObj
+if (!Array.isArray(state.collectedItemNames)) state.collectedItemNames = ["【見習いの】直剣"];
+state.roleActionCooldown = 0;
+
+// 2) 16軸以上（16方向 × 5リング = 80ノード + 中心核 = 81ノード）の拡張スキルマップ再構築
+function build16AxisSkillMap() {
+  const nodes = [];
+  const edges = [];
+
+  nodes.push({
+    id: "n_core",
+    name: "銀狐の核",
+    axis: "core",
+    axisLabel: "16軸中心核",
+    axisColor: "#fde047",
+    ring: 0,
+    angleDeg: 0,
+    radius: 0,
+    cost: 0,
+    desc: "16方向（格闘技・武器術・魔導・戦術）へ広がる中心起点",
+    bonuses: { atk: 5, def: 4, crit: 3, luck: 3, hp: 20 },
+    skillArt: null
+  });
+
+  const sixteenAxes = [
+    { key: "ax01_sword",    label: "1.剣術・一刀軸",    color: "#fbbf24", artPrefix: "剣技" },
+    { key: "ax02_iaido",    label: "2.居合・抜刀軸",    color: "#f59e0b", artPrefix: "居合" },
+    { key: "ax03_spear",    label: "3.槍術・突貫軸",    color: "#f97316", artPrefix: "槍術" },
+    { key: "ax04_karate",   label: "4.空手・寸勁軸",    color: "#ef4444", artPrefix: "寸勁" },
+    { key: "ax05_boxing",   label: "5.ボクシング・連打軸",color: "#f43f5e", artPrefix: "連打" },
+    { key: "ax06_muaythai", label: "6.ムエタイ・肘膝軸",color: "#ec4899", artPrefix: "肘膝" },
+    { key: "ax07_judo",     label: "7.柔道・投げ組軸",  color: "#d946ef", artPrefix: "投技" },
+    { key: "ax08_bjj",      label: "8.柔術・絞め関節軸",color: "#c084fc", artPrefix: "絞技" },
+    { key: "ax09_taekwondo",label: "9.テコンドー・蹴技軸",color: "#a855f7", artPrefix: "蹴技" },
+    { key: "ax10_kungfu",   label: "10.中国拳法・八卦軸",color: "#8b5cf6", artPrefix: "八卦" },
+    { key: "ax11_bowgun",   label: "11.弓術・銃術狙撃軸",color: "#38bdf8", artPrefix: "狙撃" },
+    { key: "ax12_shield",   label: "12.盾術・鉄壁守護軸",color: "#0ea5e9", artPrefix: "鉄壁" },
+    { key: "ax13_ninjutsu", label: "13.忍術・体術疾駆軸",color: "#34d399", artPrefix: "疾駆" },
+    { key: "ax14_magic",    label: "14.魔導・星辰術軸",  color: "#2dd4bf", artPrefix: "星辰" },
+    { key: "ax15_spirit",   label: "15.精霊・霊狐術軸",  color: "#4ade80", artPrefix: "霊狐" },
+    { key: "ax16_tactics",  label: "16.古武術・極意軸",  color: "#a3e635", artPrefix: "極意" }
+  ];
+
+  const radii = [105, 195, 285, 375, 465];
+  for (let i = 0; i < sixteenAxes.length; i++) {
+    const ax = sixteenAxes[i];
+    const baseDeg = (i * 360) / sixteenAxes.length;
+    for (let rIdx = 0; rIdx < radii.length; rIdx++) {
+      const ringNum = rIdx + 1;
+      const radius = radii[rIdx];
+      const rad = ((baseDeg + (rIdx % 2 === 1 ? 4 : -4)) * Math.PI) / 180;
+      const id = `n_${ax.key}_r${ringNum}`;
+      const mult = Number((1.4 + ringNum * 0.25 + (i % 3) * 0.1).toFixed(2));
+      const skillArt = ringNum % 2 === 0 ? {
+        id: `art16_${i}_${ringNum}`,
+        name: `${ax.artPrefix}・${ringNum}重奥義`,
+        axis: i >= 10 && i <= 11 ? "ranged" : (i >= 13 && i <= 14 ? "magic" : (i === 12 ? "melee" : "phys")),
+        mult,
+        cd: 2.4,
+        range: i >= 10 && i <= 14 ? 340 : 165,
+        isAoE: true
+      } : null;
+
+      nodes.push({
+        id,
+        name: `${ax.artPrefix} ${ringNum}段`,
+        axis: ax.key,
+        axisLabel: ax.label,
+        axisColor: ax.color,
+        ring: ringNum,
+        angleDeg: baseDeg,
+        radius,
+        x: Math.cos(rad) * radius,
+        y: Math.sin(rad) * radius,
+        cost: 1,
+        desc: `${ax.label} 第${ringNum}段（ATK+${3 + ringNum * 2} / DEF+${2 + ringNum} / CRIT+${1 + ringNum}% / SPD+${3 + ringNum * 2}）${skillArt ? ` / 【技】${skillArt.name}` : ""}`,
+        bonuses: {
+          atk: 3 + ringNum * 2,
+          def: 2 + ringNum,
+          crit: 1 + ringNum,
+          luck: 1 + Math.floor(ringNum / 2),
+          spd: 3 + ringNum * 2,
+          hp: 8 * ringNum
+        },
+        skillArt
+      });
+    }
+    edges.push(["n_core", `n_${ax.key}_r1`]);
+    for (let rIdx = 1; rIdx < radii.length; rIdx++) {
+      edges.push([`n_${ax.key}_r${rIdx}`, `n_${ax.key}_r${rIdx + 1}`]);
+    }
+  }
+
+  return { nodes, edges, axes: sixteenAxes, ringRadii: radii };
+}
+
+// SKILL_MAP を16軸版に差し替え（1,000SPを自由割振しやすくする）
+const SKILL_MAP_16 = build16AxisSkillMap();
+SKILL_MAP.nodes.length = 0;
+SKILL_MAP.edges.length = 0;
+SKILL_MAP.ringRadii.length = 0;
+SKILL_MAP.nodes.push(...SKILL_MAP_16.nodes);
+SKILL_MAP.edges.push(...SKILL_MAP_16.edges);
+SKILL_MAP.ringRadii.push(...SKILL_MAP_16.ringRadii);
+state.selectedSkillId = SKILL_MAP.nodes[1] ? SKILL_MAP.nodes[1].id : "n_core";
+
+// 16軸マップ上でどのノードでも自由に1,000SPまで割り振れるようにする
+isSkillReachable = function(_nodeId) {
+  return true;
+};
+
+// 1,000SPまで自由に割り振れるように拡張
+const _origAllocSkill = allocateSelectedSkill;
+allocateSelectedSkill = function() {
+  const node = SKILL_MAP.nodes.find(n => n.id === state.selectedSkillId);
+  if (!node) return;
+  if (state.unlockedSkills.has(node.id)) {
+    // すでに習得済みでも追加ポイント（最大1000SP枠内の自由強化）を割り振れるようにする
+    if (state.sp < 1) {
+      logMsg("割り振るSPがありません（Lvアップや自由設定でSPを獲得しよう）", "log-warn");
+      return;
+    }
+    state.sp -= 1;
+    state.skillExtraRanks = state.skillExtraRanks || {};
+    state.skillExtraRanks[node.id] = (state.skillExtraRanks[node.id] || 0) + 1;
+    logMsg(`✦ 「${node.name}」を自由強化 +${state.skillExtraRanks[node.id]}（残りSP: ${state.sp}）`, "log-rare");
+    triggerAutoSave("スキル自由割振");
+    renderUI();
+    return;
+  }
+  _origAllocSkill();
+  triggerAutoSave("スキル習得");
+};
+
+// 3) 性別・職業別見た目の反映＆カスタム見た目アイテムのドロップ＆装備
+function setCharacterGender(gender) {
+  state.appearance.gender = gender;
+  if (gender === "女性") {
+    state.appearance.skinColor = "#fef3c7";
+    if (!state.appearance.hairStyle || state.appearance.hairStyle === "parted") state.appearance.hairStyle = "long";
+  } else if (gender === "男性") {
+    state.appearance.skinColor = "#fde68a";
+  } else if (gender === "中性") {
+    state.appearance.hairStyle = "bob";
+  }
+  logMsg(`✨ 主人公の性別を「${gender}」に設定しました`, "log-sys");
+  triggerAutoSave("性別変更");
+  renderAppearanceModal();
+  renderUI();
+}
+
+function getJobAppearanceProfile(job) {
+  const name = job ? job.name : "";
+  const cat = job ? job.category : "";
+  if (name.includes("剣") || name.includes("侍") || name.includes("騎士") || name.includes("戦乙女")) {
+    return { accentColor: "#f59e0b", badge: "武具装束", hasVisor: false, hasHood: false, hasCoat: true };
+  }
+  if (name.includes("魔導") || name.includes("陰陽") || name.includes("魔女") || name.includes("占星") || name.includes("精霊")) {
+    return { accentColor: "#c084fc", badge: "魔導法衣", hasVisor: false, hasHood: true, hasCoat: false };
+  }
+  if (name.includes("忍者") || name.includes("暗殺") || name.includes("狩人")) {
+    return { accentColor: "#34d399", badge: "隠密装束", hasVisor: true, hasHood: true, hasCoat: false };
+  }
+  if (cat.includes("テック") || name.includes("エンジニア") || name.includes("AI") || name.includes("ゲーマー")) {
+    return { accentColor: "#38bdf8", badge: "テックギア", hasVisor: true, hasHood: false, hasCoat: true };
+  }
+  return { accentColor: "#60a5fa", badge: "旅人スタイル", hasVisor: false, hasHood: false, hasCoat: false };
+}
+
+function grantSampleCustomStyleItem() {
+  const presets = [
+    { id: "cs_fox_mask", slot: "head", name: "【カスタム見た目】白銀狐面", hairStyle: "parted", hairColor: "#f8fafc", outfitColor: "#38bdf8", foxParts: "both" },
+    { id: "cs_cyber_visor", slot: "head", name: "【カスタム見た目】ネオン電脳バイザー", hairStyle: "undercut", hairColor: "#22d3ee", outfitColor: "#1e293b", foxParts: "ears" },
+    { id: "cs_crimson_haori", slot: "outfit", name: "【カスタム見た目】紅蓮華の羽織", hairStyle: "wave", hairColor: "#fb7185", outfitColor: "#991b1b", foxParts: "both" },
+    { id: "cs_emerald_cloak", slot: "outfit", name: "【カスタム見た目】翠嵐精霊のマント", hairStyle: "long", hairColor: "#6ee7b7", outfitColor: "#047857", foxParts: "tail" }
+  ];
+  const pick = presets[Math.floor(Math.random() * presets.length)];
+  const item = { ...pick, uid: `${pick.id}_${Date.now().toString(36).slice(-4)}` };
+  state.customStyleItems.unshift(item);
+  registerCollectedItem(item.name);
+  logMsg(`✨ カスタム見た目アイテム「${item.name}」を獲得しました！`, "log-rare");
+  triggerAutoSave("カスタム見た目獲得");
+  renderAppearanceModal();
+  renderUI();
+}
+
+function equipCustomStyleItem(uid) {
+  const item = state.customStyleItems.find(x => x.uid === uid);
+  if (!item) return;
+  if (item.hairStyle) state.appearance.hairStyle = item.hairStyle;
+  if (item.hairColor) state.appearance.hairColor = item.hairColor;
+  if (item.outfitColor) state.appearance.outfitColor = item.outfitColor;
+  if (item.foxParts) state.appearance.foxParts = item.foxParts;
+  state.equippedCustomStyle[item.slot || "outfit"] = item;
+  logMsg(`✨ カスタム見た目アイテム「${item.name}」を装備して外見に反映しました！`, "log-rare");
+  triggerAutoSave("カスタム見た目装備");
+  renderAppearanceModal();
+  renderUI();
+}
+
+const _origRenderAppModal2 = renderAppearanceModal;
+renderAppearanceModal = function() {
+  _origRenderAppModal2();
+  const g = state.appearance.gender || "男性";
+  ["male", "female", "neutral", "free"].forEach(k => {
+    const b = document.getElementById(`genderBtn_${k}`);
+    if (!b) return;
+    const mapLabel = { male: "男性", female: "女性", neutral: "中性", free: "自由" };
+    b.className = `mini-btn ${g === mapLabel[k] ? "accent" : ""}`;
+  });
+  const jProfile = getJobAppearanceProfile(getCurrentJob());
+  const jBadge = document.getElementById("jobVisualHintBadge");
+  if (jBadge) jBadge.textContent = `性別:${g} / 職業外見:${jProfile.badge}`;
+
+  const cList = document.getElementById("customStyleItemInventoryList");
+  if (cList) {
+    cList.innerHTML = "";
+    if (!state.customStyleItems.length) {
+      cList.innerHTML = `<div style="color:#94a3b8;font-size:10px;">まだカスタム見た目アイテムはありません。右上のボタンから入手するか、敵ドロップで入手できます。</div>`;
+    } else {
+      for (const ci of state.customStyleItems) {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `<div><strong style="color:#fde68a;">${ci.name}</strong> <span class="pill">${ci.slot}</span></div>`;
+        const btn = document.createElement("button");
+        btn.className = "mini-btn accent";
+        btn.textContent = "見た目装備";
+        btn.onclick = () => equipCustomStyleItem(ci.uid);
+        row.appendChild(btn);
+        cList.appendChild(row);
+      }
+    }
+  }
+};
+
+// 人型描画に「性別シルエット（肩幅・腰/マント・まつ毛/髪飾り）」と「職業別外見（フード/バイザー/羽織）」を追加
+const _origDrawHumanoid = drawHumanoidPlayer;
+drawHumanoidPlayer = function(p) {
+  _origDrawHumanoid(p);
+  const app = state.appearance;
+  const jobProf = getJobAppearanceProfile(getCurrentJob());
+  const gender = app.gender || "男性";
+  ctx.save();
+  ctx.translate(p.x, p.y);
+
+  // 性別別シルエット表現
+  if (gender === "女性") {
+    ctx.strokeStyle = "#fda4af";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(0, -13, 8.2, 0, Math.PI * 2);
+    ctx.stroke();
+  } else if (gender === "男性") {
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-9, -4); ctx.lineTo(9, -4);
+    ctx.stroke();
+  } else if (gender === "中性") {
+    ctx.strokeStyle = "#93c5fd";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(0, -13, 8, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // 職業別外見アクセント
+  if (jobProf.hasVisor) {
+    ctx.fillStyle = jobProf.accentColor;
+    ctx.fillRect(-5, -15.5, 10, 2.4);
+  }
+  if (jobProf.hasHood) {
+    ctx.strokeStyle = jobProf.accentColor;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, -13, 9.5, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+  }
+  if (jobProf.hasCoat) {
+    ctx.strokeStyle = jobProf.accentColor;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(-7.5, -6, 15, 14);
+  }
+
+  ctx.restore();
+};
+
+// 4) 役職・職業に応じた固有アクション（Cキーで発動）
+function performJobRoleAction() {
+  if (state.viewMode !== "world") return;
+  if ((state.roleActionCooldown || 0) > 0) {
+    logMsg(`役職アクション準備中 (${state.roleActionCooldown.toFixed(1)}s)`, "log-warn");
+    return;
+  }
+  const job = getCurrentJob();
+  const st = getComputedStats();
+  const p = state.player;
+  state.roleActionCooldown = 2.6;
+
+  const jName = job ? job.name : "冒険者";
+  const jCat = job ? job.category : "";
+
+  if (jName.includes("剣") || jName.includes("侍") || jName.includes("騎士")) {
+    p.x += p.facingX * 48;
+    p.y += p.facingY * 48;
+    clampPlayerPos(p);
+    addCriticalEffect(p.x, p.y);
+    for (const e of state.enemies) {
+      if (e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) <= 165) {
+        damageEnemy(e, 1.75, st, `【${jName}居合】`);
+      }
+    }
+    logMsg(`⚔ 役職アクション[${jName}]: 瞬身居合斬りを発動！`, "log-rare");
+  } else if (jName.includes("魔導") || jName.includes("陰陽") || jName.includes("魔女") || jName.includes("占星")) {
+    const heal = Math.round(st.maxHp * 0.22);
+    p.hp = Math.min(st.maxHp, p.hp + heal);
+    addFloatingText(`+${heal} HP`, p.x, p.y - 26, "#c084fc", true);
+    for (const e of state.enemies) {
+      if (e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) <= 290) {
+        damageEnemy(e, 1.65, st, `【${jName}魔導】`);
+      }
+    }
+    logMsg(`✦ 役職アクション[${jName}]: 星辰魔導陣＆治癒(+${heal}HP)発動！`, "log-rare");
+  } else if (jName.includes("忍者") || jName.includes("暗殺") || jName.includes("配達")) {
+    p.dashTimer = 0.35;
+    p.x += p.facingX * 65;
+    p.y += p.facingY * 65;
+    clampPlayerPos(p);
+    for (const e of state.enemies) {
+      if (e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) <= 145) {
+        damageEnemy(e, 1.6, st, `【${jName}影閃】`);
+      }
+    }
+    logMsg(`⚡ 役職アクション[${jName}]: 影閃疾駆＆急襲連撃を発動！`, "log-rare");
+  } else if (jCat.includes("テック") || jName.includes("エンジニア") || jName.includes("AI")) {
+    const shieldGain = Math.max(12, Math.round(st.maxHp * 0.25));
+    p.hp = Math.min(st.maxHp, p.hp + shieldGain);
+    p.invulnTimer = Math.max(p.invulnTimer, 1.2);
+    for (const e of state.enemies) {
+      if (e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) <= 240) {
+        damageEnemy(e, 1.5, st, `【${jName}パルス】`);
+      }
+    }
+    logMsg(`🛡 役職アクション[${jName}]: システム最適化＆電磁パルス発動！`, "log-rare");
+  } else {
+    const heal = Math.round(st.maxHp * 0.18);
+    p.hp = Math.min(st.maxHp, p.hp + heal);
+    for (const e of state.enemies) {
+      if (e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) <= 185) {
+        damageEnemy(e, 1.55, st, `【${jName}秘技】`);
+      }
+    }
+    logMsg(`★ 役職アクション[${jName}]: 専門秘技＆活力回復(+${heal}HP)発動！`, "log-rare");
+  }
+  triggerAutoSave("役職アクション");
+  renderUI();
+}
+
+window.addEventListener("keydown", e => {
+  if (isTypingTarget(e.target)) return;
+  if (e.code === "KeyC" && state.viewMode === "world") {
+    performJobRoleAction();
+  }
+});
+
+// 5) ペットに「方向性・目・アクセサリー強化」を実装
+const _origDrawCompanionPet = drawCompanionPet;
+drawCompanionPet = function() {
+  const petEff = getActivePetEffectiveStats();
+  const pet = petEff.pet;
+  if (!pet) return;
+  const px = state.petEntity.x;
+  const py = state.petEntity.y;
+  const p = state.player;
+  const facingAng = Math.atan2(p.facingY || 0, p.facingX || 1);
+  const dir = p.facingDir || "right";
+  const petAcc = state.equippedPetAccessory ? state.equippedPetAccessory[pet.id] : null;
+
+  ctx.save();
+  ctx.translate(px, py);
+
+  // ペットの方向インジケータ
+  ctx.strokeStyle = "rgba(253, 224, 71, 0.55)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(Math.cos(facingAng) * 10, Math.sin(facingAng) * 10);
+  ctx.lineTo(Math.cos(facingAng) * 18, Math.sin(facingAng) * 18);
+  ctx.stroke();
+
+  // 体躯
+  ctx.fillStyle = pet.color || "#fde68a";
+  ctx.strokeStyle = "#0f172a";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 11, 7.5, 0, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+
+  // 耳/角/ヒレなどの特徴
+  ctx.beginPath();
+  ctx.moveTo(-5, -5); ctx.lineTo(-7, -11); ctx.lineTo(-1, -6);
+  ctx.moveTo(3, -5);  ctx.lineTo(5, -11);  ctx.lineTo(7, -6);
+  ctx.fill();
+
+  // 方向に応じた「目」を描画
+  const eyeOffX = dir === "right" ? 4.5 : (dir === "left" ? -5.5 : -1.5);
+  const eyeOffY = dir === "down" ? 1.2 : (dir === "up" ? -3.2 : -1.5);
+  ctx.fillStyle = "#0f172a";
+  ctx.beginPath();
+  ctx.arc(eyeOffX, eyeOffY, 1.8, 0, Math.PI * 2);
+  if (dir === "down" || dir === "up") {
+    ctx.arc(eyeOffX + 3.5, eyeOffY, 1.8, 0, Math.PI * 2);
+  }
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(eyeOffX + 0.5, eyeOffY - 0.5, 0.7, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ペット装備＆アクセサリー表示リング
+  if (petEff.gear || petAcc) {
+    ctx.strokeStyle = petAcc ? "#38bdf8" : "#fbbf24";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 14, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "#fef08a";
+  ctx.font = "bold 9px sans-serif";
+  ctx.fillText(`🐾${pet.name}${petAcc ? "💎" : ""}${petEff.gear ? "★" : ""}`, -22, -15);
+
+  ctx.restore();
+};
+
+// ペットアクセサリー強化の追加（ペットモーダルからいつでも装着・作成可能）
+function equipPetAccessoryItem(accObj) {
+  const pet = getActivePet();
+  if (!pet || !accObj) return;
+  state.equippedPetAccessory[pet.id] = accObj;
+  logMsg(`💎 「${pet.name}」にペットアクセサリー「${accObj.name}」を装着して強化！`, "log-rare");
+  triggerAutoSave("ペットアクセ装着");
+  renderPetModal();
+  renderUI();
+}
+
+function forgePetAccessory() {
+  const pet = getActivePet();
+  if (!pet) return;
+  if (state.gold < 40) {
+    logMsg("ペットアクセサリー作成には 40G 必要です。", "log-warn");
+    return;
+  }
+  state.gold -= 40;
+  const pool = [
+    { id: "pa_star", name: "星辰の瞳アクセ", atk: 6, def: 4, crit: 8, luck: 6, spd: 10 },
+    { id: "pa_bell", name: "銀狐の風鈴アクセ", atk: 4, def: 5, crit: 5, luck: 14, spd: 14 },
+    { id: "pa_fang", name: "猛獣の牙ブローチ", atk: 12, def: 3, crit: 10, luck: 4, spd: 8 },
+    { id: "pa_wing", name: "天翔の翼飾りアクセ", atk: 7, def: 7, crit: 7, luck: 8, spd: 18 }
+  ];
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const accObj = { ...pick, uid: `${pick.id}_${Date.now().toString(36).slice(-4)}` };
+  state.petAccessories.unshift(accObj);
+  state.equippedPetAccessory[pet.id] = accObj;
+  logMsg(`💎 40Gで「${accObj.name}」を作成し「${pet.name}」に装着しました！`, "log-rare");
+  triggerAutoSave("ペットアクセ作成");
+  renderPetModal();
+  renderUI();
+}
+
+// ペットステータス計算にペットアクセサリー補正を合算
+const _origGetPetEff = getActivePetEffectiveStats;
+getActivePetEffectiveStats = function() {
+  const base = _origGetPetEff();
+  const pet = base.pet;
+  const acc = pet && state.equippedPetAccessory ? state.equippedPetAccessory[pet.id] : null;
+  if (!acc) return { ...base, acc: null };
+  return {
+    ...base,
+    acc,
+    atk: base.atk + (acc.atk || 0),
+    def: base.def + (acc.def || 0),
+    crit: base.crit + (acc.crit || 0),
+    luck: base.luck + (acc.luck || 0),
+    spd: base.spd + (acc.spd || 0),
+    traitLabel: `${base.traitLabel}＋${acc.name}`
+  };
+};
+
+const _origRenderPetModal2 = renderPetModal;
+renderPetModal = function() {
+  _origRenderPetModal2();
+  const petEff = getActivePetEffectiveStats();
+  const pet = petEff.pet;
+  const card = document.getElementById("petModal")?.querySelector(".modal-card");
+  if (!card || !pet) return;
+  let accSec = document.getElementById("petAccessorySection");
+  if (!accSec) {
+    accSec = document.createElement("div");
+    accSec.id = "petAccessorySection";
+    accSec.className = "inspector-box";
+    accSec.style.marginTop = "12px";
+    card.insertBefore(accSec, card.querySelector(".modal-actions"));
+  }
+  const curAcc = petEff.acc;
+  accSec.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+      <div><strong style="color:#38bdf8;">💎 ペットアクセサリー強化（${pet.name}）:</strong> ${curAcc ? `<span style="color:#fde68a;">${curAcc.name}</span> (ATK+${curAcc.atk} DEF+${curAcc.def} CRIT+${curAcc.crit}% LUCK+${curAcc.luck} SPD+${curAcc.spd})` : "未装着"}</div>
+      <button class="mini-btn accent" onclick="forgePetAccessory()">作成＆装着 (40G)</button>
+    </div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">
+      ${(state.petAccessories || []).slice(0, 8).map(a => `<button class="mini-btn" onclick="equipPetAccessoryItem(state.petAccessories.find(x=>x.uid==='${a.uid}'))">${a.name}を装着</button>`).join("")}
+    </div>
+  `;
+};
+
+// 6) GETしたアイテムで図鑑が埋まっていく仕組み＆TOPにコンプリート率を表示
+const COLLECTION_POOL_TOTAL = 120;
+function registerCollectedItem(itemName) {
+  if (!itemName) return;
+  if (!Array.isArray(state.collectedItemNames)) state.collectedItemNames = [];
+  if (!state.collectedItemNames.includes(itemName)) {
+    state.collectedItemNames.push(itemName);
+    registerMegaItemNumber(1 + ((state.collectedItemNames.length * 104729) % MEGA_ITEM_TOTAL));
+  }
+}
+
+function getCollectionCompletionRate() {
+  const cnt = Array.isArray(state.collectedItemNames) ? state.collectedItemNames.length : 0;
+  return Math.min(100, Number(((cnt / COLLECTION_POOL_TOTAL) * 100).toFixed(2)));
+}
+
+// 7) 地形背景の描画強化（森の樹冠・山の等高線・海の波紋・川の流線・荒野・拠点石畳）
+const _origDrawWorld2 = drawWorld;
+drawWorld = function() {
+  _origDrawWorld2();
+  const camX = state.camera.x;
+  const camY = state.camera.y;
+  ctx.save();
+  ctx.translate(-camX, -camY);
+
+  // 地形ディテール（画面周辺タイルのみ描画して高速＆フリーズ防止）
+  const step = 360;
+  const startX = Math.max(0, Math.floor(camX / step) * step);
+  const endX = Math.min(WORLD_W, camX + canvas.width + step);
+  const startY = Math.max(0, Math.floor(camY / step) * step);
+  const endY = Math.min(WORLD_H, camY + canvas.height + step);
+
+  for (let gx = startX; gx <= endX; gx += step) {
+    for (let gy = startY; gy <= endY; gy += step) {
+      if (Math.hypot(gx - CAMP.x, gy - CAMP.y) < CAMP.r + 120) continue;
+      const z = getZoneAt(gx, gy);
+      const hash = Math.abs(Math.sin(gx * 0.013 + gy * 0.017) * 10000) % 1;
+      if (z.id === "forest" && hash > 0.35) {
+        ctx.fillStyle = "rgba(16, 185, 129, 0.20)";
+        ctx.beginPath(); ctx.arc(gx + 60, gy + 60, 26, 0, Math.PI * 2); ctx.fill();
+      } else if (z.id === "mountain" && hash > 0.4) {
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.22)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(gx + 30, gy + 90); ctx.lineTo(gx + 75, gy + 30); ctx.lineTo(gx + 120, gy + 90); ctx.stroke();
+      } else if (z.id === "sea" && hash > 0.3) {
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(gx + 80, gy + 80, 22, 0.2, Math.PI * 0.85); ctx.stroke();
+      } else if (z.id === "river" && hash > 0.3) {
+        ctx.strokeStyle = "rgba(45, 212, 191, 0.24)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(gx + 20, gy + 60); ctx.quadraticCurveTo(gx + 75, gy + 45, gx + 130, gy + 68); ctx.stroke();
+      }
+    }
+  }
+
+  ctx.restore();
+};
+
+// 8) 生き物の特徴描画＆現実の生き物を参考にした動き/特性（飛びかかる/飛行/遅い/硬い/俊敏）
+const MONSTER_REAL_TRAITS = ["pounce", "fly", "slow_heavy", "armored", "swift"];
+const _origPopulateEnemies2 = populateWorldEnemies;
+populateWorldEnemies = function() {
+  _origPopulateEnemies2();
+  state.enemies.forEach((e, idx) => {
+    const trait = e.shapeType === "bird" || e.shapeType === "dragon"
+      ? "fly"
+      : (e.shapeType === "golem" || e.isBoss
+        ? (idx % 2 === 0 ? "slow_heavy" : "armored")
+        : MONSTER_REAL_TRAITS[idx % MONSTER_REAL_TRAITS.length]);
+    e.realTrait = trait;
+    e.pounceCd = 1.5 + (idx % 4) * 0.5;
+    e.patrolAng = (idx * 1.1) % (Math.PI * 2);
+    if (trait === "armored") e.def = Math.round(e.def * 1.45 + 4);
+    if (trait === "slow_heavy") { e.spd = Math.max(48, Math.round(e.spd * 0.65)); e.maxHp = Math.round(e.maxHp * 1.35); e.hp = e.maxHp; }
+    if (trait === "swift") e.spd = Math.round(e.spd * 1.35 + 18);
+  });
+};
+
+// モンスターの自律巡回（自分のレベル適正範囲で移動）＆飛びかかる/飛行/硬い/遅い特性挙動
+const _origUpdateWorld2 = updateWorld;
+updateWorld = function(dt) {
+  state.roleActionCooldown = Math.max(0, (state.roleActionCooldown || 0) - dt);
+  for (const e of state.enemies) {
+    if (e.hp <= 0) continue;
+    const lvDiff = Math.abs((e.lv || 1) - state.lv);
+    const inFitRange = lvDiff <= 6;
+    const distToPlayer = Math.hypot(state.player.x - e.x, state.player.y - e.y);
+
+    if (!inFitRange || distToPlayer > 360) {
+      // 自分のレベル適正範囲付近・縄張り周辺を自律移動
+      e.patrolAng = (e.patrolAng || 0) + dt * (e.realTrait === "fly" ? 1.4 : 0.75);
+      const tx = e.homeX + Math.cos(e.patrolAng) * 140;
+      const ty = e.homeY + Math.sin(e.patrolAng) * 140;
+      const ddx = tx - e.x;
+      const ddy = ty - e.y;
+      const len = Math.max(1, Math.hypot(ddx, ddy));
+      const moveSpd = (e.spd || 80) * (e.realTrait === "slow_heavy" ? 0.65 : 0.85);
+      e.x += (ddx / len) * moveSpd * dt;
+      e.y += (ddy / len) * moveSpd * dt;
+      e.facingDir = vectorToCardinalDir(ddx, ddy);
+    } else if (e.realTrait === "pounce") {
+      e.pounceCd = Math.max(0, (e.pounceCd || 1.5) - dt);
+      if (e.pounceCd <= 0 && distToPlayer < 260 && distToPlayer > 35) {
+        e.pounceCd = 2.4;
+        const vx = (state.player.x - e.x) / Math.max(1, distToPlayer);
+        const vy = (state.player.y - e.y) / Math.max(1, distToPlayer);
+        e.x += vx * 85;
+        e.y += vy * 85;
+        addSparks(e.x, e.y, "#fde047", 6);
+      }
+    } else if (e.realTrait === "fly") {
+      // 飛行生物は横揺れ滑空を混ぜる
+      e.y += Math.sin(performance.now() * 0.006 + (e.homeX || 0)) * 24 * dt;
+    }
+  }
+  _origUpdateWorld2(dt);
+};
+
+// 9) アイテム拾得＆敵撃破時に図鑑登録＆状況変化によるAUTOセーブを即実行
+function triggerAutoSave(reason = "状況変化") {
+  try {
+    saveGameToStorage(false);
+    const badge = document.getElementById("uiTopAutoSave");
+    if (badge) {
+      badge.textContent = `AUTOセーブ済 (${reason})`;
+      badge.className = "pill mirror";
+    }
+  } catch (_e) {}
+}
+
+const _origHandleEnemyDefeated2 = handleEnemyDefeated;
+handleEnemyDefeated = function(e, stats) {
+  _origHandleEnemyDefeated2(e, stats);
+  if (Math.random() < 0.25) {
+    const presets = [
+      { id: "cs_fox_mask", slot: "head", name: "【カスタム見た目】白銀狐面", hairStyle: "parted", hairColor: "#f8fafc", outfitColor: "#38bdf8", foxParts: "both" },
+      { id: "cs_cyber_visor", slot: "head", name: "【カスタム見た目】ネオン電脳バイザー", hairStyle: "undercut", hairColor: "#22d3ee", outfitColor: "#1e293b", foxParts: "ears" },
+      { id: "cs_crimson_haori", slot: "outfit", name: "【カスタム見た目】紅蓮華の羽織", hairStyle: "wave", hairColor: "#fb7185", outfitColor: "#991b1b", foxParts: "both" }
+    ];
+    const pick = presets[Math.floor(Math.random() * presets.length)];
+    const cItem = { ...pick, uid: `${pick.id}_${Date.now().toString(36).slice(-4)}` };
+    state.customStyleItems.unshift(cItem);
+    registerCollectedItem(cItem.name);
+    logMsg(`✨ カスタム見た目ドロップ！「${cItem.name}」を獲得（Vキーで装備可能）`, "log-rare");
+  }
+  triggerAutoSave("討伐");
+};
+
+// アイテム取得・装備・購入時に図鑑登録＆AUTOセーブ
+const _origEquipItemById2 = equipItemById;
+equipItemById = function(itemId) {
+  const target = state.inventory.find(x => x.id === itemId);
+  if (target) registerCollectedItem(target.name);
+  _origEquipItemById2(itemId);
+  triggerAutoSave("装備変更");
+};
+
+const _origBuyHeal2 = buyHealPotion;
+buyHealPotion = function() {
+  _origBuyHeal2();
+  registerCollectedItem("回復薬");
+  triggerAutoSave("購入");
+};
+
+const _origBuyReturn2 = buyReturnItem;
+buyReturnItem = function() {
+  _origBuyReturn2();
+  registerCollectedItem("帰還の魔導書");
+  triggerAutoSave("購入");
+};
+
+// renderUI にTOPのコンプリート率表示と取得アイテムの図鑑反映を統合
+const _origRenderUI2 = renderUI;
+renderUI = function() {
+  for (const it of state.inventory) {
+    if (it && it.name) registerCollectedItem(it.name);
+  }
+  for (const slKey of Object.keys(state.equippedSlots)) {
+    const eq = state.equippedSlots[slKey];
+    if (eq && eq.name) registerCollectedItem(eq.name);
+  }
+  _origRenderUI2();
+  const topComp = document.getElementById("uiTopCompRate");
+  if (topComp) {
+    const rate = getCollectionCompletionRate();
+    const cCnt = Array.isArray(state.collectedItemNames) ? state.collectedItemNames.length : 0;
+    topComp.textContent = `図鑑コンプリート率: ${rate}% (${cCnt}/${COLLECTION_POOL_TOTAL}種)`;
+  }
+};
+
+// セーブ/ロードに新規v19項目を含める
+const _origSave2 = saveGameToStorage;
+saveGameToStorage = function(showLog = false) {
+  _origSave2(showLog);
+  try {
+    const raw = localStorage.getItem(SAVE_STORAGE_KEY);
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    obj.skillExtraRanks = state.skillExtraRanks || {};
+    obj.customStyleItems = state.customStyleItems || [];
+    obj.equippedCustomStyle = state.equippedCustomStyle || {};
+    obj.petAccessories = state.petAccessories || [];
+    obj.equippedPetAccessory = state.equippedPetAccessory || {};
+    obj.collectedItemNames = state.collectedItemNames || [];
+    localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(obj));
+  } catch (_e) {}
+};
+
+const _origLoad2 = loadGameFromStorage;
+loadGameFromStorage = function(showLog = false) {
+  const ok = _origLoad2(showLog);
+  if (!ok) return false;
+  try {
+    const raw = localStorage.getItem(SAVE_STORAGE_KEY);
+    if (!raw) return ok;
+    const obj = JSON.parse(raw);
+    if (obj.skillExtraRanks) state.skillExtraRanks = obj.skillExtraRanks;
+    if (Array.isArray(obj.customStyleItems)) state.customStyleItems = obj.customStyleItems;
+    if (obj.equippedCustomStyle) state.equippedCustomStyle = obj.equippedCustomStyle;
+    if (Array.isArray(obj.petAccessories)) state.petAccessories = obj.petAccessories;
+    if (obj.equippedPetAccessory) state.equippedPetAccessory = obj.equippedPetAccessory;
+    if (Array.isArray(obj.collectedItemNames)) state.collectedItemNames = obj.collectedItemNames;
+  } catch (_e) {}
+  return ok;
+};
+
+// 初回ロード＆UI反映
+loadGameFromStorage(false);
+renderUI();
+
 requestAnimationFrame(loop);
 </script>
 </body>
