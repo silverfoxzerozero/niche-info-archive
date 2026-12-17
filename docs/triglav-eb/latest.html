@@ -2,14 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>TRIGLAV-EB Prototype v00.07 | 銀狐の書庫</title>
+<title>TRIGLAV-EB Prototype v00.09 | 銀狐の書庫</title>
 <style>
   * { box-sizing: border-box; user-select: none; }
-  body {
+  html, body {
     margin: 0;
     background: #0f1218;
     color: #e6e9f2;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  body {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -17,7 +19,7 @@
     gap: 10px;
   }
   .top-bar {
-    width: 1200px;
+    width: 1220px;
     max-width: 100%;
     display: flex;
     justify-content: space-between;
@@ -40,7 +42,7 @@
   }
   .controls { color: #a5b1c9; font-size: 11px; }
   .main-wrap {
-    width: 1200px;
+    width: 1220px;
     max-width: 100%;
     display: grid;
     grid-template-columns: 780px 1fr;
@@ -65,7 +67,7 @@
     border: 1px solid #35415e;
     color: #cbd5e1;
     border-radius: 8px;
-    padding: 7px 14px;
+    padding: 7px 13px;
     cursor: pointer;
     font-size: 12px;
     font-weight: 700;
@@ -144,7 +146,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    max-height: 155px;
+    max-height: 145px;
     overflow-y: auto;
   }
   .item-row {
@@ -179,6 +181,12 @@
     color: #a7f3d0;
   }
   .mini-btn.accent:hover { background: #254b43; }
+  .mini-btn.heal {
+    background: #1a372a;
+    border-color: #4ade80;
+    color: #bbf7d0;
+  }
+  .mini-btn.heal:hover { background: #224737; }
   .mini-btn.mirror {
     background: #3b2d14;
     border-color: #fbbf24;
@@ -190,7 +198,7 @@
     border: 1px solid #262f45;
     border-radius: 6px;
     padding: 8px;
-    height: 120px;
+    height: 115px;
     overflow-y: auto;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 11px;
@@ -229,7 +237,7 @@
     padding: 16px;
   }
   .modal-card {
-    width: 620px;
+    width: 660px;
     max-width: 100%;
     max-height: 85vh;
     overflow-y: auto;
@@ -255,8 +263,8 @@
 <body>
 
 <div class="top-bar">
-  <h1>TRIGLAV-EB Prototype v00.07 <span class="pill">円形広大スキルマップ・耐久度撤廃</span></h1>
-  <div class="controls">移動: WASD/矢印 | 攻撃: Space/Z/J/左クリ | 武器技: E/X/K/右クリ | マップ切替: G | 装備/状況メニュー: C | 帰還: R</div>
+  <h1>TRIGLAV-EB Prototype v00.09 <span class="pill">3倍広大マップ・拠点ショップ・スクロール抑止</span></h1>
+  <div class="controls">移動: WASD/矢印 | 攻撃: Space/Z/J/左クリ | 武器技: E/X/K/右クリ | 回復薬: Q | 拠点店: B | マップ: G | 装備/状況: C | 帰還: R</div>
 </div>
 
 <div class="main-wrap">
@@ -264,7 +272,9 @@
     <div class="mode-tabs">
       <button id="tabWorld" class="tab-btn active" onclick="setViewMode('world')">🗺 探索フィールド</button>
       <button id="tabSkill" class="tab-btn" onclick="setViewMode('skill')">✦ 円形スキルマップ (G) <span id="tabSpBadge" class="pill">SP: 0</span></button>
+      <button class="tab-btn" onclick="openShopModal()">🏪 拠点のお店 (B)</button>
       <button class="tab-btn" onclick="openStatusMenuModal()">🛡 装備・習得スキル一覧 (C)</button>
+      <button class="tab-btn" onclick="openItemBoxModal()">📦 アイテムBOX</button>
       <button class="tab-btn" onclick="openStoryModal()">📖 物語/進行 (M)</button>
     </div>
 
@@ -299,8 +309,23 @@
       <div style="margin-top:6px;">EXP <span id="uiXpText">0/50</span></div>
       <div class="bar-bg"><div id="uiXpBar" class="bar-xp" style="width:0%"></div></div>
       <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <span style="color:#9fb0cf; font-size:11px;">装備・スキル状況はメニューで確認</span>
-        <button class="mini-btn" onclick="openStatusMenuModal()">装備・スキル状況を開く</button>
+        <span id="uiRangeBadge" class="pill">間合: -</span>
+        <button class="mini-btn" onclick="openShopModal()">拠点のお店</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>回復アイテム（HP回復・死亡ロスト対策）</span>
+        <span class="pill">薬: <strong id="uiPotionCount">3</strong>個</span>
+      </h2>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+        <button class="mini-btn heal" onclick="useHealPotion()">回復薬を使う (Q / +45HP)</button>
+        <button class="mini-btn" onclick="buyHealPotion()">購入 (20G)</button>
+        <button class="mini-btn" onclick="openItemBoxModal()">アイテムBOX</button>
+      </div>
+      <div style="color:#94a3b8; font-size:11px; line-height:1.45;">
+        ・ワールドマップは3倍に拡大済み。不要な装備は拠点のお店でゴールドに換金し、回復薬や帰還書に回せます。
       </div>
     </div>
 
@@ -310,7 +335,7 @@
         <button class="mini-btn accent" onclick="setViewMode('skill')">マップを開く</button>
       </h2>
       <div id="selectedSkillInspector" class="inspector-box">
-        円形スキルマップ上のノードをクリックすると詳細が表示され、SPを割り振れます。中央の「銀狐の核」から外側へリング状に広がっています。
+        円形スキルマップ上のノードをクリックすると詳細が表示され、SPを割り振れます。
       </div>
     </div>
 
@@ -319,27 +344,47 @@
         <span>帰還システム（序盤:消耗書 → 中盤以降:魔法の鏡）</span>
         <span id="uiMirrorBadge" class="pill">消耗書: <strong id="uiReturnCount">1</strong>個</span>
       </h2>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
         <button id="btnReturnUse" class="mini-btn accent" onclick="useReturnItem()">帰還の魔導書を使う (R)</button>
         <button id="btnReturnBuy" class="mini-btn" onclick="buyReturnItem()">購入 (45G)</button>
-        <button id="btnReturnCraft" class="mini-btn" onclick="craftReturnItem()">自作作成 (25G)</button>
-      </div>
-      <div style="color:#94a3b8; font-size:11px; line-height:1.45;">
-        ・武器耐久度は廃止済み（何度でも気兼ねなく武器を振り回せます）。中盤以降は「帰還の魔法の鏡」で永続帰還に進化！
+        <button id="btnReturnCraft" class="mini-btn" onclick="craftReturnItem()">作成 (25G)</button>
       </div>
     </div>
 
     <div class="card">
       <h2>
-        <span>インベントリ（1〜5/Tabでキーボード装備）</span>
-        <button class="mini-btn" onclick="openStatusMenuModal()">現在の装備確認</button>
+        <span>インベントリ（1〜5/Tabで装備）</span>
+        <button class="mini-btn" onclick="openShopModal()">不要品を売る</button>
       </h2>
       <div id="invList" class="inv-list"></div>
     </div>
 
     <div class="card">
-      <h2><span>遠征・戦闘・スキルログ</span></h2>
+      <h2><span>遠征・戦闘・ログ</span></h2>
       <div id="logBox" class="log-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 拠点のお店（不要アイテム売却＆消耗品購入）モーダル -->
+<div id="shopModal" class="modal-backdrop" onclick="if(event.target===this)closeShopModal()">
+  <div class="modal-card">
+    <h3>🏪 銀狐の拠点商店（不要装備の売却・補給）</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
+      インベントリの不要な装備を売却してゴールドを獲得できます（レア度・Lvに応じて売値が上がります）。大切にしたい装備は事前にアイテムBOXへ預けてください。
+    </p>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <div>所持ゴールド: <strong id="shopGoldLabel" style="color:#fde68a;">80</strong> G</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="mini-btn heal" onclick="buyHealPotion(); renderShopModal();">回復薬を購入 (20G)</button>
+        <button class="mini-btn accent" onclick="buyReturnItem(); renderShopModal();">帰還書を購入 (45G)</button>
+        <button class="mini-btn mirror" onclick="sellAllInventoryItems()">インベントリ一括売却</button>
+      </div>
+    </div>
+    <strong style="color:#fde68a; font-size:12px;">■ 売却可能なインベントリ装備</strong>
+    <div id="shopSellList" class="inv-list" style="margin-top:6px; max-height:220px;"></div>
+    <div class="modal-actions">
+      <button class="mini-btn" onclick="closeShopModal()">閉じる</button>
     </div>
   </div>
 </div>
@@ -356,6 +401,27 @@
   </div>
 </div>
 
+<!-- アイテムBOXモーダル -->
+<div id="itemBoxModal" class="modal-backdrop" onclick="if(event.target===this)closeItemBoxModal()">
+  <div class="modal-card">
+    <h3>📦 アイテムBOX（安全保管庫・死亡ロスト対象外）</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
+      インベントリにある装備をBOXに預けると、戦闘不能時の確率ロストから安全に保護できます。BOX内の装備はいつでもインベントリへ引き出せます。
+    </p>
+    <div style="margin-bottom:12px;">
+      <strong style="color:#fde68a; font-size:12px;">■ BOX保管中の装備（<span id="boxCountLabel">0</span>件）</strong>
+      <div id="boxList" class="inv-list" style="margin-top:6px;"></div>
+    </div>
+    <div>
+      <strong style="color:#93c5fd; font-size:12px;">■ インベントリの装備（クリックでBOXへ預入）</strong>
+      <div id="boxInvList" class="inv-list" style="margin-top:6px;"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="mini-btn" onclick="closeItemBoxModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <!-- メインストーリーモーダル -->
 <div id="storyModal" class="modal-backdrop" onclick="if(event.target===this)closeStoryModal()">
   <div class="modal-card">
@@ -363,6 +429,7 @@
     <p id="modalBody"></p>
     <div id="modalExtra" style="font-size:12px; color:#93c5fd; margin-bottom:12px;"></div>
     <div class="modal-actions">
+      <button class="mini-btn heal" onclick="useHealPotion();">回復薬を使う (Q)</button>
       <button class="mini-btn accent" onclick="useReturnItem(); closeStoryModal();">帰還を実行 (R)</button>
       <button class="mini-btn" onclick="closeStoryModal()">閉じる</button>
     </div>
@@ -373,70 +440,66 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-const WORLD_W = 2800;
-const WORLD_H = 2400;
-const CAMP = { x: 1400, y: 1200, r: 120 };
+// ワールドマップを従来の3倍（2800x2400 -> 8400x7200）に拡張
+const WORLD_W = 8400;
+const WORLD_H = 7200;
+const CAMP = { x: WORLD_W / 2, y: WORLD_H / 2, r: 220 };
+const SHOP_POS = { x: CAMP.x + 85, y: CAMP.y - 65, r: 34 };
 
 const ZONES = [
   { id: "camp",     name: "銀狐の拠点", bg: "#172226", accent: "#4ade80", lvMin: 1, lvMax: 1 },
-  { id: "forest",   name: "東・翠嵐の森", bg: "#152219", accent: "#34d399", lvMin: 1, lvMax: 5 },
-  { id: "mountain", name: "北・黒曜の山", bg: "#201c28", accent: "#c084fc", lvMin: 3, lvMax: 9 },
-  { id: "sea",      name: "西・群青の海", bg: "#131e2c", accent: "#38bdf8", lvMin: 5, lvMax: 12 },
-  { id: "river",    name: "南・急流の川", bg: "#142426", accent: "#2dd4bf", lvMin: 7, lvMax: 16 }
+  { id: "forest",   name: "東・翠嵐の森", bg: "#152219", accent: "#34d399", lvMin: 1, lvMax: 7 },
+  { id: "mountain", name: "北・黒曜の山", bg: "#201c28", accent: "#c084fc", lvMin: 3, lvMax: 11 },
+  { id: "sea",      name: "西・群青の海", bg: "#131e2c", accent: "#38bdf8", lvMin: 5, lvMax: 14 },
+  { id: "river",    name: "南・急流の川", bg: "#142426", accent: "#2dd4bf", lvMin: 7, lvMax: 18 }
 ];
 
 const LANDMARKS = [
-  { x: 2250, y: 1200, label: "【東】古樹の祭壇", color: "#34d399", kind: "ruin" },
-  { x: 1400, y: 420,  label: "【北】雲上の烽火台", color: "#c084fc", kind: "ruin" },
-  { x: 520,  y: 1200, label: "【西】沈没船の灯台", color: "#38bdf8", kind: "ruin" },
-  { x: 1400, y: 1980, label: "【南】激流の水門跡", color: "#2dd4bf", kind: "ruin" }
+  { x: CAMP.x + 2550, y: CAMP.y,        label: "【東】古樹の祭壇", color: "#34d399", kind: "ruin" },
+  { x: CAMP.x,        y: CAMP.y - 2340, label: "【北】雲上の烽火台", color: "#c084fc", kind: "ruin" },
+  { x: CAMP.x - 2640, y: CAMP.y,        label: "【西】沈没船の灯台", color: "#38bdf8", kind: "ruin" },
+  { x: CAMP.x,        y: CAMP.y + 2340, label: "【南】激流の水門跡", color: "#2dd4bf", kind: "ruin" }
 ];
 
 const STORY_CHAPTERS = [
   {
     ch: 1,
     title: "第1章：四方へ開く古の羅針",
-    shortDesc: "中央拠点から東（森）・北（山）・西（海）・南（川）へ進み、魔物を3体討伐しよう。",
-    detail: "中央拠点の羅針盤が四方の異変を指し示している。東の森、北の山、西の海、南の川——まずは好きな方角へ足を踏み出し、最初の3体を討伐しよう。",
+    shortDesc: "3倍に広がった大地から東（森）・北（山）・西（海）・南（川）へ進み、魔物を3体討伐しよう。",
+    detail: "中央拠点の羅針盤が四方の異変を指し示している。広大な大地を探索し、最初の3体を討伐しよう。",
     targetKills: 3,
-    targetDist: 280,
-    rewardGold: 90
+    targetDist: 380,
+    rewardGold: 100
   },
   {
     ch: 2,
     title: "第2章：東西南北の遺構巡り",
-    shortDesc: "拠点から650m以上離れた外周へ進み、魔物を計8体討伐しよう。",
-    detail: "四方それぞれの地に古の遺構と手強い魔物が潜む。レベルアップで得たSPを円形スキルマップに振り、自分だけのビルドを育てよう。",
+    shortDesc: "拠点から1100m以上離れた外周へ進み、魔物を計8体討伐しよう。",
+    detail: "四方それぞれの地に古の遺構と手強い魔物が潜む。不要な装備は拠点のお店で売ってゴールドに変えよう。",
     targetKills: 8,
-    targetDist: 650,
-    rewardGold: 200
+    targetDist: 1100,
+    rewardGold: 240
   },
   {
     ch: 3,
     title: "第3章：四方の覇者と魔法の鏡",
-    shortDesc: "拠点から1000m超の深部へ到達し、魔物を計16体討伐しよう。",
-    detail: "海・山・森・川の最奥には強大な魔物と稀少な【銘】が待つ。中盤以降は「帰還の魔法の鏡」のドロップも狙いながら、外周リングの奥義ノードへ迫ろう。",
+    shortDesc: "拠点から1900m超の深部へ到達し、魔物を計16体討伐しよう。",
+    detail: "海・山・森・川の最奥には強大な魔物と稀少な【銘】が待つ。入手した装備はアイテムBOXへ安全保管しよう。",
     targetKills: 16,
-    targetDist: 1000,
-    rewardGold: 420
+    targetDist: 1900,
+    rewardGold: 480
   },
   {
     ch: 4,
     title: "終章：終わりのない遠征の書",
-    shortDesc: "自由探索フェーズ：古今東西の武器と円形スキルマップを極めよ。",
-    detail: "四方の探索は続き、ハクスラと育成に終わりはない。気になる武器種・スキルルート・【銘】を追求し、自分だけのプレイスタイルを極めよう。",
+    shortDesc: "自由探索フェーズ：広大な四方と円形スキルマップを極めよ。",
+    detail: "四方の探索は続き、ハクスラと育成に終わりはない。気になる武器種・スキルルート・【銘】を追求しよう。",
     targetKills: 999,
     targetDist: 9999,
     rewardGold: 0
   }
 ];
 
-// 円形・放射状に広がる広大なスキルマップ（中心ノード + 3重リング・全37ノード）
-// 扇形エリアごとにテーマを配置：
-// - 右上〜右（0°付近）：剛撃・重撃・会心ダメージ系
-// - 右下〜下（90°付近）：疾風・連撃・移動速度・クリティカル率系
-// - 左下〜左（180°付近）：鉄壁・生命・防御・生存系
-// - 左上〜上（270°付近）：銀狐の幸運・ドロップ・爆風/爆発・奥義系
 function buildRadialSkillMap() {
   const nodes = [];
   const edges = [];
@@ -469,16 +532,12 @@ function buildRadialSkillMap() {
       radius: 255,
       cost: 1,
       items: [
-        // 剛撃セクター
         { id: "r2_0", name: "断ち割り",     angleDeg: -22, desc: "ATK+10 / ヒットストップ+0.02s", bonuses: { atk: 10, hitstop: 0.02 } },
         { id: "r2_1", name: "重撃の構え",   angleDeg: 22,  desc: "ATK+9 / CRIT+5%", bonuses: { atk: 9, crit: 5 } },
-        // 迅雷セクター
         { id: "r2_2", name: "疾風の足さばき",angleDeg: 68, desc: "SPD+22 / CRIT+6%", bonuses: { spd: 22, crit: 6 } },
         { id: "r2_3", name: "連撃の呼吸",   angleDeg: 112, desc: "CRIT+10% / ATK+4", bonuses: { crit: 10, atk: 4 } },
-        // 鉄壁セクター
         { id: "r2_4", name: "鋼の体躯",     angleDeg: 158, desc: "MaxHP+40 / DEF+5", bonuses: { hp: 40, def: 5 } },
         { id: "r2_5", name: "不屈の守り",   angleDeg: 202, desc: "DEF+10 / MaxHP+20", bonuses: { def: 10, hp: 20 } },
-        // 銀狐・幸運セクター
         { id: "r2_6", name: "宝探しの眼",   angleDeg: 248, desc: "LUCK+14 / ATK+4", bonuses: { luck: 14, atk: 4 } },
         { id: "r2_7", name: "星屑の加護",   angleDeg: 292, desc: "LUCK+10 / CRIT+7% / SPD+12", bonuses: { luck: 10, crit: 7, spd: 12 } }
       ]
@@ -488,19 +547,15 @@ function buildRadialSkillMap() {
       radius: 385,
       cost: 2,
       items: [
-        // 外周リング（各セクター3ノードずつ＝12ノード、リング同士の周回連結あり）
         { id: "r3_0",  name: "業火の斬撃",   angleDeg: -36, desc: "ATK+16 / ヒットストップ+0.03s", bonuses: { atk: 16, hitstop: 0.03 } },
         { id: "r3_1",  name: "獅子奮迅",     angleDeg: 0,   desc: "ATK+14 / CRIT+8% / MaxHP+25", bonuses: { atk: 14, crit: 8, hp: 25 } },
         { id: "r3_2",  name: "破砕の極意",   angleDeg: 36,  desc: "ATK+15 / DEF+5", bonuses: { atk: 15, def: 5 } },
-
         { id: "r3_3",  name: "神速の歩法",   angleDeg: 64,  desc: "SPD+30 / CRIT+8%", bonuses: { spd: 30, crit: 8 } },
         { id: "r3_4",  name: "閃刃の連鎖",   angleDeg: 90,  desc: "CRIT+14% / ATK+8 / SPD+14", bonuses: { crit: 14, atk: 8, spd: 14 } },
         { id: "r3_5",  name: "残像ステップ", angleDeg: 116, desc: "SPD+26 / CRIT+9%", bonuses: { spd: 26, crit: 9 } },
-
         { id: "r3_6",  name: "金剛の壁",     angleDeg: 144, desc: "DEF+14 / MaxHP+45", bonuses: { def: 14, hp: 45 } },
         { id: "r3_7",  name: "白銀の巨城",   angleDeg: 180, desc: "MaxHP+70 / DEF+10 / ATK+5", bonuses: { hp: 70, def: 10, atk: 5 } },
         { id: "r3_8",  name: "揺るがぬ意志", angleDeg: 216, desc: "DEF+13 / SPD+15", bonuses: { def: 13, spd: 15 } },
-
         { id: "r3_9",  name: "妖狐の秘宝",   angleDeg: 244, desc: "LUCK+20 / CRIT+8%", bonuses: { luck: 20, crit: 8 } },
         { id: "r3_10", name: "天命の羅針",   angleDeg: 270, desc: "LUCK+18 / ATK+10 / CRIT+8%", bonuses: { luck: 18, atk: 10, crit: 8 } },
         { id: "r3_11", name: "暁の導き",     angleDeg: 312, desc: "LUCK+15 / ATK+12 / SPD+18", bonuses: { luck: 15, atk: 12, spd: 18 } }
@@ -511,19 +566,15 @@ function buildRadialSkillMap() {
       radius: 510,
       cost: 2,
       items: [
-        // 最外周リング（12ノード：全ステータス＆特化奥義）
         { id: "r4_0",  name: "天破の一閃",   angleDeg: -36, desc: "ATK+24 / CRIT+10%", bonuses: { atk: 24, crit: 10 } },
         { id: "r4_1",  name: "王者の号令",   angleDeg: 0,   desc: "ATK+20 / DEF+10 / MaxHP+50", bonuses: { atk: 20, def: 10, hp: 50 } },
         { id: "r4_2",  name: "滅却の重圧",   angleDeg: 36,  desc: "ATK+22 / ヒットストップ+0.03s", bonuses: { atk: 22, hitstop: 0.03 } },
-
         { id: "r4_3",  name: "光速の軌跡",   angleDeg: 64,  desc: "SPD+35 / CRIT+12%", bonuses: { spd: 35, crit: 12 } },
         { id: "r4_4",  name: "絶技・疾風迅雷",angleDeg: 90, desc: "CRIT+18% / ATK+14 / SPD+20", bonuses: { crit: 18, atk: 14, spd: 20 } },
         { id: "r4_5",  name: "無限の連撃",   angleDeg: 116, desc: "CRIT+15% / ATK+12", bonuses: { crit: 15, atk: 12 } },
-
         { id: "r4_6",  name: "不死鳥の心",   angleDeg: 144, desc: "MaxHP+85 / DEF+12", bonuses: { hp: 85, def: 12 } },
         { id: "r4_7",  name: "絶技・絶対防壁",angleDeg: 180,desc: "DEF+20 / MaxHP+80 / ATK+8", bonuses: { def: 20, hp: 80, atk: 8 } },
         { id: "r4_8",  name: "鉄壁の守護者", angleDeg: 216, desc: "DEF+16 / MaxHP+50", bonuses: { def: 16, hp: 50 } },
-
         { id: "r4_9",  name: "神域の鑑定眼", angleDeg: 244, desc: "LUCK+26 / CRIT+10%", bonuses: { luck: 26, crit: 10 } },
         { id: "r4_10", name: "絶技・銀狐の奇跡",angleDeg:270,desc: "LUCK+25 / ATK+15 / CRIT+12%", bonuses: { luck: 25, atk: 15, crit: 12 } },
         { id: "r4_11", name: "万象の共鳴",   angleDeg: 312, desc: "ATK+15 / DEF+10 / CRIT+10% / LUCK+15", bonuses: { atk: 15, def: 10, crit: 10, luck: 15 } }
@@ -531,7 +582,6 @@ function buildRadialSkillMap() {
     }
   ];
 
-  const centerX = 0, centerY = 0;
   for (const rs of ringSpecs) {
     for (const it of rs.items) {
       const rad = (it.angleDeg * Math.PI) / 180;
@@ -541,8 +591,8 @@ function buildRadialSkillMap() {
         ring: rs.ring,
         angleDeg: it.angleDeg,
         radius: rs.radius,
-        x: centerX + Math.cos(rad) * rs.radius,
-        y: centerY + Math.sin(rad) * rs.radius,
+        x: Math.cos(rad) * rs.radius,
+        y: Math.sin(rad) * rs.radius,
         cost: rs.cost,
         desc: it.desc,
         bonuses: it.bonuses
@@ -550,48 +600,23 @@ function buildRadialSkillMap() {
     }
   }
 
-  // 接続エッジ：中心 -> Ring1
   for (const n1 of nodes.filter(n => n.ring === 1)) {
     edges.push(["n_core", n1.id]);
   }
-  // Ring1 -> Ring2（近い角度のノードと接続）
-  const r1 = nodes.filter(n => n.ring === 1);
-  const r2 = nodes.filter(n => n.ring === 2);
-  for (const n2 of r2) {
-    let best = r1[0], bestDiff = 999;
-    for (const n1 of r1) {
-      const d = Math.abs(((n2.angleDeg - n1.angleDeg + 540) % 360) - 180);
-      if (d < bestDiff) { bestDiff = d; best = n1; }
-    }
-    edges.push([best.id, n2.id]);
-  }
-  // Ring2 -> Ring3
-  const r3 = nodes.filter(n => n.ring === 3);
-  for (const n3 of r3) {
-    let best = r2[0], bestDiff = 999;
-    for (const n2 of r2) {
-      const d = Math.abs(((n3.angleDeg - n2.angleDeg + 540) % 360) - 180);
-      if (d < bestDiff) { bestDiff = d; best = n2; }
-    }
-    edges.push([best.id, n3.id]);
-  }
-  // Ring3 -> Ring4
-  const r4 = nodes.filter(n => n.ring === 4);
-  for (const n4 of r4) {
-    let best = r3[0], bestDiff = 999;
-    for (const n3 of r3) {
-      const d = Math.abs(((n4.angleDeg - n3.angleDeg + 540) % 360) - 180);
-      if (d < bestDiff) { bestDiff = d; best = n3; }
-    }
-    edges.push([best.id, n4.id]);
-  }
-  // 同一リング内の周回リンク（迂回ルートを作って探索・ビルドの自由度を高める）
   for (const rNum of [2, 3, 4]) {
-    const ringNodes = nodes.filter(n => n.ring === rNum).sort((a, b) => a.angleDeg - b.angleDeg);
-    for (let i = 0; i < ringNodes.length; i++) {
-      const cur = ringNodes[i];
-      const nxt = ringNodes[(i + 1) % ringNodes.length];
-      edges.push([cur.id, nxt.id]);
+    const prevRing = nodes.filter(n => n.ring === rNum - 1);
+    const curRing = nodes.filter(n => n.ring === rNum);
+    for (const nc of curRing) {
+      let best = prevRing[0], bestDiff = 999;
+      for (const np of prevRing) {
+        const d = Math.abs(((nc.angleDeg - np.angleDeg + 540) % 360) - 180);
+        if (d < bestDiff) { bestDiff = d; best = np; }
+      }
+      edges.push([best.id, nc.id]);
+    }
+    const sorted = [...curRing].sort((a, b) => a.angleDeg - b.angleDeg);
+    for (let i = 0; i < sorted.length; i++) {
+      edges.push([sorted[i].id, sorted[(i + 1) % sorted.length].id]);
     }
   }
 
@@ -603,27 +628,28 @@ const SKILL_MAP = buildRadialSkillMap();
 const PREFIXES = ["疾風の", "剛力の", "業火の", "静寂の", "銀狐の", "禁忌の", "星屑の", "古の", "潮騒の"];
 
 const WEAPON_TYPES = [
-  { key: "sword",      name: "直剣",      cat: "melee",  motion: "slash_step",   motionLabel: "踏み込み連斬",   reach: 62,  arc: 1.55, cd: 0.25, lunge: 18, recoil: 0,  proj: false, skillName: "閃光突き",     skillCd: 3.2 },
-  { key: "greatsword", name: "大剣",      cat: "melee",  motion: "heavy_cleave", motionLabel: "重厚な大薙ぎ",   reach: 84,  arc: 2.15, cd: 0.44, lunge: 26, recoil: 0,  proj: false, atkMult: 1.35, skillName: "断岩薙ぎ",     skillCd: 4.0 },
-  { key: "dagger",     name: "短刀",      cat: "melee",  motion: "rapid_step",   motionLabel: "疾風ステップ斬り",reach: 48,  arc: 1.25, cd: 0.16, lunge: 14, recoil: 0,  proj: false, spdMult: 1.15, skillName: "影縫い二連",   skillCd: 2.4 },
-  { key: "spear",      name: "長槍",      cat: "melee",  motion: "thrust_lunge", motionLabel: "鋭い直線突き",   reach: 104, arc: 0.65, cd: 0.30, lunge: 22, recoil: 0,  proj: false, skillName: "貫通衝",       skillCd: 3.0 },
-  { key: "axe",        name: "戦斧",      cat: "melee",  motion: "heavy_cleave", motionLabel: "重量破砕振り",   reach: 70,  arc: 1.85, cd: 0.37, lunge: 20, recoil: 0,  proj: false, atkMult: 1.24, skillName: "破砕撃",       skillCd: 3.6 },
-  { key: "katana",     name: "打刀",      cat: "melee",  motion: "slash_step",   motionLabel: "居合踏み込み斬り",reach: 68,  arc: 1.65, cd: 0.23, lunge: 24, recoil: 0,  proj: false, critBonus: 10, skillName: "居合抜刀",     skillCd: 3.0 },
-  { key: "nunchaku",   name: "ヌンチャク",cat: "melee",  motion: "rapid_step",   motionLabel: "高速乱打ステップ",reach: 56,  arc: 2.25, cd: 0.18, lunge: 12, recoil: 0,  proj: false, skillName: "旋風連打",     skillCd: 2.6 },
-  { key: "whip",       name: "鎖鞭",      cat: "melee",  motion: "whip_snap",    motionLabel: "遠間しなり払拭", reach: 112, arc: 1.35, cd: 0.29, lunge: 0,  recoil: 8,  proj: false, skillName: "蛇腹薙ぎ",     skillCd: 3.2 },
-  { key: "bow",        name: "長弓",      cat: "ranged", motion: "kiting_shot",  motionLabel: "射撃＆軽快後退", reach: 350, arc: 0.35, cd: 0.32, lunge: 0,  recoil: 12, proj: true,  projSpeed: 500, skillName: "三連矢",       skillCd: 3.4 },
-  { key: "gun",        name: "火縄銃/拳銃",cat: "ranged",motion: "kiting_shot",  motionLabel: "発砲＆反動後退", reach: 370, arc: 0.28, cd: 0.37, lunge: 0,  recoil: 18, proj: true,  projSpeed: 640, atkMult: 1.18, skillName: "炸裂弾",       skillCd: 3.8 },
-  { key: "staff",      name: "魔導杖",    cat: "ranged", motion: "kiting_shot",  motionLabel: "魔弾詠唱ステップ",reach: 320, arc: 0.55, cd: 0.33, lunge: 0,  recoil: 9,  proj: true,  projSpeed: 430, skillName: "星屑バースト", skillCd: 3.5 },
-  { key: "chakram",    name: "チャクラム",cat: "ranged", motion: "spin_throw",   motionLabel: "跳弾輪刃投擲",   reach: 270, arc: 0.80, cd: 0.28, lunge: 10, recoil: 6,  proj: true,  projSpeed: 470, skillName: "跳弾輪刃",     skillCd: 3.2 }
+  { key: "sword",      name: "直剣",       rangeType: "melee",  rangeLabel: "近接・斬撃",     motion: "slash_step",   motionLabel: "踏み込み連斬",     reach: 62,  arc: 1.55, cd: 0.25, lunge: 18, recoil: 0,  proj: false, skillName: "閃光突き",     skillCd: 3.2 },
+  { key: "greatsword", name: "大剣",       rangeType: "melee",  rangeLabel: "近接・重薙ぎ",   motion: "heavy_cleave", motionLabel: "重厚な大薙ぎ",     reach: 84,  arc: 2.15, cd: 0.44, lunge: 26, recoil: 0,  proj: false, atkMult: 1.35, skillName: "断岩薙ぎ",     skillCd: 4.0 },
+  { key: "dagger",     name: "短刀",       rangeType: "melee",  rangeLabel: "近接・超高速",   motion: "rapid_step",   motionLabel: "疾風ステップ斬り", reach: 48,  arc: 1.25, cd: 0.16, lunge: 14, recoil: 0,  proj: false, spdMult: 1.15, skillName: "影縫い二連",   skillCd: 2.4 },
+  { key: "spear",      name: "長槍",       rangeType: "melee",  rangeLabel: "近接・長リーチ", motion: "thrust_lunge", motionLabel: "鋭い直線突き",     reach: 104, arc: 0.65, cd: 0.30, lunge: 22, recoil: 0,  proj: false, skillName: "貫通衝",       skillCd: 3.0 },
+  { key: "axe",        name: "戦斧",       rangeType: "melee",  rangeLabel: "近接・破砕撃",   motion: "heavy_cleave", motionLabel: "重量破砕振り",     reach: 70,  arc: 1.85, cd: 0.37, lunge: 20, recoil: 0,  proj: false, atkMult: 1.24, skillName: "破砕撃",       skillCd: 3.6 },
+  { key: "katana",     name: "打刀",       rangeType: "melee",  rangeLabel: "近接・居合",     motion: "slash_step",   motionLabel: "居合踏み込み斬り", reach: 68,  arc: 1.65, cd: 0.23, lunge: 24, recoil: 0,  proj: false, critBonus: 10, skillName: "居合抜刀",     skillCd: 3.0 },
+  { key: "nunchaku",   name: "ヌンチャク", rangeType: "melee",  rangeLabel: "近接・乱打",     motion: "rapid_step",   motionLabel: "高速乱打ステップ", reach: 56,  arc: 2.25, cd: 0.18, lunge: 12, recoil: 0,  proj: false, skillName: "旋風連打",     skillCd: 2.6 },
+  { key: "whip",       name: "鎖鞭",       rangeType: "melee",  rangeLabel: "近接・遠間払拭", motion: "whip_snap",    motionLabel: "遠間しなり払拭",   reach: 112, arc: 1.35, cd: 0.29, lunge: 0,  recoil: 8,  proj: false, skillName: "蛇腹薙ぎ",     skillCd: 3.2 },
+  { key: "bow",        name: "長弓",       rangeType: "ranged", rangeLabel: "遠距離・矢弾",   motion: "kiting_shot",  motionLabel: "射撃＆軽快後退",   reach: 360, arc: 0.35, cd: 0.32, lunge: 0,  recoil: 12, proj: true,  projSpeed: 520, skillName: "三連矢",       skillCd: 3.4 },
+  { key: "gun",        name: "火縄銃/拳銃",rangeType: "ranged", rangeLabel: "遠距離・銃弾",   motion: "kiting_shot",  motionLabel: "発砲＆反動後退",   reach: 390, arc: 0.28, cd: 0.37, lunge: 0,  recoil: 18, proj: true,  projSpeed: 660, atkMult: 1.18, skillName: "炸裂弾",       skillCd: 3.8 },
+  { key: "staff",      name: "魔導杖",     rangeType: "ranged", rangeLabel: "遠距離・魔弾",   motion: "kiting_shot",  motionLabel: "遠距離魔弾射出",   reach: 340, arc: 0.55, cd: 0.33, lunge: 0,  recoil: 9,  proj: true,  projSpeed: 450, skillName: "星屑バースト", skillCd: 3.5 },
+  { key: "chakram",    name: "チャクラム", rangeType: "ranged", rangeLabel: "遠距離・跳弾輪", motion: "spin_throw",   motionLabel: "跳弾輪刃投擲",     reach: 290, arc: 0.80, cd: 0.28, lunge: 10, recoil: 6,  proj: true,  projSpeed: 480, skillName: "跳弾輪刃",     skillCd: 3.2 }
 ];
 
 const state = {
-  viewMode: "world", // "world" | "skill"
+  viewMode: "world",
   lv: 1,
   xp: 0,
   nextXp: 50,
   sp: 2,
   gold: 80,
+  potions: 3,
   returnItems: 1,
   hasMagicMirror: false,
   kills: 0,
@@ -633,11 +659,10 @@ const state = {
   skillCam: { x: 0, y: 0, zoom: 0.82 },
   isDraggingSkillMap: false,
   dragStart: { x: 0, y: 0 },
-  dragMoved: false,
   player: {
     x: CAMP.x, y: CAMP.y, r: 15,
     hp: 100, maxHp: 100,
-    baseAtk: 18, baseDef: 6, baseCrit: 12, baseLuck: 5, baseSpd: 205,
+    baseAtk: 18, baseDef: 6, baseCrit: 12, baseLuck: 5, baseSpd: 240,
     hitstop: 0.035,
     facingX: 1, facingY: 0,
     facingDir: "right",
@@ -651,6 +676,7 @@ const state = {
   camera: { x: 0, y: 0 },
   equipped: null,
   inventory: [],
+  itemBox: [],
   enemies: [],
   drops: [],
   projectiles: [],
@@ -671,7 +697,7 @@ function vectorToCardinalDir(vx, vy) {
 
 function getZoneAt(x, y) {
   const dist = Math.hypot(x - CAMP.x, y - CAMP.y);
-  if (dist <= CAMP.r + 70) return ZONES[0];
+  if (dist <= CAMP.r + 120) return ZONES[0];
   const dx = x - CAMP.x;
   const dy = y - CAMP.y;
   if (Math.abs(dx) >= Math.abs(dy)) {
@@ -686,7 +712,7 @@ function getDistanceFromCamp(x, y) {
 
 function getDistanceRecommendedLevel(x, y) {
   const distUnits = Math.hypot(x - CAMP.x, y - CAMP.y);
-  return Math.max(1, Math.min(18, 1 + Math.floor(distUnits / 165)));
+  return Math.max(1, Math.min(20, 1 + Math.floor(distUnits / 420)));
 }
 
 function getFitStatusLabel(enemyLv) {
@@ -695,6 +721,20 @@ function getFitStatusLabel(enemyLv) {
   if (diff >= 2) return { text: "歯ごたえ強敵", color: "#fbbf24" };
   if (diff >= -2) return { text: "適正・効率圏内", color: "#4ade80" };
   return { text: "余裕・稼ぎやすい", color: "#93c5fd" };
+}
+
+function getItemSellPrice(item) {
+  const rarityBase = {
+    Common: 12,
+    Uncommon: 24,
+    Rare: 45,
+    Epic: 85,
+    Mythic: 160
+  };
+  const base = rarityBase[item.rarity] || 12;
+  const lvBonus = (item.lv || 1) * 5;
+  const affixBonus = (item.affixes ? item.affixes.length : 0) * 10;
+  return base + lvBonus + affixBonus;
 }
 
 function logMsg(text, cls = "") {
@@ -757,7 +797,7 @@ function getComputedStats() {
     def: Math.max(0, Math.round(def)),
     crit: Math.max(1, Math.min(90, Math.round(crit))),
     luck: Math.max(0, Math.round(luck)),
-    spd: Math.max(100, Math.round(spd)),
+    spd: Math.max(120, Math.round(spd)),
     maxHp: Math.max(30, Math.round(maxHp)),
     hitstop: Math.min(0.14, hitstop),
     wType
@@ -803,21 +843,22 @@ function rollItem(enemyLv, luck, forcedWeaponKey = null) {
   };
 }
 
+// 3倍広大なワールド（8400x7200）に合わせて魔物を各エリア12体ずつ配置
 function populateWorldEnemies() {
   state.enemies = [];
   const specs = [
-    { zoneId: "forest",   count: 7, roles: ["翠嵐の狼", "森の斥候"],     bossRole: "古樹の守護獣", lvMin: 1, lvMax: 5,  genPos: () => ({ x: 1620 + Math.random() * 980, y: 240 + Math.random() * 1920 }) },
-    { zoneId: "mountain", count: 7, roles: ["岩肌のゴーレム", "山岳の鷲"], bossRole: "黒曜の巨峰王", lvMin: 3, lvMax: 9,  genPos: () => ({ x: 350 + Math.random() * 2100, y: 160 + Math.random() * 820 }) },
-    { zoneId: "sea",      count: 7, roles: ["群青のクラゲ", "潮風の略奪者"], bossRole: "深海の海魔",   lvMin: 5, lvMax: 12, genPos: () => ({ x: 180 + Math.random() * 980,  y: 240 + Math.random() * 1920 }) },
-    { zoneId: "river",    count: 7, roles: ["急流のワニ", "水辺の精霊"],   bossRole: "激流の龍神",   lvMin: 7, lvMax: 16, genPos: () => ({ x: 350 + Math.random() * 2100, y: 1420 + Math.random() * 820 }) }
+    { zoneId: "forest",   count: 12, roles: ["翠嵐の狼", "森の斥候"],     bossRole: "古樹の守護獣", lvMin: 1, lvMax: 7,  genPos: () => ({ x: CAMP.x + 550 + Math.random() * 3200, y: 450 + Math.random() * (WORLD_H - 900) }) },
+    { zoneId: "mountain", count: 12, roles: ["岩肌のゴーレム", "山岳の鷲"], bossRole: "黒曜の巨峰王", lvMin: 3, lvMax: 11, genPos: () => ({ x: 700 + Math.random() * (WORLD_W - 1400), y: 350 + Math.random() * 2650 }) },
+    { zoneId: "sea",      count: 12, roles: ["群青のクラゲ", "潮風の略奪者"], bossRole: "深海の海魔",   lvMin: 5, lvMax: 14, genPos: () => ({ x: 450 + Math.random() * 3200, y: 450 + Math.random() * (WORLD_H - 900) }) },
+    { zoneId: "river",    count: 12, roles: ["急流のワニ", "水辺の精霊"],   bossRole: "激流の龍神",   lvMin: 7, lvMax: 18, genPos: () => ({ x: 700 + Math.random() * (WORLD_W - 1400), y: CAMP.y + 550 + Math.random() * 2600 }) }
   ];
 
   for (const sp of specs) {
     for (let i = 0; i < sp.count; i++) {
       const isBoss = i === sp.count - 1;
       const pos = sp.genPos();
-      if (Math.hypot(pos.x - CAMP.x, pos.y - CAMP.y) < CAMP.r + 120) {
-        pos.x = CAMP.x + (pos.x >= CAMP.x ? 260 : -260);
+      if (Math.hypot(pos.x - CAMP.x, pos.y - CAMP.y) < CAMP.r + 240) {
+        pos.x = CAMP.x + (pos.x >= CAMP.x ? 520 : -520);
       }
       const distLv = getDistanceRecommendedLevel(pos.x, pos.y);
       const zoneLv = sp.lvMin + Math.floor(Math.random() * (sp.lvMax - sp.lvMin + 1));
@@ -838,7 +879,7 @@ function populateWorldEnemies() {
         maxHp,
         atk: Math.round((7 + lv * 3.6) * (isBoss ? 1.35 : 1.0)),
         def: Math.round((2 + lv * 1.9) * (isBoss ? 1.25 : 1.0)),
-        spd: isBoss ? 86 : (75 + lv * 4),
+        spd: isBoss ? 92 : (80 + lv * 4),
         facingDir: "left",
         hitFlash: 0,
         atkCd: 0.7,
@@ -867,8 +908,8 @@ function addSparks(x, y, color, count = 8) {
 }
 
 function clampPlayerPos(p) {
-  p.x = Math.max(p.r + 16, Math.min(WORLD_W - p.r - 16, p.x));
-  p.y = Math.max(p.r + 16, Math.min(WORLD_H - p.r - 16, p.y));
+  p.x = Math.max(p.r + 20, Math.min(WORLD_W - p.r - 20, p.x));
+  p.y = Math.max(p.r + 20, Math.min(WORLD_H - p.r - 20, p.y));
 }
 
 function damageEnemy(e, rawMultiplier, stats, labelPrefix = "") {
@@ -882,8 +923,8 @@ function damageEnemy(e, rawMultiplier, stats, labelPrefix = "") {
   const dist = Math.max(1, Math.hypot(e.x - state.player.x, e.y - state.player.y));
   const nx = (e.x - state.player.x) / dist;
   const ny = (e.y - state.player.y) / dist;
-  e.x = Math.max(20, Math.min(WORLD_W - 20, e.x + nx * 16));
-  e.y = Math.max(20, Math.min(WORLD_H - 20, e.y + ny * 16));
+  e.x = Math.max(24, Math.min(WORLD_W - 24, e.x + nx * 16));
+  e.y = Math.max(24, Math.min(WORLD_H - 24, e.y + ny * 16));
 
   addSparks(e.x, e.y, isCrit ? "#f472b6" : "#fbbf24", isCrit ? 14 : 8);
   addFloatingText(`${labelPrefix}${dmg}${isCrit ? "!" : ""}`, e.x, e.y - e.r - 6, isCrit ? "#f472b6" : "#fff");
@@ -922,12 +963,13 @@ function performAttack() {
   if (wType.proj) {
     const baseAng = Math.atan2(p.facingY, p.facingX);
     state.projectiles.push({
-      x: p.x + Math.cos(baseAng) * 18,
-      y: p.y + Math.sin(baseAng) * 18,
+      x: p.x + Math.cos(baseAng) * 20,
+      y: p.y + Math.sin(baseAng) * 20,
       vx: Math.cos(baseAng) * wType.projSpeed,
       vy: Math.sin(baseAng) * wType.projSpeed,
       life: wType.reach / wType.projSpeed,
-      color: wType.key === "gun" ? "#fde047" : wType.key === "staff" ? "#c084fc" : "#67e8f9",
+      kind: wType.key,
+      color: wType.key === "gun" ? "#fde047" : wType.key === "staff" ? "#c084fc" : wType.key === "bow" ? "#a3e635" : "#67e8f9",
       mult: 1.0,
       bounces: wType.key === "chakram" ? 1 : 0,
       spin: wType.key === "chakram"
@@ -990,15 +1032,16 @@ function performWeaponSkill() {
 
   if (wType.proj) {
     const baseAng = Math.atan2(p.facingY, p.facingX);
-    const count = wType.key === "bow" ? 3 : 1;
+    const count = wType.key === "bow" ? 3 : (wType.key === "staff" ? 3 : 1);
     for (let i = 0; i < count; i++) {
       const ang = baseAng + (i - (count - 1) / 2) * 0.22;
       state.projectiles.push({
-        x: p.x + Math.cos(ang) * 18,
-        y: p.y + Math.sin(ang) * 18,
+        x: p.x + Math.cos(ang) * 20,
+        y: p.y + Math.sin(ang) * 20,
         vx: Math.cos(ang) * (wType.projSpeed * 1.15),
         vy: Math.sin(ang) * (wType.projSpeed * 1.15),
-        life: (wType.reach * 1.2) / (wType.projSpeed * 1.15),
+        life: (wType.reach * 1.25) / (wType.projSpeed * 1.15),
+        kind: wType.key,
         color: "#fbbf24",
         mult: 1.45,
         bounces: 0,
@@ -1020,6 +1063,63 @@ function performWeaponSkill() {
     state.hitstopTimer = Math.min(0.14, stats.hitstop * 1.4);
     state.screenShake = 7;
   }
+}
+
+function useHealPotion() {
+  if (state.potions <= 0) {
+    logMsg("回復薬がありません（購入・拠点補充・敵ドロップで入手）", "log-warn");
+    return;
+  }
+  const st = getComputedStats();
+  if (state.player.hp >= st.maxHp) {
+    logMsg("HPはすでに満タンです。");
+    return;
+  }
+  state.potions -= 1;
+  const heal = Math.round(st.maxHp * 0.45);
+  state.player.hp = Math.min(st.maxHp, state.player.hp + heal);
+  addFloatingText(`+${heal} HP`, state.player.x, state.player.y - 24, "#4ade80");
+  logMsg(`✚ 回復薬を使用（HP+${heal} / 残り${state.potions}個）`, "log-sys");
+  renderUI();
+}
+
+function buyHealPotion() {
+  if (state.gold < 20) {
+    logMsg("ゴールドが足りません（20G必要）。", "log-warn");
+    return;
+  }
+  state.gold -= 20;
+  state.potions += 1;
+  logMsg("回復薬を購入しました（20G / 所持" + state.potions + "個）。", "log-sys");
+  renderUI();
+}
+
+function sellInventoryItem(idx) {
+  const item = state.inventory[idx];
+  if (!item) return;
+  const price = getItemSellPrice(item);
+  state.inventory.splice(idx, 1);
+  state.gold += price;
+  logMsg(`🏪 「[${item.rarity}] ${item.name}」を売却（+${price} G）`, "log-rare");
+  renderUI();
+  renderShopModal();
+}
+
+function sellAllInventoryItems() {
+  if (state.inventory.length === 0) {
+    logMsg("売却できるインベントリ装備がありません。");
+    return;
+  }
+  let total = 0;
+  const count = state.inventory.length;
+  for (const it of state.inventory) {
+    total += getItemSellPrice(it);
+  }
+  state.inventory = [];
+  state.gold += total;
+  logMsg(`🏪 不要装備 ${count}点を一括売却（+${total} G）`, "log-rare");
+  renderUI();
+  renderShopModal();
 }
 
 function checkStoryProgress() {
@@ -1054,6 +1154,11 @@ function handleEnemyDefeated(e, stats) {
     const newMaxHp = getComputedStats().maxHp;
     state.player.hp = newMaxHp;
     logMsg(`▲ LEVEL UP! Lv.${state.lv}（SP+1獲得！円形スキルマップで振ろう）`, "log-rare");
+  }
+
+  if (Math.random() < 0.24) {
+    state.potions += 1;
+    logMsg("✚ 回復薬をドロップ獲得！", "log-sys");
   }
 
   if (!state.hasMagicMirror && (e.lv >= 4 || e.zoneId === "sea" || e.zoneId === "river" || e.zoneId === "mountain")) {
@@ -1133,7 +1238,7 @@ function craftReturnItem() {
 }
 
 function handlePlayerDeath() {
-  logMsg("☠ 倒れた！インベントリから確率ロスト抽選...", "log-warn");
+  logMsg("☠ 倒れた！インベントリから確率ロスト抽選（BOX保管品は保護）...", "log-warn");
   for (let i = state.inventory.length - 1; i >= 0; i--) {
     if (Math.random() < 0.35) {
       const lost = state.inventory.splice(i, 1)[0];
@@ -1156,8 +1261,28 @@ function equipItem(idx) {
   if (prev) state.inventory.push(prev);
   const wType = WEAPON_TYPES.find(w => w.key === target.weaponKey) || WEAPON_TYPES[0];
   state.player.weaponSkillMaxCd = wType.skillCd;
-  logMsg(`装備変更: [${target.rarity}] ${target.name}（${wType.motionLabel} / 技:${wType.skillName}）`, "log-sys");
+  logMsg(`装備変更: [${target.rarity}] ${target.name}（${wType.rangeLabel} / ${wType.motionLabel}）`, "log-sys");
   renderUI();
+}
+
+function depositToBox(invIdx) {
+  const item = state.inventory[invIdx];
+  if (!item) return;
+  state.inventory.splice(invIdx, 1);
+  state.itemBox.push(item);
+  logMsg(`📦 アイテムBOXへ預入: [${item.rarity}] ${item.name}`, "log-sys");
+  renderUI();
+  openItemBoxModal();
+}
+
+function withdrawFromBox(boxIdx) {
+  const item = state.itemBox[boxIdx];
+  if (!item) return;
+  state.itemBox.splice(boxIdx, 1);
+  state.inventory.push(item);
+  logMsg(`📦 アイテムBOXから引出: [${item.rarity}] ${item.name}`, "log-sys");
+  renderUI();
+  openItemBoxModal();
 }
 
 function cycleEquipNext() {
@@ -1199,12 +1324,44 @@ function setViewMode(mode) {
   renderUI();
 }
 
+function openShopModal() {
+  renderShopModal();
+  document.getElementById("shopModal").style.display = "flex";
+}
+
+function closeShopModal() {
+  document.getElementById("shopModal").style.display = "none";
+}
+
+function renderShopModal() {
+  document.getElementById("shopGoldLabel").textContent = state.gold;
+  const sellList = document.getElementById("shopSellList");
+  sellList.innerHTML = "";
+  if (state.inventory.length === 0) {
+    sellList.innerHTML = `<div style="color:#64748b;font-size:11px;">インベントリに売却できる装備はありません</div>`;
+    return;
+  }
+  state.inventory.forEach((it, idx) => {
+    const price = getItemSellPrice(it);
+    const af = it.affixes.map(a => `${a.key}+${a.val}`).join(",");
+    const row = document.createElement("div");
+    row.className = "item-row";
+    row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.rarity}] ${it.name}</span> (ATK${it.baseAtk}) <span style="color:#94a3b8">${af}</span></div>`;
+    const btn = document.createElement("button");
+    btn.className = "mini-btn accent";
+    btn.textContent = `売却 (+${price}G)`;
+    btn.onclick = () => sellInventoryItem(idx);
+    row.appendChild(btn);
+    sellList.appendChild(row);
+  });
+}
+
 function openStatusMenuModal() {
   const st = getComputedStats();
   const eq = state.equipped;
   const afText = eq && eq.affixes.length > 0 ? eq.affixes.map(a => `${a.key}+${a.val}`).join(" / ") : "追加OPなし";
   const eqHtml = eq
-    ? `<div style="margin-bottom:10px;"><strong style="color:#fde68a;">■ 現在の装備</strong><br><span class="rarity-${eq.rarity}">[${eq.rarity}] ${eq.name}</span>（基準ATK ${eq.baseAtk} / 付与: ${afText}）<br>固有モーション: ${st.wType.motionLabel} ／ 武器技: ${st.wType.skillName}</div>`
+    ? `<div style="margin-bottom:10px;"><strong style="color:#fde68a;">■ 現在の装備</strong><br><span class="rarity-${eq.rarity}">[${eq.rarity}] ${eq.name}</span>（基準ATK ${eq.baseAtk} / 付与: ${afText}）<br>区分: <strong>${st.wType.rangeLabel}</strong> ／ 動作: ${st.wType.motionLabel} ／ 武器技: ${st.wType.skillName}</div>`
     : `<div style="margin-bottom:10px;"><strong style="color:#fde68a;">■ 現在の装備</strong><br>なし</div>`;
 
   const unlockedList = [...state.unlockedSkills]
@@ -1222,6 +1379,53 @@ function openStatusMenuModal() {
 
 function closeStatusMenuModal() {
   document.getElementById("statusMenuModal").style.display = "none";
+}
+
+function openItemBoxModal() {
+  document.getElementById("boxCountLabel").textContent = state.itemBox.length;
+  const boxList = document.getElementById("boxList");
+  boxList.innerHTML = "";
+  if (state.itemBox.length === 0) {
+    boxList.innerHTML = `<div style="color:#64748b;font-size:11px;">BOXに預けられた装備はありません</div>`;
+  } else {
+    state.itemBox.forEach((it, idx) => {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      const af = it.affixes.map(a => `${a.key}+${a.val}`).join(",");
+      row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.rarity}] ${it.name}</span> (ATK${it.baseAtk}) <span style="color:#94a3b8">${af}</span></div>`;
+      const btn = document.createElement("button");
+      btn.className = "mini-btn accent";
+      btn.textContent = "引き出す";
+      btn.onclick = () => withdrawFromBox(idx);
+      row.appendChild(btn);
+      boxList.appendChild(row);
+    });
+  }
+
+  const boxInvList = document.getElementById("boxInvList");
+  boxInvList.innerHTML = "";
+  if (state.inventory.length === 0) {
+    boxInvList.innerHTML = `<div style="color:#64748b;font-size:11px;">インベントリに預けられる装備はありません</div>`;
+  } else {
+    state.inventory.forEach((it, idx) => {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      const af = it.affixes.map(a => `${a.key}+${a.val}`).join(",");
+      row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.rarity}] ${it.name}</span> (ATK${it.baseAtk}) <span style="color:#94a3b8">${af}</span></div>`;
+      const btn = document.createElement("button");
+      btn.className = "mini-btn";
+      btn.textContent = "BOXへ預入";
+      btn.onclick = () => depositToBox(idx);
+      row.appendChild(btn);
+      boxInvList.appendChild(row);
+    });
+  }
+
+  document.getElementById("itemBoxModal").style.display = "flex";
+}
+
+function closeItemBoxModal() {
+  document.getElementById("itemBoxModal").style.display = "none";
 }
 
 function openStoryModal() {
@@ -1248,6 +1452,9 @@ function renderUI() {
   document.getElementById("uiZoneBadge").style.color = z.accent;
   document.getElementById("uiQuestTitle").textContent = ch.title;
   document.getElementById("uiQuestDesc").textContent = `${ch.shortDesc} (討伐:${state.kills}/${ch.ch === 4 ? "∞" : ch.targetKills})`;
+
+  document.getElementById("uiRangeBadge").textContent = `${st.wType.rangeLabel}（射程${st.wType.reach}）`;
+  document.getElementById("uiPotionCount").textContent = state.potions;
 
   const spBadge = document.getElementById("spBadge");
   const tabSpBadge = document.getElementById("tabSpBadge");
@@ -1300,7 +1507,6 @@ function renderUI() {
     btnCraft.disabled = false;
   }
 
-  // 選択中スキルノードインスペクタ
   const sel = SKILL_MAP.nodes.find(n => n.id === state.selectedSkillId) || SKILL_MAP.nodes[0];
   const insp = document.getElementById("selectedSkillInspector");
   if (sel) {
@@ -1412,20 +1618,14 @@ function updateWorld(dt) {
     if (p.hp < st.maxHp) {
       p.hp = Math.min(st.maxHp, p.hp + st.maxHp * 0.16 * dt);
     }
-    if (!state.hasMagicMirror && !p.campReplenished && state.returnItems < 1) {
-      state.returnItems = 1;
+    if (!p.campReplenished) {
+      if (!state.hasMagicMirror && state.returnItems < 1) state.returnItems = 1;
+      if (state.potions < 2) state.potions = 2;
       p.campReplenished = true;
-      logMsg("✦ 拠点の魔方陣から帰還の魔導書が1個補充されました", "log-sys");
+      logMsg("✦ 拠点の補給所で回復薬と帰還書が補充されました", "log-sys");
     }
   } else {
     p.campReplenished = false;
-    if (p.hp > 0 && p.hp <= st.maxHp * 0.25 && state.gold >= 15 && Math.random() < 0.08) {
-      state.gold -= 15;
-      const heal = Math.round(st.maxHp * 0.35);
-      p.hp = Math.min(st.maxHp, p.hp + heal);
-      addFloatingText(`+${heal} 自動応急`, p.x, p.y - 24, "#4ade80");
-      logMsg(`✚ 自動応急手当発動（-15G / HP+${heal}）`, "log-sys");
-    }
   }
 
   checkStoryProgress();
@@ -1506,7 +1706,7 @@ function updateWorld(dt) {
       continue;
     }
 
-    if (dist < 320 && dist > p.r + e.r + 4) {
+    if (dist < 360 && dist > p.r + e.r + 4) {
       const vx = dx / dist;
       const vy = dy / dist;
       e.x += vx * e.spd * dt;
@@ -1631,9 +1831,14 @@ function drawWeaponGraphic(x, y, baseAng, wKey, p, wType) {
       ctx.fillRect(10, -3, 19, 6);
       break;
     case "staff":
+      ctx.strokeStyle = "#d8b4fe";
       ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(32, 0); ctx.stroke();
       ctx.fillStyle = "#c084fc";
-      ctx.beginPath(); ctx.arc(34, 0, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(34, 0, 6, 0, Math.PI * 2); ctx.fill();
+      if (p.slashTimer > 0) {
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.75)";
+        ctx.beginPath(); ctx.arc(34, 0, 11, 0, Math.PI * 2); ctx.stroke();
+      }
       break;
     case "chakram":
       ctx.strokeStyle = "#67e8f9";
@@ -1649,10 +1854,23 @@ function drawWeaponGraphic(x, y, baseAng, wKey, p, wType) {
 }
 
 function drawAttackEffect(p, baseAng, wType) {
-  if (p.slashTimer <= 0 || wType.proj) return;
-  const pose = getWeaponMotionPose(p, wType);
+  if (p.slashTimer <= 0) return;
   ctx.save();
   ctx.translate(p.x, p.y);
+
+  if (wType.proj) {
+    const flashColor = wType.key === "staff" ? "rgba(192, 132, 252, 0.45)" : "rgba(253, 224, 71, 0.4)";
+    ctx.strokeStyle = flashColor;
+    ctx.setLineDash([6, 6]);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(baseAng) * 20, Math.sin(baseAng) * 20);
+    ctx.lineTo(Math.cos(baseAng) * Math.min(220, wType.reach * 0.6), Math.sin(baseAng) * Math.min(220, wType.reach * 0.6));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+    return;
+  }
 
   if (wType.motion === "thrust_lunge") {
     ctx.strokeStyle = "#f8fafc";
@@ -1709,7 +1927,7 @@ function drawFacingEntity(x, y, r, dir, fillColor, outlineColor, isPlayer, flash
 }
 
 function drawMinimap() {
-  const mw = 160, mh = 136;
+  const mw = 166, mh = 140;
   const mx = canvas.width - mw - 12;
   const my = canvas.height - mh - 12;
   ctx.save();
@@ -1777,10 +1995,10 @@ function drawWorld() {
 
   ctx.strokeStyle = "rgba(255,255,255,0.04)";
   ctx.lineWidth = 1;
-  for (let x = 0; x <= WORLD_W; x += 60) {
+  for (let x = 0; x <= WORLD_W; x += 90) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); ctx.stroke();
   }
-  for (let y = 0; y <= WORLD_H; y += 60) {
+  for (let y = 0; y <= WORLD_H; y += 90) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
   }
 
@@ -1788,13 +2006,14 @@ function drawWorld() {
     ctx.strokeStyle = lm.color;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(lm.x, lm.y, 28, 0, Math.PI * 2);
+    ctx.arc(lm.x, lm.y, 34, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = lm.color;
     ctx.font = "bold 12px sans-serif";
-    ctx.fillText(lm.label, lm.x - 42, lm.y - 34);
+    ctx.fillText(lm.label, lm.x - 45, lm.y - 40);
   }
 
+  // 拠点サークル
   ctx.fillStyle = "rgba(74, 222, 128, 0.14)";
   ctx.strokeStyle = "rgba(74, 222, 128, 0.65)";
   ctx.lineWidth = 2;
@@ -1804,12 +2023,24 @@ function drawWorld() {
   ctx.stroke();
   ctx.fillStyle = "#86efac";
   ctx.font = "bold 12px sans-serif";
-  ctx.fillText("中央：銀狐の拠点（HP回復・帰還書補充）", CAMP.x - 105, CAMP.y - CAMP.r - 8);
+  ctx.fillText("中央：銀狐の拠点（HP回復・補給・BOX）", CAMP.x - 115, CAMP.y - CAMP.r - 10);
+
+  // 拠点内の「銀狐のお店（露店）」オブジェクト描画
+  ctx.fillStyle = "rgba(251, 191, 36, 0.22)";
+  ctx.strokeStyle = "#fbbf24";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(SHOP_POS.x - 20, SHOP_POS.y - 16, 40, 32, 6);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#fde68a";
+  ctx.font = "bold 11px sans-serif";
+  ctx.fillText("🏪 拠点商店 (B)", SHOP_POS.x - 36, SHOP_POS.y - 22);
 
   const curZ = getZoneAt(state.player.x, state.player.y);
   ctx.fillStyle = curZ.accent;
   ctx.font = "bold 14px sans-serif";
-  ctx.fillText(`【${curZ.name}】 基準Lv.${curZ.lvMin}〜${curZ.lvMax}`, camX + 16, camY + 26);
+  ctx.fillText(`【${curZ.name}】 基準Lv.${curZ.lvMin}〜${curZ.lvMax}（広域3倍マップ）`, camX + 16, camY + 26);
 
   for (const d of state.drops) {
     ctx.fillStyle = d.item.rarity === "Mythic" ? "#fbbf24" : d.item.rarity === "Epic" ? "#c084fc" : "#60a5fa";
@@ -1823,7 +2054,7 @@ function drawWorld() {
   for (const pr of state.projectiles) {
     ctx.fillStyle = pr.color;
     ctx.beginPath();
-    ctx.arc(pr.x, pr.y, 5, 0, Math.PI * 2);
+    ctx.arc(pr.x, pr.y, pr.kind === "staff" ? 6.5 : 5, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -1870,13 +2101,6 @@ function drawWorld() {
   drawMinimap();
 }
 
-function skillWorldToScreen(wx, wy) {
-  return {
-    x: canvas.width / 2 + (wx - state.skillCam.x) * state.skillCam.zoom,
-    y: canvas.height / 2 + (wy - state.skillCam.y) * state.skillCam.zoom
-  };
-}
-
 function skillScreenToWorld(sx, sy) {
   return {
     x: state.skillCam.x + (sx - canvas.width / 2) / state.skillCam.zoom,
@@ -1893,7 +2117,6 @@ function drawSkillMap() {
   ctx.scale(state.skillCam.zoom, state.skillCam.zoom);
   ctx.translate(-state.skillCam.x, -state.skillCam.y);
 
-  // 放射状ガイド＆同心円リング
   for (const r of [130, 255, 385, 510]) {
     ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
     ctx.lineWidth = 1.5;
@@ -1912,7 +2135,6 @@ function drawSkillMap() {
     ctx.stroke();
   }
 
-  // セクターラベル
   ctx.font = "bold 15px sans-serif";
   ctx.fillStyle = "rgba(251, 191, 36, 0.45)";
   ctx.fillText("剛撃・会心", 310, -240);
@@ -1923,7 +2145,6 @@ function drawSkillMap() {
   ctx.fillStyle = "rgba(192, 132, 252, 0.45)";
   ctx.fillText("銀狐・幸運", -360, -240);
 
-  // エッジ描画
   const nodeMap = new Map(SKILL_MAP.nodes.map(n => [n.id, n]));
   for (const [aId, bId] of SKILL_MAP.edges) {
     const a = nodeMap.get(aId);
@@ -1940,7 +2161,6 @@ function drawSkillMap() {
     ctx.stroke();
   }
 
-  // ノード描画
   for (const n of SKILL_MAP.nodes) {
     const owned = state.unlockedSkills.has(n.id);
     const reachable = isSkillReachable(n.id);
@@ -1970,7 +2190,6 @@ function drawSkillMap() {
 
   ctx.restore();
 
-  // 左上HUD（ドラッグ操作案内＆SP表示）
   ctx.save();
   ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
   ctx.fillRect(12, 12, 340, 44);
@@ -1985,10 +2204,32 @@ function drawSkillMap() {
   ctx.restore();
 }
 
+function isTypingTarget(el) {
+  if (!el) return false;
+  const tag = (el.tagName || "").toUpperCase();
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+}
+
 window.addEventListener("keydown", e => {
+  if (isTypingTarget(e.target)) return;
+
+  // ゲーム操作キーによるブラウザスクロールを確実に抑止
+  const preventCodes = [
+    "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
+    "Space", "Tab"
+  ];
+  if (preventCodes.includes(e.code)) {
+    e.preventDefault();
+  }
+
   state.keys[e.code] = true;
+
   if (e.code === "KeyG") {
     setViewMode(state.viewMode === "skill" ? "world" : "skill");
+    return;
+  }
+  if (e.code === "KeyB") {
+    openShopModal();
     return;
   }
   if (e.code === "KeyC") {
@@ -1999,11 +2240,15 @@ window.addEventListener("keydown", e => {
     openStoryModal();
     return;
   }
+  if (e.code === "KeyQ") {
+    useHealPotion();
+    return;
+  }
   if (state.viewMode !== "world") return;
 
-  if (e.code === "Space" || e.code === "KeyZ" || e.code === "KeyJ") { e.preventDefault(); performAttack(); }
-  if (e.code === "KeyE" || e.code === "KeyX" || e.code === "KeyK") { e.preventDefault(); performWeaponSkill(); }
-  if (e.code === "Tab") { e.preventDefault(); cycleEquipNext(); }
+  if (e.code === "Space" || e.code === "KeyZ" || e.code === "KeyJ") { performAttack(); }
+  if (e.code === "KeyE" || e.code === "KeyX" || e.code === "KeyK") { performWeaponSkill(); }
+  if (e.code === "Tab") { cycleEquipNext(); }
   if (["Digit1", "Digit2", "Digit3", "Digit4", "Digit5"].includes(e.code)) {
     const idx = Number(e.code.replace("Digit", "")) - 1;
     if (idx < state.inventory.length) equipItem(idx);
@@ -2013,7 +2258,7 @@ window.addEventListener("keydown", e => {
     state.player.dashTimer = 0.14;
     state.player.dashCooldown = 0.65;
   }
-});
+}, { passive: false });
 
 window.addEventListener("keyup", e => { state.keys[e.code] = false; });
 
@@ -2037,7 +2282,6 @@ canvas.addEventListener("mousedown", e => {
   if (state.viewMode === "skill") {
     state.isDraggingSkillMap = true;
     state.dragStart = { x: e.clientX, y: e.clientY };
-    state.dragMoved = false;
 
     const wPos = skillScreenToWorld(cx, cy);
     for (const n of SKILL_MAP.nodes) {
@@ -2054,6 +2298,13 @@ canvas.addEventListener("mousedown", e => {
   if (e.button !== 0) return;
   const wx = cx + state.camera.x;
   const wy = cy + state.camera.y;
+
+  // 拠点商店オブジェクトをクリックした場合はショップを開く
+  if (Math.hypot(wx - SHOP_POS.x, wy - SHOP_POS.y) <= SHOP_POS.r + 12) {
+    openShopModal();
+    return;
+  }
+
   const dx = wx - state.player.x;
   const dy = wy - state.player.y;
   const len = Math.hypot(dx, dy);
@@ -2069,7 +2320,6 @@ window.addEventListener("mousemove", e => {
   if (!state.isDraggingSkillMap || state.viewMode !== "skill") return;
   const dx = e.clientX - state.dragStart.x;
   const dy = e.clientY - state.dragStart.y;
-  if (Math.hypot(dx, dy) > 3) state.dragMoved = true;
   state.dragStart = { x: e.clientX, y: e.clientY };
   const scaleX = canvas.width / Math.max(1, canvas.getBoundingClientRect().width);
   const scaleY = canvas.height / Math.max(1, canvas.getBoundingClientRect().height);
@@ -2087,7 +2337,7 @@ window.addEventListener("mouseup", () => {
 state.equipped = rollItem(1, 5, "sword");
 state.equipped.name = "【見習いの】直剣";
 populateWorldEnemies();
-logMsg("v00.07起動！耐久度廃止・円形スキルマップ(Gキー)・現在の装備/スキルメニュー(Cキー)を追加", "log-sys");
+logMsg("v00.09起動！3倍広大マップ・拠点商店(B)・キーボードスクロール抑止を追加", "log-sys");
 renderUI();
 requestAnimationFrame(loop);
 </script>
