@@ -1,0 +1,132 @@
+<style data-ginko-warmth="true">[data-atmosphere="lounge-glow"] { background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.24), rgba(120, 53, 15, 0.28) 65%, rgba(28, 25, 23, 0.88) 100%) !important; border-color: rgba(251, 191, 36, 0.48) !important; }[data-atmosphere="welcome-lounge"] { background: linear-gradient(145deg, rgba(69, 26, 3, 0.58) 0%, rgba(28, 25, 23, 0.92) 100%) !important; border-color: rgba(251, 191, 36, 0.48) !important; }.index-card { background: rgba(38, 29, 24, 0.82) !important; border: 1px solid rgba(251, 191, 36, 0.25) !important; border-radius: 14px !important; transition: transform 0.2s ease, border-color 0.2s ease; }.index-card:hover { border-color: rgba(251, 191, 36, 0.65) !important; transform: translateY(-2px); }.index-card h3 a { color: #fef3c7 !important; }</style>
+---
+lang: tr
+layout: default
+title: "【Traefik】v3.8.3: TCP TLS El Sıkışma Zaman Aşımı Uygulaması ve Gateway API TLS Yapılandırması Genişletmesi"
+date: 2026-12-18
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-18</span>
+</nav>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★☆☆（Özellik Ayarı ve Güvenlik Güçlendirmesi）</span>
+      <time datetime="2026-12-18">覚書日: 2026-12-18</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★☆☆ / Özellik Ayarı ve Güvenlik Güçlendirmesi</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-18</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>【Traefik】v3.8.3: TCP TLS El Sıkışma Zaman Aşımı Uygulaması ve Gateway API TLS Yapılandırması Genişletmesi</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>【Traefik】v3.8.3: TCP TLS El Sıkışma Zaman Aşımı Uygulaması ve Gateway API TLS Yapılandırması Genişletmesi</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 銀狐の考察</a>
+    <a href="#sec-actions">🧭 先回りメモ</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>TCP yönlendiricilerinde TLS bağlantıları işleten mühendisler</li>
+<li>Kubernetes Gateway API kullanarak gelen trafik kontrolü yapanlar</li>
+<li>Traefik erişim günlüklerini ve güvenlik günlüklerini izleyenler</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>TCP yönlendiricilerinin TLS el sıkışmaları için entryPoint readTimeout değerinin doğru şekilde uygulanması sağlandı</li>
+<li>TCP IPAllowList ara yazılımı tarafından reddedilen IP&#39;lerin günlük seviyesi ERROR&#39;dan DEBUG&#39;a değiştirilerek günlük kirliliği azaltıldı</li>
+<li>Kubernetes Gateway API&#39;nin Gateway dinleyicilerinde ve BackendTLSPolicy&#39;de TLS seçenekleri yapılandırması resmi olarak desteklendi</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>TCP TLS El Sıkışma Zaman Aşımı</strong></td><td class="col-old">TCP yönlendirici TLS el sıkışması sırasında entryPoint readTimeout değeri uygulanmıyordu</td><td class="col-new">readTimeout değeri TCP yönlendirici TLS el sıkışması için de katı bir şekilde uygulanmaya başlandı</td><td>Yarım kalan TLS bağlantılarının bırakılmasından kaynaklı kaynak tükenmesi önlenebilir; ancak zaman aşımı değeri çok kısa ayarlanırsa bağlantılar kopabileceğinden gözden geçirilmesi gerekir</td></tr>
+<tr><td><strong>TCP IPAllowList Günlük Seviyesi</strong></td><td class="col-old">IPAllowList tarafından reddedilen bağlantılar ERROR seviyesinde günlüğe kaydediliyordu</td><td class="col-new">Reddedilen bağlantıların günlük seviyesi DEBUG olarak değiştirildi</td><td>Bot erişimleri vb. nedeniyle ERROR günlüklerinin kaybolması önlenebilir, ancak reddetme olayları ERROR günlüğüyle izleniyorsa güncelleme yapılması gerekir</td></tr>
+<tr><td><strong>Gateway API TLS Seçenekleri</strong></td><td class="col-old">Gateway dinleyicileri ve BackendTLSPolicy&#39;de gelişmiş TLS seçenekleri desteği sınırlıydı</td><td class="col-new">Gateway dinleyicileri ve BackendTLSPolicy üzerinde TLS seçenekleri desteklenmeye başlandı</td><td>Kubernetes ortamında ayrıntılı TLS şifre suitleri ve sürüm kontrolleri manifestolar üzerinden esnek bir şekilde yapılabilecek</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の考察</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      【3 Satırda Özet】<br>・TCP yönlendirici TLS el sıkışmaları sırasında entryPoint readTimeout etkinleştirildi, bu sayede geçersiz bağlantıların açıkta kalmasına karşı güvenlik artırıldı.<br>・TCP IPAllowList reddetme günlükleri ERROR&#39;dan DEBUG&#39;a düşürüldü, böylece günlük izleme süreci oldukça sadeleşti.<br>・Kubernetes Gateway API ve BackendTLSPolicy&#39;de TLS seçeneklerinin kullanılabilmesiyle TLS kontrolünün esnekliği artırıldı.<br><br>【Akış】<br>Adım 1 → Mevcut entryPoint ayarlarını (readTimeout) ve IPAllowList günlük izleme yapılandırmasını kontrol edin.<br>Adım 2 → Test ortamında v3.8.3 sürümüne yükseltin ve TCP yönlendirici üzerinden TLS iletişimini ve ACME sertifika yenileme davranışını doğrulayın.<br>Adım 3 → Prodüksiyon ortamındaki konteyner imajını güncelleyin ve erişim günlüklerinin ile DEBUG günlüklerinin çıktısını kontrol edin.<br><br>【Doğrulama ve Öncelik Notları】<br>1. Zaman Aşımı Davranışı ve Kullanım Hissi:<br>Ben de ev ortamımda TCP TLS geçişini ve sonlandırmasını çalıştırıyorum. El sıkışmanın yarıda kalıp bağlantının askıda kalması riskinin azalması açıkçası oldukça yardımcı bir iyileştirme. Güncellemeden önce `readTimeout` değerinin aşırı kısa ayarlanıp ayarlanmadığını kontrol etmekte fayda var.<br><br>2. Mevcut Etiketler, TLS ve Ağ Üzerindeki Yayılım Etkileri:<br>・Konteyner Etiketleri ve TLS: Gateway API kullanan ortamlarda, BackendTLSPolicy veya Gateway dinleyicileri üzerinde TLS seçenekleri (TLS sürümü ve şifre suitlerinin belirtilmesi) uygulanabilir hale geldi.<br>・Güvenlik ve Arka Uç: IPAllowList tarafından erişimi reddedilen isteklerin günlüklerinin DEBUG seviyesine çekilmesiyle, dış kaynaklı taramaların günlükleri doldurması sorunu ortadan kalktı. Günlük izleme altyapınızda ERROR seviyesine göre alarm kurgulandıysa, algılama koşullarını gözden geçirmeyi unutmayın.<br>・Proxy İşletim Potansiyeli: Kuantum dirençli kriptografi (ML-DSA) kullanan karşılıklı TLS (mTLS) belgelerinin eklenmesi gibi, yeni nesil güvenlik uygulamaları için de Traefik&#39;in kullanım kolaylığı genişliyor.<br><br>Bu sayede günlük gürültüsünü en aza indirirken zaman aşımı işlemlerini sağlam bir şekilde temellendirebiliriz, daha kararlı bir proxy işletimiyle devam edelim.
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box"><h2>🧭 先回りメモ</h2><ul class="action-checklist"><li><div class="action-step-title">1. Statik Yapılandırma (traefik.yml) Zaman Aşımı Kontrolü</div><div class="action-step-desc">entryPoints altında ayarlanan readTimeout değeri TCP yönlendirici TLS el sıkışmalarına da uygulanacağı için değerin aşırı kısa olup olmadığını kontrol edin.</div></li>
+<li><div class="action-step-title">2. Günlük İzleme Kuralları ve Alarmların Gözden Geçirilmesi</div><div class="action-step-desc">TCP IPAllowList reddetme günlükleri DEBUG seviyesine çekildiği için ERROR günlüklerini baz alan izleme bildirimlerini düzenleyin.</div></li>
+<li><div class="action-step-title">3. Gateway API Manifestosu TLS Seçenekleri Doğrulaması</div><div class="action-step-desc">Kubernetes işletim ortamında Gateway dinleyicilerine ve BackendTLSPolicy&#39;ye eklenen TLS seçenekleri yapılandırmalarını doğrulayın.</div></li></ul></section>
+
+  <div style="margin:14px 0;padding:12px 16px;background:rgba(125,211,252,0.07);border:1px solid rgba(125,211,252,0.3);border-radius:10px;font-size:0.88rem;">
+ 📚 <strong>この作品・ツールの基本ガイド：</strong>
+ <a href="/niche-info-archive/catalog/#traefik">「Traefik」の魅力・他との違い・最初の一歩を見る &rarr;</a>
+ </div>
+
+  <section class="cta-box sake-relax-box">
+    <div class="cta-badge">🥃 検証・攻略のあとの息抜き｜銀狐の酔酒と良肴</div>
+    <h3>今夜のセッション終わりに、ほっと一息つきませんか？</h3>
+    <p>コードや設定と向き合ったあと、あるいは強敵との死闘を終えた夜は、お気に入りの一杯と肴で肩の力を抜くのが一番です。書庫主・銀狐が今夜おすすめしたい「酔酒と良肴」の記録や、追跡中の作品・ツール図鑑もぜひ覗いてみてください。</p>
+    <div class="cta-buttons">
+      <a href="/niche-info-archive/sake/" class="btn-cta btn-amazon">🥃 今夜の酔酒と良肴を覗く &rarr;</a>
+      <a href="/niche-info-archive/catalog/" class="btn-cta btn-rakuten">📚 追跡作品・ツール図鑑を見る &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートを読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。「酔酒と良肴」では毎晩のおすすめ晩酌ペアリングも記録中。</p>
+      </div>
+    </div>
+    <a href="/niche-info-archive/sake/" class="nav-x-pill">🥃 今夜の酔酒と良肴を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/traefik/traefik/releases/tag/v3.8.3" target="_blank" rel="noopener">https://github.com/traefik/traefik/releases/tag/v3.8.3</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
