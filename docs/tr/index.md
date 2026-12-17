@@ -53,29 +53,24 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 <aside class="wiki-index" aria-label="Wiki Index">
  <div class="wiki-index-title">📑 Wiki Index</div>
  <ul class="wiki-index-list">
- <li><a href="#sec-today">🕯️ Today&#39;s Updates (2026-12-17 · 4)</a></li>
+ <li><a href="#sec-today">🕯️ Today&#39;s Updates (2026-12-18 · 1)</a></li>
  <li><a href="/niche-info-archive/catalog/">📚 Catalog</a></li>
  <li><a href="/niche-info-archive/sake/">🥃 Sake Lounge</a></li>
  <li><a href="/niche-info-archive/briefs/">📝 Briefs</a></li>
  </ul>
  <div class="wiki-index-title">🕒 Quick Jump</div>
  <ul class="wiki-index-list">
-<li><a href="/niche-info-archive/tr/oss/20261217-053713-v382.html">【Traefik】v3.8.2リリース：ServersTransportのTLSオプション追加とACME更新</a></li>
-<li><a href="/niche-info-archive/tr/oss/20261217-031801-v400-rc3.html">【Immich】v4.0.0-rc.3の公開と自宅サーバー運用への影響</a></li>
-<li><a href="/niche-info-archive/tr/game/20261217-015222-677391039676288337.html">【Salt and Sacrifice】シリーズ第3作「Salt and Sacrilege」が2027年発売決定</a></li>
-<li><a href="/niche-info-archive/tr/game/20261217-014935-672886805331183042.html">【RimWorld】冬の公式グッズコレクション登場とセール情報</a></li>
+<li><a href="/niche-info-archive/tr/oss/20261218-002358-v383.html">【Traefik】v3.8.3：TCPのTLSハンドシェイクタイムアウト適用とGateway APIのTLS設定拡張</a></li>
 </ul>
  </aside>
 <div class="wiki-main">
 <section id="sec-today" data-atmosphere="welcome-lounge">
-<h2 style="margin:0 0 12px;font-size:1.05rem;color:#fde68a;letter-spacing:0.03em;">🕯️ Today&#39;s Updates (2026-12-17 · 4)</h2>
+<h2 style="margin:0 0 12px;font-size:1.05rem;color:#fde68a;letter-spacing:0.03em;">🕯️ Today&#39;s Updates (2026-12-18 · 1)</h2>
 <div class="index-grid">
-<article class="index-card" data-category="OSS" data-title="【Traefik】v3.8.2リリース：ServersTransportのTLSオプション追加とACME更新"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261217-053713-v382.html">【Traefik】v3.8.2リリース：ServersTransportのTLSオプション追加とACME更新</a></h3></div><div class="index-date">📅 2026-12-17</div></article>
-<article class="index-card" data-category="OSS" data-title="【Immich】v4.0.0-rc.3の公開と自宅サーバー運用への影響"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261217-031801-v400-rc3.html">【Immich】v4.0.0-rc.3の公開と自宅サーバー運用への影響</a></h3></div><div class="index-date">📅 2026-12-17</div></article>
-<article class="index-card" data-category="GAME" data-title="【Salt and Sacrifice】シリーズ第3作「Salt and Sacrilege」が2027年発売決定"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261217-015222-677391039676288337.html">【Salt and Sacrifice】シリーズ第3作「Salt and Sacrilege」が2027年発売決定</a></h3></div><div class="index-date">📅 2026-12-17</div></article>
-<article class="index-card" data-category="GAME" data-title="【RimWorld】冬の公式グッズコレクション登場とセール情報"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261217-014935-672886805331183042.html">【RimWorld】冬の公式グッズコレクション登場とセール情報</a></h3></div><div class="index-date">📅 2026-12-17</div></article>
+<article class="index-card" data-category="OSS" data-title="【Traefik】v3.8.3：TCPのTLSハンドシェイクタイムアウト適用とGateway APIのTLS設定拡張"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261218-002358-v383.html">【Traefik】v3.8.3：TCPのTLSハンドシェイクタイムアウト適用とGateway APIのTLS設定拡張</a></h3></div><div class="index-date">📅 2026-12-18</div></article>
 </div>
 </section>
+<article class="index-card" data-category="OSS" data-title="【Traefik】v3.8.3：TCPのTLSハンドシェイクタイムアウト適用とGateway APIのTLS設定拡張"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261218-002358-v383.html">【Traefik】v3.8.3：TCPのTLSハンドシェイクタイムアウト適用とGateway APIのTLS設定拡張</a></h3></div><div class="index-date">📅 2026-12-18</div></article>
 <article class="index-card" data-category="OSS" data-title="【Traefik】v3.8.2リリース：ServersTransportのTLSオプション追加とACME更新"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261217-053713-v382.html">【Traefik】v3.8.2リリース：ServersTransportのTLSオプション追加とACME更新</a></h3></div><div class="index-date">📅 2026-12-17</div></article>
 <article class="index-card" data-category="OSS" data-title="【Immich】v4.0.0-rc.3の公開と自宅サーバー運用への影響"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261217-031801-v400-rc3.html">【Immich】v4.0.0-rc.3の公開と自宅サーバー運用への影響</a></h3></div><div class="index-date">📅 2026-12-17</div></article>
 <article class="index-card" data-category="GAME" data-title="【Salt and Sacrifice】シリーズ第3作「Salt and Sacrilege」が2027年発売決定"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261217-015222-677391039676288337.html">【Salt and Sacrifice】シリーズ第3作「Salt and Sacrilege」が2027年発売決定</a></h3></div><div class="index-date">📅 2026-12-17</div></article>
@@ -86,6 +81,8 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 <article class="index-card" data-category="OSS" data-title="【Docker Compose】v5.8.0登場！Composeファイルで単発・定時実行ジョブが定義可能に"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261216-231038-v580.html">【Docker Compose】v5.8.0登場！Composeファイルで単発・定時実行ジョブが定義可能に</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Immich】v4.0.0-rc.2検証ガイド！破壊的変更と再開可能アップロード機能"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261216-212931-v400-rc2.html">【Immich】v4.0.0-rc.2検証ガイド！破壊的変更と再開可能アップロード機能</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Docker Compose】プロジェクト解決の厳格化とフック処理の改善"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261216-211844-v581.html">【Docker Compose】プロジェクト解決の厳格化とフック処理の改善</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+<article class="index-card" data-category="GAME" data-title="【Salt and Sacrifice】武器挙動やスタミナ調整でビルド構築と協力プレイが快適になるパッチ2.0.0.1変更点まとめ"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261216-203323-7558145049831312.html">【Salt and Sacrifice】武器挙動やスタミナ調整でビルド構築と協力プレイが快適になるパッチ2.0.0.1変更点まとめ</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+<article class="index-card" data-category="GAME" data-title="【Soul&#39;s Remnant】ホリデー限定イベント開催と報酬活用法"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261216-203315-3153638369984575.html">【Soul&#39;s Remnant】ホリデー限定イベント開催と報酬活用法</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="GAME" data-title="【Salt and Sacrifice】武器の挙動やマルチ仕様の調整で広がる快適なメイジ狩り"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261216-203108-7232741629512502.html">【Salt and Sacrifice】武器の挙動やマルチ仕様の調整で広がる快適なメイジ狩り</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="GAME" data-title="【Soul&#39;s Remnant】期間限定の冬イベントが開催！雪の結晶を集めて育成効率をアップさせよう"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261216-203048-3153638369987028.html">【Soul&#39;s Remnant】期間限定の冬イベントが開催！雪の結晶を集めて育成効率をアップさせよう</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="GAME" data-title="【Core Keeper】MODセキュリティ強化とクラフト消費不具合の修正"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261216-193226-5672383014307807.html">【Core Keeper】MODセキュリティ強化とクラフト消費不具合の修正</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
@@ -110,7 +107,7 @@ title: "銀狐の書庫｜最新アップデート・要点一覧"
 <article class="index-card" data-category="OSS" data-title="【Docker Compose】down -v実行時のボリューム削除挙動変更に注意"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261216-023953-tory15045751v572.html">【Docker Compose】down -v実行時のボリューム削除挙動変更に注意</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="OSS" data-title="【Docker Compose】設定誤検知やイメージ削除の挙動修正に要注意"><div><span class="badge badge-oss">🛠️ OSS ve Altyapı</span><h3><a href="/niche-info-archive/tr/oss/20261216-023644-tory15045751v571.html">【Docker Compose】設定誤検知やイメージ削除の挙動修正に要注意</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
 <article class="index-card" data-category="GAME" data-title="【Stardew Valley】開発中の1.7アプデでクリントとサンディが結婚候補に浮上"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261216-023604-6361985249509911.html">【Stardew Valley】開発中の1.7アプデでクリントとサンディが結婚候補に浮上</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
-<article class="index-card" data-category="GAME" data-title="【Salt and Sacrifice】パッチ2.0.0.1で変わる武器挙動とスタミナ調整のポイント"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/tr/game/20261216-203323-7558145049831312.html">【Salt and Sacrifice】パッチ2.0.0.1で変わる武器挙動とスタミナ調整のポイント</a></h3></div><div class="index-date">📅 2026-12-16</div></article>
+<article class="index-card" data-category="GAME" data-title="【Salt and Sacrifice】心臓部のボス不具合修正と操作性改善"><div><span class="badge badge-game">🎮 Oyun Güncellemeleri</span><h3><a href="/niche-info-archive/game/20261216-203840-7291311726845804.html">【Salt and Sacrifice】心臓部のボス不具合修正と操作性改善</a> <span style="font-size:0.72rem;color:#94a3b8;">(JP)</span></h3></div><div class="index-date">📅 2026-12-16</div></article>
 </div>
 </div>
 </div>
