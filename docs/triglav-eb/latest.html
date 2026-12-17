@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>TRIGLAV-EB Prototype v00.12 | 銀狐の書庫</title>
+<title>TRIGLAV-EB Prototype v00.18 | 銀狐の書庫</title>
 <style>
   * { box-sizing: border-box; user-select: none; }
   html, body {
@@ -10,17 +10,18 @@
     background: #0f1218;
     color: #e6e9f2;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    min-height: 100vh;
   }
   body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 12px;
-    gap: 10px;
+    padding: 10px;
+    gap: 8px;
   }
   .top-bar {
-    width: 1260px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 1560px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -39,27 +40,29 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
   .controls { color: #a5b1c9; font-size: 11px; }
   .main-wrap {
-    width: 1260px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 1560px;
     display: grid;
-    grid-template-columns: 790px 1fr;
+    grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
     gap: 12px;
     align-items: start;
   }
-  @media (max-width: 1080px) {
+  @media (max-width: 1120px) {
     .main-wrap { grid-template-columns: 1fr; }
   }
   .canvas-col {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
   }
   .mode-tabs {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
   }
   .tab-btn {
@@ -67,7 +70,7 @@
     border: 1px solid #35415e;
     color: #cbd5e1;
     border-radius: 8px;
-    padding: 7px 9px;
+    padding: 6px 9px;
     cursor: pointer;
     font-size: 11px;
     font-weight: 700;
@@ -89,6 +92,7 @@
     display: block;
     width: 100%;
     height: auto;
+    max-height: 74vh;
     cursor: crosshair;
   }
   .story-banner {
@@ -107,17 +111,18 @@
   .side-panel {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
   }
   .card {
     background: #181d29;
     border: 1px solid #2d364d;
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     font-size: 12px;
   }
   .card h2 {
-    margin: 0 0 8px 0;
+    margin: 0 0 7px 0;
     font-size: 13px;
     color: #f2c94c;
     border-bottom: 1px solid #283147;
@@ -163,7 +168,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    max-height: 155px;
+    max-height: 150px;
     overflow-y: auto;
   }
   .item-row {
@@ -272,17 +277,17 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(8, 10, 16, 0.76);
+    background: rgba(8, 10, 16, 0.78);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 50;
-    padding: 16px;
+    padding: 12px;
   }
   .modal-card {
-    width: 740px;
-    max-width: 100%;
-    max-height: 86vh;
+    width: 820px;
+    max-width: 96vw;
+    max-height: 88vh;
     overflow-y: auto;
     background: #191f2e;
     border: 1px solid #3c496b;
@@ -297,15 +302,49 @@
     background: #121722;
     border: 1px solid #2b3650;
     border-radius: 8px;
-    padding: 10px;
+    padding: 9px;
     font-size: 11px;
-    line-height: 1.5;
+    line-height: 1.45;
   }
-  .slot-equip-grid {
+  /* ディアブロ風 紙人形（10部位レイアウト） */
+  .diablo-doll-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    gap: 8px;
+    align-items: center;
+    background: #111622;
+    border: 1px solid #2b3650;
+    border-radius: 10px;
+    padding: 10px;
     margin-bottom: 12px;
+  }
+  @media (max-width: 680px) {
+    .diablo-doll-grid { grid-template-columns: 1fr; }
+  }
+  .doll-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .doll-center {
+    background: #161d2d;
+    border: 1px solid #384666;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    font-size: 11px;
+  }
+  .doll-slot {
+    background: #1a2132;
+    border: 1px solid #33415e;
+    border-radius: 6px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 11px;
+  }
+  .doll-slot.selected {
+    border-color: #fbbf24;
+    background: #272216;
   }
   .custom-row {
     display: flex;
@@ -324,29 +363,34 @@
 <body>
 
 <div class="top-bar">
-  <h1>TRIGLAV-EB Prototype v00.12 <span class="pill">人型キャラ＆敵シルエット・見た目装備/カスタム・48種モンスター図鑑</span></h1>
-  <div class="controls">移動: WASD/矢印 | 連撃: Space/Z/J/左クリ押下 | 装備: I | 見た目/カスタム: V | 図鑑: Z/Book | ペット: P</div>
+  <h1>TRIGLAV-EB Prototype v00.18 <span class="pill">ボス廃止→ダンジョン制・スカイリム級超広大ワールド・徹底自由度サンドボックス</span></h1>
+  <div class="controls">移動: WASD/矢印 | 連撃: Space/Z/J/左クリ押下 | 装備: I | 見た目: V | ペット: P | 街店: B | 帰還: R</div>
 </div>
 
 <div class="main-wrap">
   <div class="canvas-col">
     <div class="mode-tabs">
       <button id="tabWorld" class="tab-btn active" onclick="setViewMode('world')">🗺 探索フィールド</button>
+      <button class="tab-btn" onclick="openMegaEncyclopediaModal()">📚 100万/1億図鑑 (K)</button>
+      <button class="tab-btn" onclick="openSaveSystemModal()">💾 セーブ管理</button>
+      <button class="tab-btn" onclick="openDungeonModal()">🕳 ダンジョン制 (D)</button>
+      <button class="tab-btn" onclick="openFreedomModal()">🧭 自由度・超広域ワープ (F)</button>
+      <button class="tab-btn" onclick="openJobModal()">💼 全96職業・転職 (J)</button>
       <button id="tabSkill" class="tab-btn" onclick="setViewMode('skill')">✦ 4軸スキルマップ (G) <span id="tabSpBadge" class="pill">SP: 0</span></button>
-      <button class="tab-btn" onclick="openEquipModal()">🛡 10部位装備 (I)</button>
+      <button class="tab-btn" onclick="openEquipModal()">🛡 紙人形10部位装備 (I)</button>
       <button class="tab-btn" onclick="openAppearanceModal()">✨ 見た目装備・カスタム (V)</button>
       <button class="tab-btn" onclick="openMonsterDexModal()">📕 モンスター図鑑 (48種)</button>
-      <button class="tab-btn" onclick="openPetModal()">🐾 ペット (P)</button>
-      <button class="tab-btn" onclick="openShopModal()">🏪 拠点店 (B)</button>
+      <button class="tab-btn" onclick="openPetModal()">🐾 ペット＆ペット装備 (P)</button>
+      <button class="tab-btn" onclick="openShopModal()">🏪 街の商店 (B)</button>
       <button class="tab-btn" onclick="openStoryModal()">📖 物語 (M)</button>
     </div>
 
-    <canvas id="gameCanvas" width="790" height="510"></canvas>
+    <canvas id="gameCanvas" width="920" height="540"></canvas>
 
     <div class="story-banner">
       <div>
         <span class="pill" id="uiZoneBadge">銀狐の拠点</span>
-        <strong id="uiQuestTitle">第1章：四方へ開く古の羅針</strong> — <span id="uiQuestDesc">3倍広大な大地から東・北・西・南へ進み、魔物を3体討伐しよう。</span>
+        <strong id="uiQuestTitle">第1章：四方へ開く古の羅針</strong> — <span id="uiQuestDesc">広大なオープンワールドを探索し、魔物を3体討伐しよう。</span>
         <div id="uiQuestRewardHint" style="font-size:11px; color:#86efac; margin-top:2px;">クリア報酬: +120G / SP+1 / 報酬装備1点</div>
       </div>
       <button class="mini-btn accent" onclick="openStoryModal()">報酬詳細</button>
@@ -359,6 +403,10 @@
         <span>ステータス &amp; 同行ペット</span>
         <span id="spBadge" class="pill">SP: 0</span>
       </h2>
+      <div style="font-size:11px; color:#93c5fd; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span>職業: <strong id="uiJobName" style="color:#fde68a;">銀狐の冒険者</strong></span>
+        <span id="uiPersonaBadge" class="pill">自由設定: 銀狐人 / センター分け</span>
+      </div>
       <div class="stat-grid">
         <div>Lv. <strong id="uiLv">1</strong> (<span id="uiGold">100</span> G)</div>
         <div>拠点距離: <strong id="uiDist">0m</strong></div>
@@ -374,7 +422,7 @@
       <div class="bar-bg"><div id="uiXpBar" class="bar-xp" style="width:0%"></div></div>
       <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
         <span id="uiPetBadge" class="pill" style="color:#fde68a;">🐾 同行: 銀狐</span>
-        <button class="mini-btn" onclick="openAppearanceModal()">見た目カスタム</button>
+        <span id="uiBoxBadge" class="pill">📦 BOX: 0/50</span>
       </div>
     </div>
 
@@ -412,8 +460,8 @@
 
     <div class="card">
       <h2>
-        <span>インベントリ（▲上位 / ▼下位 比較）</span>
-        <button class="mini-btn accent" onclick="openEquipModal()">10部位装備</button>
+        <span>ドロップ装備（▲上位 / ▼下位 比較）</span>
+        <button class="mini-btn accent" onclick="openEquipModal()">紙人形装備</button>
       </h2>
       <div id="invList" class="inv-list"></div>
     </div>
@@ -425,49 +473,70 @@
   </div>
 </div>
 
-<!-- 10部位装備＆現装備比較モーダル -->
+<!-- ディアブロ風 紙人形10部位装備モーダル -->
 <div id="equipModal" class="modal-backdrop" onclick="if(event.target===this)closeEquipModal()">
   <div class="modal-card">
-    <h3>🛡 10部位「実性能」装備スロット ＆ 装備中比較</h3>
-    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
-      武器・頭・腕・指輪・首・胴・足・背中・マント・オーラの10部位の「実性能（ステータス）」を装備できます。見た目だけを変えたい場合は「✨ 見た目装備・カスタム (V)」をご利用ください。
+    <h3>🛡 ディアブロ風 紙人形10部位装備 ＆ ドロップ更新比較</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:8px;">
+      各部位に今何を装備しているかが紙人形レイアウトで一目でわかります。ドロップ品（▲上位 / ▼下位）を選んで部位を更新しましょう！
     </p>
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-      <strong style="color:#fde68a; font-size:12px;">■ 現在装備中の10部位（実性能）</strong>
-      <button class="mini-btn accent" onclick="equipAllBetterItems()">上位装備をまとめて更新</button>
+
+    <div class="diablo-doll-grid">
+      <div class="doll-col" id="dollLeftCol"></div>
+      <div class="doll-center" id="dollCenterBox"></div>
+      <div class="doll-col" id="dollRightCol"></div>
     </div>
-    <div id="equippedSlotsGrid" class="slot-equip-grid"></div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-      <strong style="color:#93c5fd; font-size:12px;">■ インベントリ（▲上位 / ▼下位 比較付き）</strong>
+      <strong style="color:#93c5fd; font-size:12px;">■ 所持ドロップ装備一覧（▲上位 / ▼下位 比較付き）</strong>
       <div style="display:flex; gap:4px; flex-wrap:wrap;" id="equipFilterButtons"></div>
     </div>
-    <div id="modalInvCompareList" class="inv-list" style="max-height:220px;"></div>
+    <div id="modalInvCompareList" class="inv-list" style="max-height:200px;"></div>
     <div class="modal-actions">
-      <button class="mini-btn" onclick="openItemBoxModal()">BOXへ預ける</button>
+      <button class="mini-btn accent" onclick="equipAllBetterItems()">上位ドロップを一括装備更新</button>
+      <button class="mini-btn" onclick="openItemBoxModal()">BOX(50枠)へ預ける</button>
       <button class="mini-btn" onclick="closeEquipModal()">閉じる</button>
     </div>
   </div>
 </div>
 
-<!-- 見た目装備（レイヤード）＆ キャラ外見カスタムモーダル -->
+<!-- 見た目装備＆キャラ外見カスタムモーダル（選択肢拡充版） -->
 <div id="appearanceModal" class="modal-backdrop" onclick="if(event.target===this)closeAppearanceModal()">
   <div class="modal-card">
     <h3>✨ 見た目装備（重ね着）＆ キャラクター外見カスタム</h3>
     <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
-      実性能はそのままに、見た目の装備（武器見た目/頭/胴/マント/オーラ）や人型キャラの髪型・髪色・狐耳/尻尾・服装カラーを自由にカスタマイズできます。
+      種族・髪型・髪色・服/装束カラー・狐耳/尻尾・見た目装備スロットを細かく選べます。選択内容はリアルタイムで人型キャラクターに反映されます。
     </p>
 
     <div class="custom-row">
-      <div><strong>髪型:</strong></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;">
+        <label style="font-size:11px;"><strong>名前:</strong> <input id="charNameInput" type="text" maxlength="20" oninput="updateCustomIdentity()" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 7px;font-size:11px;width:130px;"></label>
+        <label style="font-size:11px;"><strong>二つ名:</strong> <input id="charTitleInput" type="text" maxlength="24" oninput="updateCustomIdentity()" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 7px;font-size:11px;width:160px;"></label>
+        <span style="font-size:10px;color:#94a3b8;">※ 入力中はショートカットキーが無効化されます</span>
+      </div>
+    </div>
+    <div class="custom-row">
+      <div><strong>種族・存在（16種）:</strong></div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;" id="racePresetButtons"></div>
+    </div>
+    <div class="custom-row">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <label style="font-size:11px;"><strong>肌色:</strong> <input id="skinColorPicker" type="color" onchange="updateCustomColors()"></label>
+        <label style="font-size:11px;"><strong>瞳色:</strong> <input id="eyeColorPicker" type="color" onchange="updateCustomColors()"></label>
+        <label style="font-size:11px;"><strong>髪色自由指定:</strong> <input id="hairColorPicker" type="color" onchange="updateCustomColors()"></label>
+        <label style="font-size:11px;"><strong>服色自由指定:</strong> <input id="outfitColorPicker" type="color" onchange="updateCustomColors()"></label>
+      </div>
+    </div>
+    <div class="custom-row">
+      <div><strong>髪型（24種）:</strong></div>
       <div style="display:flex;gap:4px;flex-wrap:wrap;" id="hairStyleButtons"></div>
     </div>
     <div class="custom-row">
-      <div><strong>髪色:</strong></div>
+      <div><strong>髪色（8種）:</strong></div>
       <div style="display:flex;gap:4px;flex-wrap:wrap;" id="hairColorButtons"></div>
     </div>
     <div class="custom-row">
-      <div><strong>服・スーツ色:</strong></div>
+      <div><strong>服・装束色（8種）:</strong></div>
       <div style="display:flex;gap:4px;flex-wrap:wrap;" id="outfitColorButtons"></div>
     </div>
     <div class="custom-row">
@@ -485,13 +554,128 @@
   </div>
 </div>
 
-<!-- モンスター図鑑（全48種）モーダル -->
+
+<!-- 全96職業＆カスタム職業作成モーダル -->
+<div id="jobModal" class="modal-backdrop" onclick="if(event.target===this)closeJobModal()">
+  <div class="modal-card">
+    <h3>💼 全96職業（現実世界＋ファンタジー世界）＆ カスタム職業作成</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
+      ファンタジー職業・現代/現実職業・テック/クリエイティブ・医療/学術・職人/サービスまで全96職種からいつでも転職可能！さらに自分だけの「カスタム職業」も自由に作れます。
+    </p>
+
+    <div class="inspector-box" style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <div><strong>現在の職業:</strong> <span id="jobModalCurrentName" style="color:#fde68a;font-weight:bold;"></span></div>
+        <div id="jobModalCurrentBonus" style="color:#86efac;"></div>
+      </div>
+      <div id="jobModalCurrentDesc" style="color:#cbd5e1;margin-top:4px;"></div>
+    </div>
+
+    <div class="custom-row">
+      <div style="width:100%;">
+        <strong style="color:#fde68a;font-size:12px;">★ オリジナル職業を作成（自由命名＆ステータス補正・いつでも転職可能）</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center;">
+          <input id="customJobNameInput" type="text" placeholder="例: 銀河魔導インフラ士" maxlength="24" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:4px 8px;font-size:11px;min-width:170px;">
+          <select id="customJobCategorySelect" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11px;">
+            <option value="融合・自由職">融合・自由職</option>
+            <option value="ファンタジー職">ファンタジー職</option>
+            <option value="現実・テック職">現実・テック職</option>
+            <option value="現実・社会/専門職">現実・社会/専門職</option>
+            <option value="現実・表現/職人">現実・表現/職人</option>
+          </select>
+          <select id="customJobStatFocusSelect" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:4px 6px;font-size:11px;">
+            <option value="atk">攻撃特化 (ATK+14/CRIT+6%)</option>
+            <option value="def">守護特化 (DEF+14/HP+45)</option>
+            <option value="luck">幸運・探求特化 (LUCK+14/SPD+22)</option>
+            <option value="balanced">万能バランス (全ステ均等強化)</option>
+          </select>
+          <button class="mini-btn accent" onclick="createAndEquipCustomJob()">作成して即転職</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+      <div style="display:flex;gap:4px;flex-wrap:wrap;" id="jobCategoryFilterButtons"></div>
+      <input id="jobSearchInput" type="text" placeholder="職業名・特徴で検索..." oninput="renderJobModal()" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:4px 8px;font-size:11px;width:170px;">
+    </div>
+
+    <div id="jobCatalogList" class="inv-list" style="max-height:290px;"></div>
+    <div class="modal-actions">
+      <button class="mini-btn" onclick="closeJobModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ダンジョン制モーダル -->
+<div id="dungeonModal" class="modal-backdrop" onclick="if(event.target===this)closeDungeonModal()">
+  <div class="modal-card">
+    <h3>🕳 ダンジョン制（ボス廃止・階層探索＆遺物獲得）</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
+      ボス戦の代わりに、好きなダンジョンと階層を選んで潜る「ダンジョン制」を採用！各階層で魔物を掃討して踏破度を進め、階層クリア報酬（G・SP・装備・ペット装備）を獲得できます。いつでも帰還可能！
+    </p>
+    <div id="dungeonStatusBox" class="inspector-box" style="margin-bottom:10px;"></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+      <label style="font-size:11px;"><strong>開始階層:</strong>
+        <select id="dungeonFloorSelect" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:4px 8px;font-size:11px;">
+          <option value="1">第1層（入口・探索）</option>
+          <option value="2">第2層（深部）</option>
+          <option value="3">第3層（魔導回廊）</option>
+          <option value="4">第4層（混沌の裂け目）</option>
+          <option value="5">第5層（最深部）</option>
+        </select>
+      </label>
+      <button class="mini-btn" onclick="exitDungeonToSurface()">地上オープンワールドへ出る</button>
+    </div>
+    <div id="dungeonCatalogList" class="inv-list" style="max-height:310px;"></div>
+    <div class="modal-actions">
+      <button class="mini-btn" onclick="closeDungeonModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- 徹底自由度（スカイリム級超広域マップ・自由ファストトラベル・自由ステ/Lv）モーダル -->
+<div id="freedomModal" class="modal-backdrop" onclick="if(event.target===this)closeFreedomModal()">
+  <div class="modal-card">
+    <h3>🧭 徹底自由度コントロール（スカイリム級 48,000×42,000 超広域世界）</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
+      広大な世界を「走る・馬/疾走する・ワープする・自分でステータスやLvを設定する」など、遊び方を徹底的に自由にカスタマイズできます。
+    </p>
+    <div class="custom-row">
+      <div style="width:100%;">
+        <strong style="color:#fde68a;font-size:12px;">★ 自由ファストトラベル（各地・ランドマーク・任意座標へ即移動）</strong>
+        <div id="fastTravelButtons" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;"></div>
+      </div>
+    </div>
+    <div class="custom-row">
+      <div style="width:100%;">
+        <strong style="color:#86efac;font-size:12px;">★ 自由ステータス＆レベル・資金・SP設定（サンドボックス自由度）</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center;">
+          <button class="mini-btn accent" onclick="freedomGrantResources(10, 500, 5)">Lv+10 / +500G / +5SP</button>
+          <button class="mini-btn mirror" onclick="freedomFullHealAndMirror()">全回復＆魔法の鏡付与</button>
+          <button class="mini-btn" onclick="freedomBoostSpeed()">超疾走ブースト(SPD+80)</button>
+          <button class="mini-btn" onclick="freedomSpawnWaveHere()">周辺に魔物群を即時召喚</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="mini-btn" onclick="closeFreedomModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- モンスター図鑑（通常モンスター / ボスモンスター タブ分割＆拡充）モーダル -->
 <div id="monsterDexModal" class="modal-backdrop" onclick="if(event.target===this)closeMonsterDexModal()">
   <div class="modal-card">
-    <h3>📕 モンスター図鑑（全48種・形態/特徴＆討伐記録）</h3>
-    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
-      フィールドに出現する全48種のモンスター図鑑です。各モンスターは種族・役割に応じた固有シルエット（狼/ゴーレム/クラゲ/鷲/ワニ/精霊/龍神/巨峰王/海魔など）で描かれ、見た目で何の敵か識別できます。
+    <h3>📕 モンスター図鑑（通常 / ボス タブ分離＆実在〜幻想生物拡充）</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:8px;">
+      通常モンスターとボスモンスターをタブで分けて確認できます。実在の生き物・幻獣・融合生物など豊富な図鑑エントリを収録！
     </p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button id="dexTabNormalBtn" class="mini-btn accent" onclick="switchMonsterDexTab('normal')">👾 通常モンスター図鑑</button>
+      <button id="dexTabBossBtn" class="mini-btn" onclick="switchMonsterDexTab('boss')">👑 ボスモンスター図鑑</button>
+      <span id="monsterDexCountSummary" class="pill" style="margin-left:auto;"></span>
+    </div>
     <div id="monsterDexList" class="inv-list" style="max-height:380px;"></div>
     <div class="modal-actions">
       <button class="mini-btn" onclick="closeMonsterDexModal()">閉じる</button>
@@ -499,20 +683,81 @@
   </div>
 </div>
 
-<!-- ペットシステム（44種）モーダル -->
+<!-- 1,000,000モンスター図鑑 ＆ 100,000,000アイテム図鑑 モーダル -->
+<div id="megaEncyclopediaModal" class="modal-backdrop" onclick="if(event.target===this)closeMegaEncyclopediaModal()">
+  <div class="modal-card">
+    <h3>📚 1,000,000モンスター図鑑 ＆ 100,000,000アイテム図鑑</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
+      他のゲームにはない圧倒的スケール！100万種のモンスター図鑑と1億種のアイテム図鑑を探索・撃破・ドロップ・生成・連続登録で埋めていくコレクター図鑑です。
+    </p>
+
+    <div class="inspector-box" style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <div><strong style="color:#fde68a;">👾 100万モンスター図鑑:</strong> <span id="megaMobCountLabel" style="color:#4ade80;font-weight:bold;">0 / 1,000,000</span> (<span id="megaMobPctLabel">0.0000%</span>)</div>
+        <button class="mini-btn accent" onclick="discoverMegaMonstersBatch(25)">+25種 連続調査・登録</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;">
+        <div><strong style="color:#93c5fd;">🗡 1億アイテム図鑑:</strong> <span id="megaItemCountLabel" style="color:#60a5fa;font-weight:bold;">0 / 100,000,000</span> (<span id="megaItemPctLabel">0.000000%</span>)</div>
+        <button class="mini-btn accent" onclick="discoverMegaItemsBatch(50)">+50種 連続鑑定・登録</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+      <button id="megaTabMobBtn" class="mini-btn accent" onclick="switchMegaTab('mob')">100万モンスター図鑑ログ/検索</button>
+      <button id="megaTabItemBtn" class="mini-btn" onclick="switchMegaTab('item')">1億アイテム図鑑カタログ/検索</button>
+      <input id="megaSearchInput" type="text" placeholder="図鑑No.や名称で検索..." oninput="renderMegaEncyclopediaModal()" style="background:#0f172a;color:#fff;border:1px solid #475569;border-radius:4px;padding:4px 8px;font-size:11px;width:180px;margin-left:auto;">
+    </div>
+
+    <div id="megaEncyclopediaList" class="inv-list" style="max-height:290px;"></div>
+    <div class="modal-actions">
+      <button class="mini-btn" onclick="closeMegaEncyclopediaModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- オートセーブ＆セーブデータ管理モーダル -->
+<div id="saveSystemModal" class="modal-backdrop" onclick="if(event.target===this)closeSaveSystemModal()">
+  <div class="modal-card">
+    <h3>💾 オートセーブ＆セーブデータ管理</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
+      プレイ状況（Lv・EXP・SP・Gold・職業・外見・紙人形装備・BOX・ペット・100万/1億図鑑）はブラウザのストレージへ自動保存されます。リロードしても続きから再開できます！
+    </p>
+    <div id="saveStatusBox" class="inspector-box" style="margin-bottom:10px;"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="mini-btn accent" onclick="saveGameToStorage(true); renderSaveSystemModal();">今すぐ手動セーブ</button>
+      <button class="mini-btn" onclick="loadGameFromStorage(true); renderSaveSystemModal();">セーブデータから再読込</button>
+      <button class="mini-btn" style="border-color:#f87171;color:#fca5a5;" onclick="resetSavedGameStorage()">セーブデータをリセットして初期状態へ</button>
+    </div>
+    <div class="modal-actions">
+      <button class="mini-btn" onclick="closeSaveSystemModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ペットシステム（44種）＆ ペット装備モーダル -->
 <div id="petModal" class="modal-backdrop" onclick="if(event.target===this)closePetModal()">
   <div class="modal-card">
-    <h3>🐾 同行ペットシステム（世の中の生き物44種・自由スカウト＆同行）</h3>
+    <h3>🐾 同行ペット＆ペット装備（特定の敵からドロップ取得・多彩な特性）</h3>
     <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
-      哺乳類・鳥類・爬虫類・両生類・魚類・甲殻類・昆虫類・霊獣/幻獣など全44種の生き物から仲間を選び、フィールドで一緒に戦わせることができます。
+      各ペットは「吸血/毒牙/挑発/雷撃/治癒/宝探し/疾駆/装甲」などの固有特性を持ちます。特定の敵からドロップする「ペット装備」を同行ペットに装備させて強化しましょう！
     </p>
+
+    <div id="activePetEquipBox" class="inspector-box" style="margin-bottom:12px;"></div>
+
+    <div style="margin-bottom:12px;">
+      <strong style="color:#fde68a; font-size:12px;">■ 所持ペット装備一覧（クリックで同行ペットに装備）</strong>
+      <div id="petGearInvList" class="inv-list" style="margin-top:6px; max-height:125px;"></div>
+    </div>
+
     <div style="margin-bottom:12px;">
       <strong style="color:#fde68a; font-size:12px;">■ 所持ペット一覧（クリックで同行切替）</strong>
-      <div id="ownedPetList" class="inv-list" style="margin-top:6px; max-height:130px;"></div>
+      <div id="ownedPetList" class="inv-list" style="margin-top:6px; max-height:125px;"></div>
     </div>
+
     <div>
-      <strong style="color:#86efac; font-size:12px;">■ 生き物スカウト図鑑（全44種・自由選択）</strong>
-      <div id="catalogPetList" class="inv-list" style="margin-top:6px; max-height:230px;"></div>
+      <strong style="color:#86efac; font-size:12px;">■ 生き物スカウト図鑑（全44種・多彩な特性付き）</strong>
+      <div id="catalogPetList" class="inv-list" style="margin-top:6px; max-height:190px;"></div>
     </div>
     <div class="modal-actions">
       <button class="mini-btn" onclick="closePetModal()">閉じる</button>
@@ -520,38 +765,39 @@
   </div>
 </div>
 
-<!-- 拠点のお店モーダル -->
+<!-- 街の商店モーダル（街・拠点エリア内で売却可能） -->
 <div id="shopModal" class="modal-backdrop" onclick="if(event.target===this)closeShopModal()">
   <div class="modal-card">
-    <h3>🏪 銀狐の拠点商店（不要装備の売却・補給）</h3>
+    <h3>🏪 銀狐の街・拠点商店（街でのみ装備売却が可能）</h3>
     <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
-      インベントリの不要な装備を売却してゴールドを獲得できます。大切にしたい装備は事前にアイテムBOXへ預けてください。
+      ※ 装備アイテムの売却は「街（中央の銀狐の拠点エリア内）」でのみ行えます。探索中にインベントリやBOXが溢れたら、帰還して街で売却・整理しましょう！
     </p>
+    <div id="shopLocationStatus" class="inspector-box" style="margin-bottom:10px;"></div>
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
       <div>所持ゴールド: <strong id="shopGoldLabel" style="color:#fde68a;">100</strong> G</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="mini-btn heal" onclick="buyHealPotion(); renderShopModal();">回復薬を購入 (20G)</button>
         <button class="mini-btn accent" onclick="buyReturnItem(); renderShopModal();">帰還書を購入 (45G)</button>
-        <button class="mini-btn mirror" onclick="sellAllInventoryItems()">インベントリ一括売却</button>
+        <button class="mini-btn mirror" onclick="sellAllInventoryItems()">街で一括売却</button>
       </div>
     </div>
-    <strong style="color:#fde68a; font-size:12px;">■ 売却可能なインベントリ装備</strong>
-    <div id="shopSellList" class="inv-list" style="margin-top:6px; max-height:220px;"></div>
+    <strong style="color:#fde68a; font-size:12px;">■ インベントリ装備（街エリア内で売却可能）</strong>
+    <div id="shopSellList" class="inv-list" style="margin-top:6px; max-height:210px;"></div>
     <div class="modal-actions">
       <button class="mini-btn" onclick="closeShopModal()">閉じる</button>
     </div>
   </div>
 </div>
 
-<!-- アイテムBOXモーダル -->
+<!-- アイテムBOXモーダル（初期上限50枠） -->
 <div id="itemBoxModal" class="modal-backdrop" onclick="if(event.target===this)closeItemBoxModal()">
   <div class="modal-card">
-    <h3>📦 アイテムBOX（安全保管庫・死亡ロスト対象外）</h3>
+    <h3>📦 アイテムBOX（安全保管庫・上限 <span id="boxMaxLabel">50</span> 枠）</h3>
     <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
-      インベントリにある装備をBOXに預けると、戦闘不能時の確率ロストから安全に保護できます。
+      BOXには最大50個まで保管できます。上限（50/50）に達すると新たな装備を拾えなくなるため、街（拠点）に戻って不要装備を売却するか、装備・整理を行ってください。
     </p>
     <div style="margin-bottom:12px;">
-      <strong style="color:#fde68a; font-size:12px;">■ BOX保管中の装備（<span id="boxCountLabel">0</span>件）</strong>
+      <strong style="color:#fde68a; font-size:12px;">■ BOX保管中の装備（<span id="boxCountLabel">0</span> / 50件）</strong>
       <div id="boxList" class="inv-list" style="margin-top:6px;"></div>
     </div>
     <div>
@@ -559,6 +805,7 @@
       <div id="boxInvList" class="inv-list" style="margin-top:6px;"></div>
     </div>
     <div class="modal-actions">
+      <button class="mini-btn accent" onclick="useReturnItem(); closeItemBoxModal();">街へ帰還する (R)</button>
       <button class="mini-btn" onclick="closeItemBoxModal()">閉じる</button>
     </div>
   </div>
@@ -583,10 +830,12 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-const WORLD_W = 8400;
-const WORLD_H = 7200;
-const CAMP = { x: WORLD_W / 2, y: WORLD_H / 2, r: 220 };
+// 広大なオープンワールドサイズ（世界の果てがすぐに見えないスケール）
+const WORLD_W = 48000;
+const WORLD_H = 42000;
+const CAMP = { x: WORLD_W / 2, y: WORLD_H / 2, r: 240 };
 const SHOP_POS = { x: CAMP.x + 85, y: CAMP.y - 65, r: 34 };
+const ITEM_BOX_MAX = 50;
 
 const EQUIP_SLOTS = [
   { key: "weapon", label: "武器" },
@@ -621,147 +870,155 @@ const ARMOR_SLOT_NAMES = {
   aura:   ["淡い燐光", "翠風のオーラ", "紅蓮の炎気", "星屑の輝き", "銀狐の霊気"]
 };
 
-// 世界モンスター図鑑（全48種・各エリア12種×4エリア、固有シルエット形状shapeType付き）
-// shapeType: "wolf" | "golem" | "jellyfish" | "bird" | "crocodile" | "spirit" | "dragon" | "boss"
+const PET_GEAR_TEMPLATES = [
+  { id: "pg_collar_wolf",  name: "翠嵐の牙首輪",   kind: "首輪", traitKey: "lifesteal", traitLabel: "吸血牙",   atk: 5,  def: 2, crit: 4,  luck: 2,  spd: 6,  desc: "ペット攻撃時にプレイヤーHPを少し吸収" },
+  { id: "pg_saddle_bear",  name: "黒曜の重装鞍",   kind: "鞍",   traitKey: "taunt_guard",traitLabel:"守護挑発", atk: 4,  def: 10,crit: 1,  luck: 1,  spd: 0,  desc: "ペットの守りを高め被ダメを軽減" },
+  { id: "pg_orb_jelly",    name: "群青の電撃珠",   kind: "霊玉", traitKey: "chain_shock",traitLabel:"雷撃連鎖", atk: 8,  def: 1, crit: 7,  luck: 4,  spd: 5,  desc: "ペットの追撃に電撃ダメージを追加" },
+  { id: "pg_crest_croc",   name: "激流の毒牙飾り", kind: "護符", traitKey: "venom_fang", traitLabel:"猛毒牙",   atk: 7,  def: 3, crit: 6,  luck: 3,  spd: 8,  desc: "俊敏性と追撃威力を引き上げる" },
+  { id: "pg_charm_fox",    name: "銀狐の宝探し鈴", kind: "鈴",   traitKey: "treasure_nose",traitLabel:"宝探し",atk: 4,  def: 2, crit: 4,  luck: 12, spd: 8,  desc: "ドロップ運・幸運を強く引き上げる" },
+  { id: "pg_wing_bird",    name: "疾風の翼飾り",   kind: "羽飾り",traitKey: "swift_step", traitLabel:"疾駆",     atk: 6,  def: 2, crit: 8,  luck: 5,  spd: 14, desc: "移動速度と会心率を大きく強化" },
+  { id: "pg_halo_boss",    name: "覇王の霊光輪",   kind: "冠",   traitKey: "aura_heal",  traitLabel:"霊光治癒", atk: 10, def: 8, crit: 9,  luck: 9,  spd: 10, desc: "全能力を底上げし定期的にHPを癒やす" }
+];
+
 const MONSTER_DEX_CATALOG = [
-  // 東・翠嵐の森（12種）
-  { id: "m_f1",  zoneId: "forest",   roleName: "翠嵐の狼",       shapeType: "wolf",      color: "#34d399", isBoss: false, desc: "翠の風を纏って駆け回る俊敏な森の狼" },
-  { id: "m_f2",  zoneId: "forest",   roleName: "森の斥候",       shapeType: "wolf",      color: "#6ee7b7", isBoss: false, desc: "樹間を素早く移動する偵察型の魔物" },
-  { id: "m_f3",  zoneId: "forest",   roleName: "苔むす番人",     shapeType: "golem",     color: "#10b981", isBoss: false, desc: "苔と蔦に覆われた重厚な森の番人" },
-  { id: "m_f4",  zoneId: "forest",   roleName: "木霊の精霊",     shapeType: "spirit",    color: "#a7f3d0", isBoss: false, desc: "古木の幹から現れる浮遊精霊" },
-  { id: "m_f5",  zoneId: "forest",   roleName: "深緑の猟犬",     shapeType: "wolf",      color: "#059669", isBoss: false, desc: "群れを成して獲物を追う深緑の猟犬" },
-  { id: "m_f6",  zoneId: "forest",   roleName: "樹精の斥候",     shapeType: "spirit",    color: "#34d399", isBoss: false, desc: "葉の冠を揺らす軽やかな樹精" },
-  { id: "m_f7",  zoneId: "forest",   roleName: "古枝の岩殻",     shapeType: "golem",     color: "#047857", isBoss: false, desc: "硬い樹皮と岩で構成された守備型" },
-  { id: "m_f8",  zoneId: "forest",   roleName: "朝霧の妖狐",     shapeType: "wolf",      color: "#d1fae5", isBoss: false, desc: "朝霧に紛れて接近する狐型の魔物" },
-  { id: "m_f9",  zoneId: "forest",   roleName: "翡翠の飛禽",     shapeType: "bird",      color: "#2dd4bf", isBoss: false, desc: "梢から急降下する翠の猛禽" },
-  { id: "m_f10", zoneId: "forest",   roleName: "大樹の根精霊",   shapeType: "spirit",    color: "#14b8a6", isBoss: false, desc: "大地の魔力を吸い上げる根の精霊" },
-  { id: "m_f11", zoneId: "forest",   roleName: "翠嵐の牙王",     shapeType: "wolf",      color: "#0d9488", isBoss: false, desc: "森の奥地を徘徊する大型の牙獣" },
-  { id: "m_f12", zoneId: "forest",   roleName: "古樹の守護獣",   shapeType: "boss",      color: "#4ade80", isBoss: true,  desc: "【エリアボス】翠嵐の森を統べる巨獣" },
+  { id: "m_f1",  zoneId: "forest",   roleName: "翠嵐の狼",       shapeType: "wolf",      color: "#34d399", isBoss: false, petGearId: "pg_collar_wolf", desc: "翠の風を纏って駆け回る俊敏な森の狼" },
+  { id: "m_f2",  zoneId: "forest",   roleName: "森の斥候",       shapeType: "wolf",      color: "#6ee7b7", isBoss: false, petGearId: "pg_wing_bird",   desc: "樹間を素早く移動する偵察型の魔物" },
+  { id: "m_f3",  zoneId: "forest",   roleName: "苔むす番人",     shapeType: "golem",     color: "#10b981", isBoss: false, petGearId: "pg_saddle_bear", desc: "苔と蔦に覆われた重厚な森の番人" },
+  { id: "m_f4",  zoneId: "forest",   roleName: "木霊の精霊",     shapeType: "spirit",    color: "#a7f3d0", isBoss: false, petGearId: "pg_charm_fox",   desc: "古木の幹から現れる浮遊精霊" },
+  { id: "m_f5",  zoneId: "forest",   roleName: "深緑の猟犬",     shapeType: "wolf",      color: "#059669", isBoss: false, petGearId: "pg_collar_wolf", desc: "群れを成して獲物を追う深緑の猟犬" },
+  { id: "m_f6",  zoneId: "forest",   roleName: "樹精の斥候",     shapeType: "spirit",    color: "#34d399", isBoss: false, petGearId: null,             desc: "葉の冠を揺らす軽やかな樹精" },
+  { id: "m_f7",  zoneId: "forest",   roleName: "古枝の岩殻",     shapeType: "golem",     color: "#047857", isBoss: false, petGearId: null,             desc: "硬い樹皮と岩で構成された守備型" },
+  { id: "m_f8",  zoneId: "forest",   roleName: "朝霧の妖狐",     shapeType: "wolf",      color: "#d1fae5", isBoss: false, petGearId: "pg_charm_fox",   desc: "朝霧に紛れて接近する狐型の魔物" },
+  { id: "m_f9",  zoneId: "forest",   roleName: "翡翠の飛禽",     shapeType: "bird",      color: "#2dd4bf", isBoss: false, petGearId: "pg_wing_bird",   desc: "梢から急降下する翠の猛禽" },
+  { id: "m_f10", zoneId: "forest",   roleName: "大樹の根精霊",   shapeType: "spirit",    color: "#14b8a6", isBoss: false, petGearId: null,             desc: "大地の魔力を吸い上げる根の精霊" },
+  { id: "m_f11", zoneId: "forest",   roleName: "翠嵐の牙王",     shapeType: "wolf",      color: "#0d9488", isBoss: false, petGearId: "pg_collar_wolf", desc: "森の奥地を徘徊する大型の牙獣" },
+  { id: "m_f12", zoneId: "forest",   roleName: "古樹の守護獣",   shapeType: "boss",      color: "#4ade80", isBoss: true,  petGearId: "pg_halo_boss",   desc: "【ダンジョン護衛】翠嵐の森を統べる巨獣" },
 
-  // 北・黒曜の山（12種）
-  { id: "m_m1",  zoneId: "mountain", roleName: "岩肌のゴーレム", shapeType: "golem",     color: "#c084fc", isBoss: false, desc: "黒曜石の装甲を持つ頑丈な山岳ゴーレム" },
-  { id: "m_m2",  zoneId: "mountain", roleName: "山岳の鷲",       shapeType: "bird",      color: "#e9d5ff", isBoss: false, desc: "断崖の風に乗って滑空する巨大な鷲" },
-  { id: "m_m3",  zoneId: "mountain", roleName: "黒曜の石像兵",   shapeType: "golem",     color: "#a855f7", isBoss: false, desc: "古代の峰を守り続ける黒曜の石像" },
-  { id: "m_m4",  zoneId: "mountain", roleName: "峰の雷鳥",       shapeType: "bird",      color: "#d8b4fe", isBoss: false, desc: "高山の落雷を呼ぶ紫電の鳥" },
-  { id: "m_m5",  zoneId: "mountain", roleName: "岩窟の狂犬",     shapeType: "wolf",      color: "#9333ea", isBoss: false, desc: "洞窟の闇から飛び出す荒々しい獣" },
-  { id: "m_m6",  zoneId: "mountain", roleName: "雲霧の精霊",     shapeType: "spirit",    color: "#f3e8ff", isBoss: false, desc: "山嶺の霧に浮かぶ幻影の精霊" },
-  { id: "m_m7",  zoneId: "mountain", roleName: "磁鉄の巨岩",     shapeType: "golem",     color: "#7e22ce", isBoss: false, desc: "重い鉄鉱石を纏う重量級ゴーレム" },
-  { id: "m_m8",  zoneId: "mountain", roleName: "頂上の鷹",       shapeType: "bird",      color: "#c084fc", isBoss: false, desc: "鋭い爪で狙いを定める山岳の鷹" },
-  { id: "m_m9",  zoneId: "mountain", roleName: "黒曜の狼",       shapeType: "wolf",      color: "#6b21a8", isBoss: false, desc: "漆黒の毛並みを持つ山岳の狼" },
-  { id: "m_m10", zoneId: "mountain", roleName: "山霊の火の玉",   shapeType: "spirit",    color: "#e879f9", isBoss: false, desc: "山肌の魔力から生まれる霊火" },
-  { id: "m_m11", zoneId: "mountain", roleName: "峻険の岩巨神",   shapeType: "golem",     color: "#581c87", isBoss: false, desc: "切り立つ岩壁の如き巨体を持つ魔物" },
-  { id: "m_m12", zoneId: "mountain", roleName: "黒曜の巨峰王",   shapeType: "boss",      color: "#d8b4fe", isBoss: true,  desc: "【エリアボス】黒曜の山を支配する巨峰王" },
+  { id: "m_m1",  zoneId: "mountain", roleName: "岩肌のゴーレム", shapeType: "golem",     color: "#c084fc", isBoss: false, petGearId: "pg_saddle_bear", desc: "黒曜石の装甲を持つ頑丈な山岳ゴーレム" },
+  { id: "m_m2",  zoneId: "mountain", roleName: "山岳の鷲",       shapeType: "bird",      color: "#e9d5ff", isBoss: false, petGearId: "pg_wing_bird",   desc: "断崖の風に乗って滑空する巨大な鷲" },
+  { id: "m_m3",  zoneId: "mountain", roleName: "黒曜の石像兵",   shapeType: "golem",     color: "#a855f7", isBoss: false, petGearId: "pg_saddle_bear", desc: "古代の峰を守り続ける黒曜の石像" },
+  { id: "m_m4",  zoneId: "mountain", roleName: "峰の雷鳥",       shapeType: "bird",      color: "#d8b4fe", isBoss: false, petGearId: "pg_orb_jelly",   desc: "高山の落雷を呼ぶ紫電の鳥" },
+  { id: "m_m5",  zoneId: "mountain", roleName: "岩窟の狂犬",     shapeType: "wolf",      color: "#9333ea", isBoss: false, petGearId: "pg_collar_wolf", desc: "洞窟の闇から飛び出す荒々しい獣" },
+  { id: "m_m6",  zoneId: "mountain", roleName: "雲霧の精霊",     shapeType: "spirit",    color: "#f3e8ff", isBoss: false, petGearId: null,             desc: "山嶺の霧に浮かぶ幻影の精霊" },
+  { id: "m_m7",  zoneId: "mountain", roleName: "磁鉄の巨岩",     shapeType: "golem",     color: "#7e22ce", isBoss: false, petGearId: "pg_saddle_bear", desc: "重い鉄鉱石を纏う重量級ゴーレム" },
+  { id: "m_m8",  zoneId: "mountain", roleName: "頂上の鷹",       shapeType: "bird",      color: "#c084fc", isBoss: false, petGearId: "pg_wing_bird",   desc: "鋭い爪で狙いを定める山岳の鷹" },
+  { id: "m_m9",  zoneId: "mountain", roleName: "黒曜の狼",       shapeType: "wolf",      color: "#6b21a8", isBoss: false, petGearId: null,             desc: "漆黒の毛並みを持つ山岳の狼" },
+  { id: "m_m10", zoneId: "mountain", roleName: "山霊の火の玉",   shapeType: "spirit",    color: "#e879f9", isBoss: false, petGearId: null,             desc: "山肌の魔力から生まれる霊火" },
+  { id: "m_m11", zoneId: "mountain", roleName: "峻険の岩巨神",   shapeType: "golem",     color: "#581c87", isBoss: false, petGearId: null,             desc: "切り立つ岩壁の如き巨体を持つ魔物" },
+  { id: "m_m12", zoneId: "mountain", roleName: "黒曜の巨峰王",   shapeType: "boss",      color: "#d8b4fe", isBoss: true,  petGearId: "pg_halo_boss",   desc: "【ダンジョン護衛】黒曜の山を支配する巨峰王" },
 
-  // 西・群青の海（12種）
-  { id: "m_s1",  zoneId: "sea",      roleName: "群青のクラゲ",   shapeType: "jellyfish", color: "#38bdf8", isBoss: false, desc: "触手を揺らしながら漂う群青のクラゲ" },
-  { id: "m_s2",  zoneId: "sea",      roleName: "潮風の略奪者",   shapeType: "crocodile", color: "#0284c7", isBoss: false, desc: "海辺を闊歩する装甲を持つ水棲獣" },
-  { id: "m_s3",  zoneId: "sea",      roleName: "発光クラゲ",     shapeType: "jellyfish", color: "#7dd3fc", isBoss: false, desc: "青白く発光して周囲を照らすクラゲ" },
-  { id: "m_s4",  zoneId: "sea",      roleName: "海鷗の斥候",     shapeType: "bird",      color: "#bae6fd", isBoss: false, desc: "潮風に乗って素早く襲う海鳥" },
-  { id: "m_s5",  zoneId: "sea",      roleName: "深海の触手獣",   shapeType: "jellyfish", color: "#0369a1", isBoss: false, desc: "長い触手を伸ばす深海由来の魔物" },
-  { id: "m_s6",  zoneId: "sea",      roleName: "波間の水精霊",   shapeType: "spirit",    color: "#38bdf8", isBoss: false, desc: "水飛沫から形作られる海の精霊" },
-  { id: "m_s7",  zoneId: "sea",      roleName: "珊瑚の岩蟹獣",   shapeType: "golem",     color: "#0ea5e9", isBoss: false, desc: "珊瑚と海岩を背負う重装甲の魔物" },
-  { id: "m_s8",  zoneId: "sea",      roleName: "荒波の牙鰐",     shapeType: "crocodile", color: "#075985", isBoss: false, desc: "鋭い顎を持つ海辺の捕食者" },
-  { id: "m_s9",  zoneId: "sea",      roleName: "海霧の幽霊",     shapeType: "spirit",    color: "#7dd3fc", isBoss: false, desc: "海霧に溶け込む漂泊の精霊" },
-  { id: "m_s10", zoneId: "sea",      roleName: "暴風の海鷲",     shapeType: "bird",      color: "#38bdf8", isBoss: false, desc: "嵐の空を舞う鋭い翼の魔物" },
-  { id: "m_s11", zoneId: "sea",      roleName: "深淵の剛殻獣",   shapeType: "golem",     color: "#1d4ed8", isBoss: false, desc: "水圧に耐える厚い甲殻を持つ魔物" },
-  { id: "m_s12", zoneId: "sea",      roleName: "深海の海魔",     shapeType: "boss",      color: "#60a5fa", isBoss: true,  desc: "【エリアボス】群青の海を揺るがす海魔" },
+  { id: "m_s1",  zoneId: "sea",      roleName: "群青のクラゲ",   shapeType: "jellyfish", color: "#38bdf8", isBoss: false, petGearId: "pg_orb_jelly",   desc: "触手を揺らしながら漂う群青のクラゲ" },
+  { id: "m_s2",  zoneId: "sea",      roleName: "潮風の略奪者",   shapeType: "crocodile", color: "#0284c7", isBoss: false, petGearId: "pg_crest_croc",  desc: "海辺を闊歩する装甲を持つ水棲獣" },
+  { id: "m_s3",  zoneId: "sea",      roleName: "発光クラゲ",     shapeType: "jellyfish", color: "#7dd3fc", isBoss: false, petGearId: "pg_orb_jelly",   desc: "青白く発光して周囲を照らすクラゲ" },
+  { id: "m_s4",  zoneId: "sea",      roleName: "海鷗の斥候",     shapeType: "bird",      color: "#bae6fd", isBoss: false, petGearId: "pg_wing_bird",   desc: "潮風に乗って素早く襲う海鳥" },
+  { id: "m_s5",  zoneId: "sea",      roleName: "深海の触手獣",   shapeType: "jellyfish", color: "#0369a1", isBoss: false, petGearId: "pg_orb_jelly",   desc: "長い触手を伸ばす深海由来の魔物" },
+  { id: "m_s6",  zoneId: "sea",      roleName: "波間の水精霊",   shapeType: "spirit",    color: "#38bdf8", isBoss: false, petGearId: "pg_charm_fox",   desc: "水飛沫から形作られる海の精霊" },
+  { id: "m_s7",  zoneId: "sea",      roleName: "珊瑚の岩蟹獣",   shapeType: "golem",     color: "#0ea5e9", isBoss: false, petGearId: "pg_saddle_bear", desc: "珊瑚と海岩を背負う重装甲の魔物" },
+  { id: "m_s8",  zoneId: "sea",      roleName: "荒波の牙鰐",     shapeType: "crocodile", color: "#075985", isBoss: false, petGearId: "pg_crest_croc",  desc: "鋭い顎を持つ海辺の捕食者" },
+  { id: "m_s9",  zoneId: "sea",      roleName: "海霧の幽霊",     shapeType: "spirit",    color: "#7dd3fc", isBoss: false, petGearId: null,             desc: "海霧に溶け込む漂泊の精霊" },
+  { id: "m_s10", zoneId: "sea",      roleName: "暴風の海鷲",     shapeType: "bird",      color: "#38bdf8", isBoss: false, petGearId: null,             desc: "嵐の空を舞う鋭い翼の魔物" },
+  { id: "m_s11", zoneId: "sea",      roleName: "深淵の剛殻獣",   shapeType: "golem",     color: "#1d4ed8", isBoss: false, petGearId: null,             desc: "水圧に耐える厚い甲殻を持つ魔物" },
+  { id: "m_s12", zoneId: "sea",      roleName: "深海の海魔",     shapeType: "boss",      color: "#60a5fa", isBoss: true,  petGearId: "pg_halo_boss",   desc: "【ダンジョン護衛】群青の海を揺るがす海魔" },
 
-  // 南・急流の川（12種）
-  { id: "m_r1",  zoneId: "river",    roleName: "急流のワニ",     shapeType: "crocodile", color: "#2dd4bf", isBoss: false, desc: "激流をものともせず突進する巨鰐" },
-  { id: "m_r2",  zoneId: "river",    roleName: "水辺の精霊",     shapeType: "spirit",    color: "#5eead4", isBoss: false, desc: "清流と急流の狭間に舞う水精霊" },
-  { id: "m_r3",  zoneId: "river",    roleName: "河童の護衛",     shapeType: "crocodile", color: "#14b8a6", isBoss: false, desc: "水辺の縄張りを守る敏捷な魔物" },
-  { id: "m_r4",  zoneId: "river",    roleName: "川霧の妖鳥",     shapeType: "bird",      color: "#99f6e4", isBoss: false, desc: "川面を滑るように飛ぶ水鳥型の魔物" },
-  { id: "m_r5",  zoneId: "river",    roleName: "渦潮のクラゲ",   shapeType: "jellyfish", color: "#0d9488", isBoss: false, desc: "水流の渦に乗って漂う水棲の魔物" },
-  { id: "m_r6",  zoneId: "river",    roleName: "渓流の岩ゴーレム",shapeType: "golem",    color: "#0f766e", isBoss: false, desc: "川底の巨石が動き出した重装の魔物" },
-  { id: "m_r7",  zoneId: "river",    roleName: "激流の牙獣",     shapeType: "wolf",      color: "#2dd4bf", isBoss: false, desc: "岸辺を素早く駆け抜ける水辺の獣" },
-  { id: "m_r8",  zoneId: "river",    roleName: "水鏡の精霊",     shapeType: "spirit",    color: "#2dd4bf", isBoss: false, desc: "水面に映る影から現れる精霊" },
-  { id: "m_r9",  zoneId: "river",    roleName: "大河の鱗鰐",     shapeType: "crocodile", color: "#115e59", isBoss: false, desc: "分厚い鱗に覆われた大型のワニ" },
-  { id: "m_r10", zoneId: "river",    roleName: "滝壺の飛竜",     shapeType: "dragon",    color: "#22d3ee", isBoss: false, desc: "滝の轟音とともに現れる幼き飛竜" },
-  { id: "m_r11", zoneId: "river",    roleName: "水門の守護石",   shapeType: "golem",     color: "#134e4a", isBoss: false, desc: "水門跡に鎮座する堅牢な石の魔物" },
-  { id: "m_r12", zoneId: "river",    roleName: "激流の龍神",     shapeType: "boss",      color: "#22d3ee", isBoss: true,  desc: "【エリアボス】急流の川を司る龍神" }
+  { id: "m_r1",  zoneId: "river",    roleName: "急流のワニ",     shapeType: "crocodile", color: "#2dd4bf", isBoss: false, petGearId: "pg_crest_croc",  desc: "激流をものともせず突進する巨鰐" },
+  { id: "m_r2",  zoneId: "river",    roleName: "水辺の精霊",     shapeType: "spirit",    color: "#5eead4", isBoss: false, petGearId: "pg_charm_fox",   desc: "清流と急流の狭間に舞う水精霊" },
+  { id: "m_r3",  zoneId: "river",    roleName: "河童の護衛",     shapeType: "crocodile", color: "#14b8a6", isBoss: false, petGearId: "pg_crest_croc",  desc: "水辺の縄張りを守る敏捷な魔物" },
+  { id: "m_r4",  zoneId: "river",    roleName: "川霧の妖鳥",     shapeType: "bird",      color: "#99f6e4", isBoss: false, petGearId: "pg_wing_bird",   desc: "川面を滑るように飛ぶ水鳥型の魔物" },
+  { id: "m_r5",  zoneId: "river",    roleName: "渦潮のクラゲ",   shapeType: "jellyfish", color: "#0d9488", isBoss: false, petGearId: "pg_orb_jelly",   desc: "水流の渦に乗って漂う水棲の魔物" },
+  { id: "m_r6",  zoneId: "river",    roleName: "渓流の岩ゴーレム",shapeType: "golem",    color: "#0f766e", isBoss: false, petGearId: "pg_saddle_bear", desc: "川底の巨石が動き出した重装の魔物" },
+  { id: "m_r7",  zoneId: "river",    roleName: "激流の牙獣",     shapeType: "wolf",      color: "#2dd4bf", isBoss: false, petGearId: "pg_collar_wolf", desc: "岸辺を素早く駆け抜ける水辺の獣" },
+  { id: "m_r8",  zoneId: "river",    roleName: "水鏡の精霊",     shapeType: "spirit",    color: "#2dd4bf", isBoss: false, petGearId: null,             desc: "水面に映る影から現れる精霊" },
+  { id: "m_r9",  zoneId: "river",    roleName: "大河の鱗鰐",     shapeType: "crocodile", color: "#115e59", isBoss: false, petGearId: null,             desc: "分厚い鱗に覆われた大型のワニ" },
+  { id: "m_r10", zoneId: "river",    roleName: "滝壺の飛竜",     shapeType: "dragon",    color: "#22d3ee", isBoss: false, petGearId: "pg_halo_boss",   desc: "滝の轟音とともに現れる幼き飛竜" },
+  { id: "m_r11", zoneId: "river",    roleName: "水門の守護石",   shapeType: "golem",     color: "#134e4a", isBoss: false, petGearId: null,             desc: "水門跡に鎮座する堅牢な石の魔物" },
+  { id: "m_r12", zoneId: "river",    roleName: "激流の龍神",     shapeType: "boss",      color: "#22d3ee", isBoss: true,  petGearId: "pg_halo_boss",   desc: "【ダンジョン護衛】急流の川を司る龍神" }
 ];
 
 const PET_CATALOG = [
-  { id: "fox",       name: "銀狐",         taxon: "哺乳類", color: "#e2e8f0", atkBonus: 6, defBonus: 3, critBonus: 4, luckBonus: 6, spdBonus: 14, desc: "機敏な銀狐。会心と幸運を底上げ" },
-  { id: "wolf",      name: "森林狼",       taxon: "哺乳類", color: "#94a3b8", atkBonus: 8, defBonus: 4, critBonus: 5, luckBonus: 2, spdBonus: 16, desc: "鋭い牙で追撃する俊敏な狼" },
-  { id: "bear",      name: "ヒグマ",       taxon: "哺乳類", color: "#92400e", atkBonus: 10,defBonus: 10,critBonus: 2, luckBonus: 1, spdBonus: 4,  desc: "圧倒的タフネスと重撃を持つ巨熊" },
-  { id: "cat",       name: "黒猫",         taxon: "哺乳類", color: "#475569", atkBonus: 5, defBonus: 3, critBonus: 7, luckBonus: 7, spdBonus: 15, desc: "軽やかに駆け抜ける幸運の黒猫" },
-  { id: "rabbit",    name: "野兎",         taxon: "哺乳類", color: "#f1f5f9", atkBonus: 3, defBonus: 2, critBonus: 4, luckBonus: 8, spdBonus: 22, desc: "跳躍力抜群で移動速度を大きく強化" },
-  { id: "stag",      name: "森鹿",         taxon: "哺乳類", color: "#b45309", atkBonus: 6, defBonus: 7, critBonus: 3, luckBonus: 6, spdBonus: 12, desc: "気高き角で守りも整える森の鹿" },
-  { id: "boar",      name: "大猪",         taxon: "哺乳類", color: "#78350f", atkBonus: 9, defBonus: 7, critBonus: 4, luckBonus: 2, spdBonus: 8,  desc: "突進力に優れるタフな猪" },
-  { id: "otter",     name: "カワウソ",     taxon: "哺乳類", color: "#a16207", atkBonus: 5, defBonus: 5, critBonus: 5, luckBonus: 6, spdBonus: 14, desc: "水辺でも陸でも器用に立ち回る" },
-  { id: "bat",       name: "夜コウモリ",   taxon: "哺乳類", color: "#6b21a8", atkBonus: 6, defBonus: 2, critBonus: 8, luckBonus: 5, spdBonus: 15, desc: "闇夜を舞う素早い翼の使い手" },
-  { id: "elephant",  name: "巨象",         taxon: "哺乳類", color: "#64748b", atkBonus: 12,defBonus: 14,critBonus: 1, luckBonus: 3, spdBonus: 0,  desc: "圧倒的な体格と防御力を誇る巨象" },
-  { id: "hedgehog",  name: "ハリネズミ",   taxon: "哺乳類", color: "#713f12", atkBonus: 5, defBonus: 8, critBonus: 5, luckBonus: 5, spdBonus: 10, desc: "針の守りと小回りが利くハリネズミ" },
-  { id: "owl",       name: "森フクロウ",   taxon: "鳥類",   color: "#cbd5e1", atkBonus: 7, defBonus: 3, critBonus: 8, luckBonus: 6, spdBonus: 12, desc: "静かな羽音で急所を見抜くフクロウ" },
-  { id: "falcon",    name: "ハヤブサ",     taxon: "鳥類",   color: "#0284c7", atkBonus: 9, defBonus: 3, critBonus: 9, luckBonus: 4, spdBonus: 20, desc: "急降下の一撃が鋭い猛禽" },
-  { id: "crow",      name: "カラス",       taxon: "鳥類",   color: "#334155", atkBonus: 6, defBonus: 3, critBonus: 6, luckBonus: 9, spdBonus: 14, desc: "光り物や戦利品を引き寄せる賢鳥" },
-  { id: "swan",      name: "白鳥",         taxon: "鳥類",   color: "#f8fafc", atkBonus: 6, defBonus: 8, critBonus: 4, luckBonus: 7, spdBonus: 10, desc: "優雅な舞で心身を落ち着かせる白鳥" },
-  { id: "penguin",   name: "ペンギン",     taxon: "鳥類",   color: "#38bdf8", atkBonus: 6, defBonus: 7, critBonus: 5, luckBonus: 5, spdBonus: 11, desc: "海辺でも元気いっぱいに泳ぎ駆ける" },
-  { id: "chameleon", name: "カメレオン",   taxon: "爬虫類", color: "#10b981", atkBonus: 6, defBonus: 5, critBonus: 7, luckBonus: 7, spdBonus: 10, desc: "気配を溶かし奇襲を得意とする" },
-  { id: "gecko",     name: "ヤモリ",       taxon: "爬虫類", color: "#34d399", atkBonus: 5, defBonus: 5, critBonus: 6, luckBonus: 8, spdBonus: 15, desc: "家守・守護の縁起を持つヤモリ" },
-  { id: "turtle",    name: "陸ガメ",       taxon: "爬虫類", color: "#15803d", atkBonus: 5, defBonus: 13,critBonus: 2, luckBonus: 5, spdBonus: 2,  desc: "堅牢な甲羅で被ダメを抑える陸ガメ" },
-  { id: "snake",     name: "翠蛇",         taxon: "爬虫類", color: "#22c55e", atkBonus: 8, defBonus: 3, critBonus: 9, luckBonus: 4, spdBonus: 16, desc: "素早い巻きつきと鋭い一撃の蛇" },
-  { id: "frog",      name: "雨蛙",         taxon: "両生類", color: "#4ade80", atkBonus: 5, defBonus: 5, critBonus: 6, luckBonus: 8, spdBonus: 16, desc: "跳躍と幸運を呼ぶ水辺の雨蛙" },
-  { id: "salamander",name: "サンショウウオ",taxon:"両生類", color: "#f97316", atkBonus: 7, defBonus: 7, critBonus: 5, luckBonus: 5, spdBonus: 8,  desc: "渓流の神秘を宿す両生類" },
-  { id: "koi",       name: "錦鯉",         taxon: "魚類",   color: "#fb7185", atkBonus: 5, defBonus: 5, critBonus: 5, luckBonus: 12,spdBonus: 10, desc: "幸運と財運を強く引き寄せる錦鯉" },
-  { id: "shark",     name: "蒼鮫",         taxon: "魚類",   color: "#0ea5e9", atkBonus: 11,defBonus: 6, critBonus: 7, luckBonus: 3, spdBonus: 14, desc: "荒海を制する獰猛な蒼鮫" },
-  { id: "manta",     name: "オニイトマキ", taxon: "魚類",   color: "#2dd4bf", atkBonus: 7, defBonus: 9, critBonus: 4, luckBonus: 7, spdBonus: 13, desc: "海中を滑空するように泳ぐ巨大なエイ" },
-  { id: "crab",      name: "岩蟹",         taxon: "甲殻類", color: "#ef4444", atkBonus: 8, defBonus: 11,critBonus: 4, luckBonus: 4, spdBonus: 5,  desc: "硬い甲殻とハサミで前衛を支える" },
-  { id: "octopus",   name: "深海ダコ",     taxon: "軟体類", color: "#c084fc", atkBonus: 7, defBonus: 6, critBonus: 7, luckBonus: 6, spdBonus: 11, desc: "変幻自在な動きで翻弄する軟体類" },
-  { id: "beetle",    name: "カブトムシ",   taxon: "昆虫類", color: "#78350f", atkBonus: 10,defBonus: 9, critBonus: 5, luckBonus: 5, spdBonus: 6,  desc: "力自慢の角を持つ森の王者" },
-  { id: "mantis",    name: "オオカマキリ", taxon: "昆虫類", color: "#84cc16", atkBonus: 10,defBonus: 3, critBonus: 11,luckBonus: 4, spdBonus: 15, desc: "鋭い鎌でクリティカルを連発する" },
-  { id: "butterfly", name: "瑠璃蝶",       taxon: "昆虫類", color: "#60a5fa", atkBonus: 5, defBonus: 4, critBonus: 7, luckBonus: 10,spdBonus: 16, desc: "美しい鱗粉を舞わせる幻想の蝶" },
-  { id: "firefly",   name: "蛍",           taxon: "昆虫類", color: "#bef264", atkBonus: 4, defBonus: 4, critBonus: 6, luckBonus: 9, spdBonus: 14, desc: "淡い光を灯し探索を照らす蛍" },
-  { id: "spider",    name: "銀糸グモ",     taxon: "節足動物", color: "#d1d5db", atkBonus: 7, defBonus: 5, critBonus: 8, luckBonus: 6, spdBonus: 12, desc: "繊細な糸で敵の動きを絡め取る" },
-  { id: "kitsune",   name: "九尾の銀狐",   taxon: "霊獣",   color: "#fef08a", atkBonus: 14,defBonus: 9, critBonus: 12,luckBonus: 15,spdBonus: 20, desc: "古の霊力を宿す最上位の霊獣" },
-  { id: "dragon",    name: "翠龍の子",     taxon: "幻獣",   color: "#22d3ee", atkBonus: 15,defBonus: 11,critBonus: 10,luckBonus: 10,spdBonus: 16, desc: "天と川を駆け巡る幼き幻獣" },
-  { id: "phoenix",   name: "蒼炎の鳳凰",   taxon: "幻獣",   color: "#fb923c", atkBonus: 13,defBonus: 8, critBonus: 12,luckBonus: 12,spdBonus: 18, desc: "灼熱の羽ばたきで敵を薙ぎ払う" },
-  { id: "unicorn",   name: "星角のユニコーン",taxon:"幻獣",  color: "#e9d5ff", atkBonus: 10,defBonus: 12,critBonus: 8, luckBonus: 14,spdBonus: 18, desc: "星光の角が浄化と幸運をもたらす" },
-  { id: "griffin",   name: "グリフォン",   taxon: "幻獣",   color: "#facc15", atkBonus: 12,defBonus: 9, critBonus: 9, luckBonus: 8, spdBonus: 19, desc: "鷲の翼と獅子の体躯を併せ持つ" },
-  { id: "kirin",     name: "麒麟",         taxon: "霊獣",   color: "#fde047", atkBonus: 13,defBonus: 12,critBonus: 10,luckBonus: 16,spdBonus: 17, desc: "聖なる歩みで万物を導く瑞獣" },
-  { id: "tanuki",    name: "化け狸",       taxon: "霊獣",   color: "#a8a29e", atkBonus: 7, defBonus: 7, critBonus: 6, luckBonus: 13,spdBonus: 11, desc: "変化といたずらで財を呼ぶ化け狸" },
-  { id: "kappa",     name: "川童",         taxon: "霊獣",   color: "#2dd4bf", atkBonus: 8, defBonus: 8, critBonus: 7, luckBonus: 9, spdBonus: 15, desc: "皿の水を力に変える川の精霊獣" },
-  { id: "peacock",   name: "孔雀",         taxon: "鳥類",   color: "#38bdf8", atkBonus: 6, defBonus: 6, critBonus: 6, luckBonus: 11,spdBonus: 11, desc: "華やかな羽根で魅了する美しい鳥" },
-  { id: "hedgehog2", name: "雪ウサギ",     taxon: "哺乳類", color: "#ffffff", atkBonus: 5, defBonus: 5, critBonus: 6, luckBonus: 9, spdBonus: 18, desc: "雪原のように白く軽やかな兎" },
-  { id: "turtle2",   name: "玄武の亀",     taxon: "霊獣",   color: "#34d399", atkBonus: 11,defBonus: 16,critBonus: 5, luckBonus: 9, spdBonus: 6,  desc: "四方守護の重厚なる霊亀" },
-  { id: "wolf2",     name: "星狼",         taxon: "霊獣",   color: "#818cf8", atkBonus: 12,defBonus: 7, critBonus: 11,luckBonus: 9, spdBonus: 21, desc: "星明かりを纏って疾駆する霊狼" }
+  { id: "fox",       name: "銀狐",         taxon: "哺乳類", traitLabel: "幸運の霊狐",   traitKey: "treasure_nose", color: "#e2e8f0", atkBonus: 6, defBonus: 3, critBonus: 4, luckBonus: 6, spdBonus: 14, desc: "会心と幸運を底上げし戦利品を引き寄せる" },
+  { id: "wolf",      name: "森林狼",       taxon: "哺乳類", traitLabel: "吸血の牙",     traitKey: "lifesteal",     color: "#94a3b8", atkBonus: 8, defBonus: 4, critBonus: 5, luckBonus: 2, spdBonus: 16, desc: "追撃時にHP吸収を促す俊敏な狼" },
+  { id: "bear",      name: "ヒグマ",       taxon: "哺乳類", traitLabel: "重装の盾",     traitKey: "taunt_guard",   color: "#92400e", atkBonus: 10,defBonus: 10,critBonus: 2, luckBonus: 1, spdBonus: 4,  desc: "高い防御力で前衛を支える巨熊" },
+  { id: "cat",       name: "黒猫",         taxon: "哺乳類", traitLabel: "会心猫",       traitKey: "crit_focus",    color: "#475569", atkBonus: 5, defBonus: 3, critBonus: 9, luckBonus: 7, spdBonus: 15, desc: "クリティカル率と幸運を鋭く高める" },
+  { id: "rabbit",    name: "野兎",         taxon: "哺乳類", traitLabel: "跳躍疾駆",     traitKey: "swift_step",    color: "#f1f5f9", atkBonus: 3, defBonus: 2, critBonus: 4, luckBonus: 8, spdBonus: 24, desc: "移動速度を大幅に引き上げる野兎" },
+  { id: "stag",      name: "森鹿",         taxon: "哺乳類", traitLabel: "森の癒し",     traitKey: "aura_heal",     color: "#b45309", atkBonus: 6, defBonus: 7, critBonus: 3, luckBonus: 6, spdBonus: 12, desc: "穏やかな気配でHP維持を助ける" },
+  { id: "boar",      name: "大猪",         taxon: "哺乳類", traitLabel: "突進破砕",     traitKey: "heavy_ram",     color: "#78350f", atkBonus: 11,defBonus: 7, critBonus: 4, luckBonus: 2, spdBonus: 8,  desc: "力強い突進追撃を繰り出す大猪" },
+  { id: "otter",     name: "カワウソ",     taxon: "哺乳類", traitLabel: "水辺の遊泳",   traitKey: "swift_step",    color: "#a16207", atkBonus: 5, defBonus: 5, critBonus: 5, luckBonus: 6, spdBonus: 14, desc: "水辺でも軽快に立ち回るカワウソ" },
+  { id: "bat",       name: "夜コウモリ",   taxon: "哺乳類", traitLabel: "吸血翼",       traitKey: "lifesteal",     color: "#6b21a8", atkBonus: 6, defBonus: 2, critBonus: 8, luckBonus: 5, spdBonus: 15, desc: "闇夜を舞い素早い会心追撃を放つ" },
+  { id: "elephant",  name: "巨象",         taxon: "哺乳類", traitLabel: "鉄壁の巨体",   traitKey: "taunt_guard",   color: "#64748b", atkBonus: 12,defBonus: 14,critBonus: 1, luckBonus: 3, spdBonus: 0,  desc: "圧倒的な耐久力で防御を固める巨象" },
+  { id: "hedgehog",  name: "ハリネズミ",   taxon: "哺乳類", traitLabel: "針鎧の守り",   traitKey: "taunt_guard",   color: "#713f12", atkBonus: 5, defBonus: 8, critBonus: 5, luckBonus: 5, spdBonus: 10, desc: "針の守りと小回りを兼ね備える" },
+  { id: "owl",       name: "森フクロウ",   taxon: "鳥類",   traitLabel: "急所看破",     traitKey: "crit_focus",    color: "#cbd5e1", atkBonus: 7, defBonus: 3, critBonus: 10,luckBonus: 6, spdBonus: 12, desc: "静かな羽音で急所を見抜くフクロウ" },
+  { id: "falcon",    name: "ハヤブサ",     taxon: "鳥類",   traitLabel: "急降下斬",     traitKey: "swift_step",    color: "#0284c7", atkBonus: 9, defBonus: 3, critBonus: 9, luckBonus: 4, spdBonus: 20, desc: "鋭い速度と会心で獲物を仕留める" },
+  { id: "crow",      name: "カラス",       taxon: "鳥類",   traitLabel: "宝集め",       traitKey: "treasure_nose", color: "#334155", atkBonus: 6, defBonus: 3, critBonus: 6, luckBonus: 11,spdBonus: 14, desc: "光り物と戦利品を引き寄せる賢鳥" },
+  { id: "swan",      name: "白鳥",         taxon: "鳥類",   traitLabel: "純白の癒やし", traitKey: "aura_heal",     color: "#f8fafc", atkBonus: 6, defBonus: 8, critBonus: 4, luckBonus: 7, spdBonus: 10, desc: "優雅な舞で戦況を整える白鳥" },
+  { id: "penguin",   name: "ペンギン",     taxon: "鳥類",   traitLabel: "氷海滑走",     traitKey: "swift_step",    color: "#38bdf8", atkBonus: 6, defBonus: 7, critBonus: 5, luckBonus: 5, spdBonus: 11, desc: "海辺でも元気いっぱいに駆け回る" },
+  { id: "chameleon", name: "カメレオン",   taxon: "爬虫類", traitLabel: "擬態奇襲",     traitKey: "crit_focus",    color: "#10b981", atkBonus: 6, defBonus: 5, critBonus: 8, luckBonus: 7, spdBonus: 10, desc: "気配を溶かし奇襲会心を狙う" },
+  { id: "gecko",     name: "ヤモリ",       taxon: "爬虫類", traitLabel: "家守の加護",   traitKey: "treasure_nose", color: "#34d399", atkBonus: 5, defBonus: 5, critBonus: 6, luckBonus: 9, spdBonus: 15, desc: "守護と幸運の縁起を持つヤモリ" },
+  { id: "turtle",    name: "陸ガメ",       taxon: "爬虫類", traitLabel: "甲羅要塞",     traitKey: "taunt_guard",   color: "#15803d", atkBonus: 5, defBonus: 13,critBonus: 2, luckBonus: 5, spdBonus: 2,  desc: "堅牢な甲羅で被ダメを抑える陸ガメ" },
+  { id: "snake",     name: "翠蛇",         taxon: "爬虫類", traitLabel: "毒牙の連撃",   traitKey: "venom_fang",    color: "#22c55e", atkBonus: 8, defBonus: 3, critBonus: 9, luckBonus: 4, spdBonus: 16, desc: "素早い巻きつきと毒牙追撃を放つ蛇" },
+  { id: "frog",      name: "雨蛙",         taxon: "両生類", traitLabel: "雨乞い跳躍",   traitKey: "swift_step",    color: "#4ade80", atkBonus: 5, defBonus: 5, critBonus: 6, luckBonus: 8, spdBonus: 16, desc: "跳躍力と幸運を呼ぶ水辺の雨蛙" },
+  { id: "salamander",name: "サンショウウオ",taxon:"両生類", traitLabel: "渓流再生",     traitKey: "aura_heal",     color: "#f97316", atkBonus: 7, defBonus: 7, critBonus: 5, luckBonus: 5, spdBonus: 8,  desc: "渓流の神秘で粘り強く戦う" },
+  { id: "koi",       name: "錦鯉",         taxon: "魚類",   traitLabel: "財運招来",     traitKey: "treasure_nose", color: "#fb7185", atkBonus: 5, defBonus: 5, critBonus: 5, luckBonus: 14,spdBonus: 10, desc: "幸運と財運を強く引き寄せる錦鯉" },
+  { id: "shark",     name: "蒼鮫",         taxon: "魚類",   traitLabel: "荒海捕食",     traitKey: "lifesteal",     color: "#0ea5e9", atkBonus: 11,defBonus: 6, critBonus: 7, luckBonus: 3, spdBonus: 14, desc: "荒海を制する獰猛な蒼鮫" },
+  { id: "manta",     name: "オニイトマキ", taxon: "魚類",   traitLabel: "深海滑空",     traitKey: "taunt_guard",   color: "#2dd4bf", atkBonus: 7, defBonus: 9, critBonus: 4, luckBonus: 7, spdBonus: 13, desc: "海中を滑空するように泳ぐ巨大なエイ" },
+  { id: "crab",      name: "岩蟹",         taxon: "甲殻類", traitLabel: "硬殻ハサミ",   traitKey: "taunt_guard",   color: "#ef4444", atkBonus: 8, defBonus: 11,critBonus: 4, luckBonus: 4, spdBonus: 5,  desc: "硬い甲殻とハサミで前衛を支える" },
+  { id: "octopus",   name: "深海ダコ",     taxon: "軟体類", traitLabel: "変幻触手",     traitKey: "chain_shock",   color: "#c084fc", atkBonus: 7, defBonus: 6, critBonus: 7, luckBonus: 6, spdBonus: 11, desc: "変幻自在な動きで連続追撃する" },
+  { id: "beetle",    name: "カブトムシ",   taxon: "昆虫類", traitLabel: "大角投げ",     traitKey: "heavy_ram",     color: "#78350f", atkBonus: 10,defBonus: 9, critBonus: 5, luckBonus: 5, spdBonus: 6,  desc: "力自慢の角を持つ森の王者" },
+  { id: "mantis",    name: "オオカマキリ", taxon: "昆虫類", traitLabel: "必殺鎌",       traitKey: "crit_focus",    color: "#84cc16", atkBonus: 10,defBonus: 3, critBonus: 12,luckBonus: 4, spdBonus: 15, desc: "鋭い鎌でクリティカルを連発する" },
+  { id: "butterfly", name: "瑠璃蝶",       taxon: "昆虫類", traitLabel: "星鱗粉",       traitKey: "treasure_nose", color: "#60a5fa", atkBonus: 5, defBonus: 4, critBonus: 7, luckBonus: 11,spdBonus: 16, desc: "美しい鱗粉を舞わせる幻想の蝶" },
+  { id: "firefly",   name: "蛍",           taxon: "昆虫類", traitLabel: "宵闇の灯火",   traitKey: "aura_heal",     color: "#bef264", atkBonus: 4, defBonus: 4, critBonus: 6, luckBonus: 9, spdBonus: 14, desc: "淡い光を灯し探索を照らす蛍" },
+  { id: "spider",    name: "銀糸グモ",     taxon: "節足動物", traitLabel: "銀糸捕縛",     traitKey: "venom_fang",    color: "#d1d5db", atkBonus: 7, defBonus: 5, critBonus: 8, luckBonus: 6, spdBonus: 12, desc: "繊細な糸と牙で敵を絡め取る" },
+  { id: "kitsune",   name: "九尾の銀狐",   taxon: "霊獣",   traitLabel: "九尾神通",     traitKey: "treasure_nose", color: "#fef08a", atkBonus: 14,defBonus: 9, critBonus: 12,luckBonus: 16,spdBonus: 20, desc: "古の霊力を宿す最上位の霊獣" },
+  { id: "dragon",    name: "翠龍の子",     taxon: "幻獣",   traitLabel: "飛龍雷鳴",     traitKey: "chain_shock",   color: "#22d3ee", atkBonus: 15,defBonus: 11,critBonus: 10,luckBonus: 10,spdBonus: 16, desc: "天と川を駆け巡る幼き幻獣" },
+  { id: "phoenix",   name: "蒼炎の鳳凰",   taxon: "幻獣",   traitLabel: "不死の炎",     traitKey: "lifesteal",     color: "#fb923c", atkBonus: 13,defBonus: 8, critBonus: 12,luckBonus: 12,spdBonus: 18, desc: "灼熱の羽ばたきと吸収力で戦う" },
+  { id: "unicorn",   name: "星角のユニコーン",taxon:"幻獣",  traitLabel: "星光浄化",     traitKey: "aura_heal",     color: "#e9d5ff", atkBonus: 10,defBonus: 12,critBonus: 8, luckBonus: 14,spdBonus: 18, desc: "星光の角が治癒と幸運をもたらす" },
+  { id: "griffin",   name: "グリフォン",   taxon: "幻獣",   traitLabel: "王者の翼",     traitKey: "swift_step",    color: "#facc15", atkBonus: 12,defBonus: 9, critBonus: 9, luckBonus: 8, spdBonus: 19, desc: "鷲の翼と獅子の体躯を併せ持つ" },
+  { id: "kirin",     name: "麒麟",         taxon: "霊獣",   traitLabel: "瑞獣の恩恵",   traitKey: "aura_heal",     color: "#fde047", atkBonus: 13,defBonus: 12,critBonus: 10,luckBonus: 16,spdBonus: 17, desc: "聖なる歩みで万物を導く瑞獣" },
+  { id: "tanuki",    name: "化け狸",       taxon: "霊獣",   traitLabel: "変化千金",     traitKey: "treasure_nose", color: "#a8a29e", atkBonus: 7, defBonus: 7, critBonus: 6, luckBonus: 14,spdBonus: 11, desc: "変化といたずらで財を呼ぶ化け狸" },
+  { id: "kappa",     name: "川童",         taxon: "霊獣",   traitLabel: "水霊の皿",     traitKey: "venom_fang",    color: "#2dd4bf", atkBonus: 8, defBonus: 8, critBonus: 7, luckBonus: 9, spdBonus: 15, desc: "皿の水を力に変える川の精霊獣" },
+  { id: "peacock",   name: "孔雀",         taxon: "鳥類",   traitLabel: "孔雀の羽衣",   traitKey: "treasure_nose", color: "#38bdf8", atkBonus: 6, defBonus: 6, critBonus: 6, luckBonus: 11,spdBonus: 11, desc: "華やかな羽根で魅了する美しい鳥" },
+  { id: "hedgehog2", name: "雪ウサギ",     taxon: "哺乳類", traitLabel: "雪原疾走",     traitKey: "swift_step",    color: "#ffffff", atkBonus: 5, defBonus: 5, critBonus: 6, luckBonus: 9, spdBonus: 18, desc: "雪原のように白く軽やかな兎" },
+  { id: "turtle2",   name: "玄武の亀",     taxon: "霊獣",   traitLabel: "玄武の結界",   traitKey: "taunt_guard",   color: "#34d399", atkBonus: 11,defBonus: 16,critBonus: 5, luckBonus: 9, spdBonus: 6,  desc: "四方守護の重厚なる霊亀" },
+  { id: "wolf2",     name: "星狼",         taxon: "霊獣",   traitLabel: "星光牙",       traitKey: "chain_shock",   color: "#818cf8", atkBonus: 12,defBonus: 7, critBonus: 11,luckBonus: 9, spdBonus: 21, desc: "星明かりを纏って疾駆する霊狼" }
 ];
 
 const ZONES = [
   { id: "camp",     name: "銀狐の拠点", bg: "#172226", accent: "#4ade80", lvMin: 1, lvMax: 1 },
-  { id: "forest",   name: "東・翠嵐の森", bg: "#152219", accent: "#34d399", lvMin: 1, lvMax: 7 },
-  { id: "mountain", name: "北・黒曜の山", bg: "#201c28", accent: "#c084fc", lvMin: 3, lvMax: 11 },
-  { id: "sea",      name: "西・群青の海", bg: "#131e2c", accent: "#38bdf8", lvMin: 5, lvMax: 14 },
-  { id: "river",    name: "南・急流の川", bg: "#142426", accent: "#2dd4bf", lvMin: 7, lvMax: 18 }
+  { id: "forest",   name: "東・翠嵐の大森林", bg: "#152219", accent: "#34d399", lvMin: 1, lvMax: 8 },
+  { id: "mountain", name: "北・黒曜の霊峰群", bg: "#201c28", accent: "#c084fc", lvMin: 3, lvMax: 12 },
+  { id: "sea",      name: "西・群青の外洋", bg: "#131e2c", accent: "#38bdf8", lvMin: 5, lvMax: 15 },
+  { id: "river",    name: "南・急流の大河域", bg: "#142426", accent: "#2dd4bf", lvMin: 7, lvMax: 20 }
 ];
 
 const LANDMARKS = [
-  { x: CAMP.x + 2550, y: CAMP.y,        label: "【東】古樹の祭壇", color: "#34d399", kind: "ruin" },
-  { x: CAMP.x,        y: CAMP.y - 2340, label: "【北】雲上の烽火台", color: "#c084fc", kind: "ruin" },
-  { x: CAMP.x - 2640, y: CAMP.y,        label: "【西】沈没船の灯台", color: "#38bdf8", kind: "ruin" },
-  { x: CAMP.x,        y: CAMP.y + 2340, label: "【南】激流の水門跡", color: "#2dd4bf", kind: "ruin" }
+  { x: CAMP.x + 4800, y: CAMP.y - 1200, label: "【東】古樹の祭壇", color: "#34d399", kind: "ruin" },
+  { x: CAMP.x + 2200, y: CAMP.y - 4600, label: "【北】雲上の烽火台", color: "#c084fc", kind: "ruin" },
+  { x: CAMP.x - 5100, y: CAMP.y + 900,  label: "【西】沈没船の灯台", color: "#38bdf8", kind: "ruin" },
+  { x: CAMP.x - 1900, y: CAMP.y + 4500, label: "【南】激流の水門跡", color: "#2dd4bf", kind: "ruin" },
+  { x: CAMP.x + 6200, y: CAMP.y + 3800, label: "【南東】霧の忘却遺構", color: "#a7f3d0", kind: "ruin" },
+  { x: CAMP.x - 6300, y: CAMP.y - 4100, label: "【北西】星霜の観測所", color: "#e9d5ff", kind: "ruin" },
+  { x: CAMP.x + 2600, y: CAMP.y + 1800, label: "【融合】ネオン魔導市場", color: "#f472b6", kind: "ruin" },
+  { x: CAMP.x - 2800, y: CAMP.y - 2100, label: "【融合】電脳×古代神殿", color: "#38bdf8", kind: "ruin" }
 ];
 
 const STORY_CHAPTERS = [
   {
     ch: 1,
-    title: "第1章：四方へ開く古の羅針",
-    shortDesc: "3倍に広がった大地から東・北・西・南へ進み、魔物を3体討伐しよう。",
-    detail: "中央拠点の羅針盤が四方の異変を指し示している。3体討伐＆拠点から380m到達でクリア報酬を獲得！",
+    title: "第1章：広大な大地と古の羅針",
+    shortDesc: "オープンワールドを探索し、魔物を3体討伐しよう。",
+    detail: "拠点の周囲には広大な森・山・海・川が広がる。3体討伐＆拠点から450m到達でクリア報酬を獲得！",
     targetKills: 3,
-    targetDist: 380,
+    targetDist: 450,
     rewardGold: 120,
     rewardSp: 1,
     rewardSlot: "head"
   },
   {
     ch: 2,
-    title: "第2章：東西南北の遺構巡り",
-    shortDesc: "拠点から1100m以上離れた外周へ進み、魔物を計8体討伐しよう。",
-    detail: "四方それぞれの地に古の遺構と手強い魔物が潜む。クリア報酬でゴールド・SP・胴装備を獲得しよう。",
+    title: "第2章：未踏の遠征路",
+    shortDesc: "拠点から1600m以上離れた外周へ進み、魔物を計8体討伐しよう。",
+    detail: "広大なフィールドの奥地には新たな魔物と遺構が待つ。クリア報酬でゴールド・SP・胴装備を獲得しよう。",
     targetKills: 8,
-    targetDist: 1100,
+    targetDist: 1600,
     rewardGold: 260,
     rewardSp: 1,
     rewardSlot: "chest"
@@ -769,10 +1026,10 @@ const STORY_CHAPTERS = [
   {
     ch: 3,
     title: "第3章：四方の覇者と魔法の鏡",
-    shortDesc: "拠点から1900m超の深部へ到達し、魔物を計16体討伐しよう。",
-    detail: "海・山・森・川の最奥には強大な魔物と稀少な【銘】が待つ。クリア報酬でオーラ装備とSPを獲得しよう。",
+    shortDesc: "拠点から3200m超の深部へ到達し、魔物を計16体討伐しよう。",
+    detail: "最奥の領域で強敵を討伐し、紙人形装備の更新やペット装備収集を進めよう。",
     targetKills: 16,
-    targetDist: 1900,
+    targetDist: 3200,
     rewardGold: 520,
     rewardSp: 2,
     rewardSlot: "aura"
@@ -780,10 +1037,10 @@ const STORY_CHAPTERS = [
   {
     ch: 4,
     title: "終章：終わりのない遠征の書",
-    shortDesc: "自由探索フェーズ：10部位装備・4軸スキル・48種図鑑を極めよ。",
-    detail: "全ストーリー章を達成済み。自由探索でさらなる上位装備の更新や48種モンスター図鑑コンプを楽しもう。",
+    shortDesc: "自由探索フェーズ：オープンワールドを巡り装備・図鑑・ペットを極めよ。",
+    detail: "全ストーリー章を達成済み。広大な世界を自由に駆け巡ろう。",
     targetKills: 999,
-    targetDist: 9999,
+    targetDist: 99999,
     rewardGold: 0,
     rewardSp: 0,
     rewardSlot: null
@@ -955,11 +1212,159 @@ const WEAPON_TYPES = [
   { key: "chakram",    name: "チャクラム", rangeType: "ranged", rangeLabel: "遠距離・跳弾輪", motion: "spin_throw",   motionLabel: "跳弾輪刃投擲",     reach: 300, arc: 0.80, cd: 0.24, lunge: 10, recoil: 6,  proj: true,  projSpeed: 490, skillName: "跳弾輪刃",     skillCd: 3.2 }
 ];
 
+// 現実世界＋ファンタジー世界を網羅した全96職業データ
+const JOB_CATALOG = [
+  // --- ファンタジー・異世界職 (28種) ---
+  { id: "j_f_adventurer", name: "冒険者", category: "ファンタジー職", atk: 4, def: 3, crit: 4, luck: 6, spd: 12, hp: 15, desc: "あらゆる依頼と未踏地を渡り歩く万能の旅人" },
+  { id: "j_f_swordsman",  name: "剣士", category: "ファンタジー職", atk: 9, def: 6, crit: 6, luck: 2, spd: 10, hp: 20, desc: "剣技と踏み込みで前線を切り開く王道剣士" },
+  { id: "j_f_mage",       name: "魔導士", category: "ファンタジー職", atk: 12, def: 2, crit: 10, luck: 5, spd: 8, hp: 5, desc: "属性魔力と詠唱で広範囲を制圧する魔導の使い手" },
+  { id: "j_f_paladin",    name: "聖騎士", category: "ファンタジー職", atk: 7, def: 13, crit: 3, luck: 5, spd: 4, hp: 40, desc: "聖なる加護と重装甲で仲間と自身を守る守護騎士" },
+  { id: "j_f_assassin",   name: "暗殺者", category: "ファンタジー職", atk: 10, def: 2, crit: 16, luck: 7, spd: 22, hp: 0, desc: "影に紛れ高速移動と急所会心を狙う隠密職" },
+  { id: "j_f_bard",       name: "吟遊詩人", category: "ファンタジー職", atk: 5, def: 4, crit: 7, luck: 12, spd: 14, hp: 12, desc: "音律と旅の知識で幸運と機動力をもたらす詩人" },
+  { id: "j_f_alchemist",  name: "錬金術師", category: "ファンタジー職", atk: 8, def: 5, crit: 8, luck: 13, spd: 9, hp: 15, desc: "物質変換と調合の秘術を操る錬金術の探求者" },
+  { id: "j_f_summoner",   name: "召喚士", category: "ファンタジー職", atk: 9, def: 5, crit: 7, luck: 9, spd: 10, hp: 15, desc: "異界の存在や精霊を呼び出し共に戦う召喚職" },
+  { id: "j_f_dragon_kn",  name: "竜騎士", category: "ファンタジー職", atk: 11, def: 8, crit: 8, luck: 4, spd: 15, hp: 25, desc: "竜の躍動と跳躍撃を極めた高空の騎士" },
+  { id: "j_f_onmyoji",    name: "陰陽師", category: "ファンタジー職", atk: 10, def: 5, crit: 9, luck: 10, spd: 11, hp: 10, desc: "式神と五行の理で呪術・結界を操る術師" },
+  { id: "j_f_necromancer",name: "死霊術師", category: "ファンタジー職", atk: 11, def: 4, crit: 9, luck: 6, spd: 9, hp: 12, desc: "冥界の霊力と呪詛を扱う禁断の術者" },
+  { id: "j_f_spiritist",  name: "精霊使い", category: "ファンタジー職", atk: 8, def: 6, crit: 8, luck: 11, spd: 14, hp: 15, desc: "森・山・海・川の精霊と共鳴する自然術師" },
+  { id: "j_f_chronomancer",name:"時空魔導士", category: "ファンタジー職", atk: 10, def: 5, crit: 11, luck: 8, spd: 18, hp: 10, desc: "時と空間の歪みを操る星界の魔導士" },
+  { id: "j_f_monk",       name: "武闘家", category: "ファンタジー職", atk: 10, def: 6, crit: 11, luck: 5, spd: 20, hp: 22, desc: "拳脚と気功で接近戦を制する格闘の達人" },
+  { id: "j_f_ranger",     name: "狩人", category: "ファンタジー職", atk: 9, def: 5, crit: 11, luck: 9, spd: 16, hp: 12, desc: "地形把握と狙撃・罠に長けた荒野のハンター" },
+  { id: "j_f_priest",     name: "僧侶・神官", category: "ファンタジー職", atk: 6, def: 9, crit: 5, luck: 10, spd: 9, hp: 30, desc: "祈りと治癒の力で戦線を維持する聖職者" },
+  { id: "j_f_machinist",  name: "機巧士", category: "ファンタジー職", atk: 9, def: 7, crit: 8, luck: 8, spd: 11, hp: 18, desc: "魔導歯車と自動機構を組み上げる技術者" },
+  { id: "j_f_witch",      name: "魔女", category: "ファンタジー職", atk: 11, def: 4, crit: 10, luck: 9, spd: 12, hp: 10, desc: "秘薬と星辰魔法を扱う自由奔放な魔女" },
+  { id: "j_f_fox_sage",   name: "銀狐仙人", category: "ファンタジー職", atk: 10, def: 7, crit: 10, luck: 15, spd: 17, hp: 20, desc: "霊狐の智慧と神通力を極めた仙境の賢者" },
+  { id: "j_f_berserker",  name: "狂戦士", category: "ファンタジー職", atk: 15, def: 2, crit: 12, luck: 3, spd: 14, hp: 25, desc: "限界を超えた破壊力で敵を粉砕する猛者" },
+  { id: "j_f_samurai",    name: "侍", category: "ファンタジー職", atk: 11, def: 7, crit: 13, luck: 5, spd: 14, hp: 18, desc: "一刀必殺の居合と武士の気迫を持つ剣豪" },
+  { id: "j_f_ninja",      name: "忍者", category: "ファンタジー職", atk: 9, def: 4, crit: 13, luck: 9, spd: 24, hp: 10, desc: "忍術と体術で電光石火の立ち回りを見せる" },
+  { id: "j_f_druid",      name: "ドルイド", category: "ファンタジー職", atk: 8, def: 8, crit: 6, luck: 11, spd: 12, hp: 24, desc: "大地の息吹と獣の力を宿す森の賢者" },
+  { id: "j_f_astrologer", name: "星詠み占星術師", category: "ファンタジー職", atk: 9, def: 5, crit: 9, luck: 16, spd: 11, hp: 12, desc: "星々の配置から運命と幸運を読み解く占星師" },
+  { id: "j_f_spellblade", name: "魔法剣士", category: "ファンタジー職", atk: 11, def: 6, crit: 9, luck: 6, spd: 13, hp: 16, desc: "魔力を纏った刃で近接と魔導を両立する剣士" },
+  { id: "j_f_tamer",      name: "魔物使い・テイマー", category: "ファンタジー職", atk: 7, def: 7, crit: 7, luck: 13, spd: 14, hp: 18, desc: "生き物や魔物と心を通わせる調教師" },
+  { id: "j_f_valkyrie",   name: "戦乙女・ヴァルキリー", category: "ファンタジー職", atk: 11, def: 9, crit: 10, luck: 8, spd: 16, hp: 24, desc: "天界の槍と翼を思わせる華麗なる戦乙女" },
+  { id: "j_f_demon_lord", name: "魔王・異界覇王", category: "ファンタジー職", atk: 14, def: 9, crit: 12, luck: 9, spd: 13, hp: 30, desc: "圧倒的な魔威で群れを従える異界の覇者" },
+
+  // --- 現実・IT/テック/クリエイティブ職 (20種) ---
+  { id: "j_t_infra_eng",  name: "インフラエンジニア", category: "現実・テック職", atk: 8, def: 12, crit: 7, luck: 8, spd: 11, hp: 22, desc: "ストレージ・網・基盤を安定稼働させる守護の設計士" },
+  { id: "j_t_sys_eng",    name: "システムエンジニア", category: "現実・テック職", atk: 9, def: 9, crit: 8, luck: 8, spd: 12, hp: 18, desc: "要件整理から構築まで全体を繋ぐシステム設計者" },
+  { id: "j_t_programmer", name: "プログラマー", category: "現実・テック職", atk: 10, def: 6, crit: 10, luck: 7, spd: 14, hp: 12, desc: "ロジックとコードで世界を動かす実装の匠" },
+  { id: "j_t_security",   name: "セキュリティエンジニア", category: "現実・テック職", atk: 9, def: 11, crit: 9, luck: 9, spd: 13, hp: 20, desc: "脅威を検知し鉄壁の防衛線を築く守護者" },
+  { id: "j_t_data_sci",   name: "データサイエンティスト", category: "現実・テック職", atk: 8, def: 7, crit: 10, luck: 12, spd: 11, hp: 14, desc: "数値と予測モデルから最適解を導く分析官" },
+  { id: "j_t_ai_eng",     name: "AIエンジニア", category: "現実・テック職", atk: 11, def: 6, crit: 10, luck: 10, spd: 13, hp: 14, desc: "知能モデルと自動化パイプラインを創り出す開拓者" },
+  { id: "j_t_game_dev",   name: "ゲームクリエイター", category: "現実・テック職", atk: 9, def: 6, crit: 11, luck: 12, spd: 14, hp: 15, desc: "ルール・手触り・世界観を設計する遊びの創造主" },
+  { id: "j_t_web_design", name: "Webデザイナー", category: "現実・テック職", atk: 6, def: 6, crit: 8, luck: 11, spd: 14, hp: 12, desc: "画面構成と色彩で直感的な使いやすさを生む" },
+  { id: "j_t_novelist",   name: "小説家・作家", category: "現実・表現/職人", atk: 8, def: 5, crit: 9, luck: 13, spd: 9, hp: 14, desc: "言葉と物語で現実と幻想を紡ぎ出す創作者" },
+  { id: "j_t_illustrator",name: "イラストレーター", category: "現実・表現/職人", atk: 7, def: 5, crit: 10, luck: 12, spd: 12, hp: 12, desc: "線と色彩でキャラクターや風景を描き出す絵師" },
+  { id: "j_t_animator",   name: "アニメーター", category: "現実・表現/職人", atk: 7, def: 5, crit: 9, luck: 10, spd: 16, hp: 12, desc: "連続する動きと躍動感を生み出すモーションの達人" },
+  { id: "j_t_sound_cr",   name: "サウンドクリエイター", category: "現実・表現/職人", atk: 7, def: 6, crit: 8, luck: 11, spd: 13, hp: 12, desc: "音色とリズムで場の空気を操る音響の使い手" },
+  { id: "j_t_youtuber",   name: "動画クリエイター・配信者", category: "現実・表現/職人", atk: 7, def: 5, crit: 9, luck: 14, spd: 15, hp: 12, desc: "トークと企画力で多くの注目を集める発信者" },
+  { id: "j_t_pro_gamer",  name: "プロゲーマー", category: "現実・表現/職人", atk: 10, def: 4, crit: 15, luck: 9, spd: 22, hp: 10, desc: "反射神経と最適ムーブを極めた競技プレイヤー" },
+  { id: "j_t_photographer", name: "カメラマン・写真家", category: "現実・表現/職人", atk: 7, def: 6, crit: 11, luck: 12, spd: 12, hp: 12, desc: "決定的瞬間を切り取り構図を見極める眼を持つ" },
+  { id: "j_t_editor",     name: "編集者・ディレクター", category: "現実・表現/職人", atk: 7, def: 8, crit: 7, luck: 12, spd: 11, hp: 16, desc: "企画をまとめ磨き上げる進行の司令塔" },
+  { id: "j_t_architect",  name: "建築家", category: "現実・社会/専門職", atk: 7, def: 11, crit: 6, luck: 9, spd: 9, hp: 22, desc: "構造と空間美を設計する都市と拠点の造り手" },
+  { id: "j_t_planner",    name: "プランナー・企画職", category: "現実・テック職", atk: 7, def: 7, crit: 8, luck: 13, spd: 12, hp: 14, desc: "新しい仕組みや体験をゼロから立案する構想家" },
+  { id: "j_t_qa_eng",     name: "品質保証・テスター", category: "現実・テック職", atk: 7, def: 9, crit: 10, luck: 11, spd: 11, hp: 18, desc: "わずかな不具合や穴も見逃さない検証の目" },
+  { id: "j_t_consultant", name: "コンサルタント", category: "現実・社会/専門職", atk: 8, def: 8, crit: 8, luck: 11, spd: 12, hp: 15, desc: "課題の本質を見抜き戦略を立てる参謀職" },
+
+  // --- 現実・医療/科学/専門/ビジネス職 (24種) ---
+  { id: "j_m_doctor",     name: "医師", category: "現実・社会/専門職", atk: 7, def: 9, crit: 8, luck: 10, spd: 10, hp: 28, desc: "高度な診断と処置で命と活力を支える医療職" },
+  { id: "j_m_nurse",      name: "看護師", category: "現実・社会/専門職", atk: 6, def: 9, crit: 6, luck: 10, spd: 14, hp: 26, desc: "現場の機動力と気配りでケアを担う専門職" },
+  { id: "j_m_pharmacist", name: "薬剤師", category: "現実・社会/専門職", atk: 8, def: 7, crit: 8, luck: 12, spd: 10, hp: 18, desc: "調合と薬理の知識を持つ現代のポーション師" },
+  { id: "j_m_scientist",  name: "科学者・研究者", category: "現実・社会/専門職", atk: 10, def: 6, crit: 9, luck: 12, spd: 9, hp: 14, desc: "仮説と実験で未知の法則を解き明かす探究者" },
+  { id: "j_m_chemist",    name: "化学者", category: "現実・社会/専門職", atk: 9, def: 6, crit: 8, luck: 11, spd: 10, hp: 14, desc: "反応と元素の性質を操る現実の錬金術師" },
+  { id: "j_m_lawyer",     name: "弁護士", category: "現実・社会/専門職", atk: 8, def: 8, crit: 9, luck: 9, spd: 10, hp: 16, desc: "論理と交渉力で権利と秩序を守る弁護人" },
+  { id: "j_m_accountant", name: "公認会計士・税理士", category: "現実・社会/専門職", atk: 7, def: 8, crit: 7, luck: 14, spd: 10, hp: 15, desc: "数字と資金の流れを正確に読み解く財務の専門家" },
+  { id: "j_m_investor",   name: "投資家・トレーダー", category: "現実・社会/専門職", atk: 8, def: 6, crit: 10, luck: 16, spd: 11, hp: 14, desc: "市場の波と確率を見極め資産を築く勝負師" },
+  { id: "j_m_entrepreneur",name:"起業家・経営者", category: "現実・社会/専門職", atk: 9, def: 8, crit: 9, luck: 14, spd: 13, hp: 18, desc: "決断力と行動力で新たな事業を切り拓く開拓者" },
+  { id: "j_m_teacher",    name: "教師・講師", category: "現実・社会/専門職", atk: 7, def: 8, crit: 7, luck: 10, spd: 10, hp: 18, desc: "知識と育成力で成長を導く導き手" },
+  { id: "j_m_pilot",      name: "パイロット", category: "現実・社会/専門職", atk: 9, def: 8, crit: 10, luck: 9, spd: 18, hp: 16, desc: "空を駆ける操縦技術と判断力を持つ空の達人" },
+  { id: "j_m_driver",     name: "運転士・ドライバー", category: "現実・社会/専門職", atk: 8, def: 8, crit: 9, luck: 8, spd: 17, hp: 16, desc: "ルート把握と正確なハンドル捌きを見せる操縦者" },
+  { id: "j_m_firefighter",name: "消防士・レスキュー", category: "現実・社会/専門職", atk: 10, def: 13, crit: 6, luck: 7, spd: 14, hp: 36, desc: "炎と瓦礫に立ち向かう屈強な救助の英雄" },
+  { id: "j_m_police",     name: "警察官・捜査官", category: "現実・社会/専門職", atk: 9, def: 10, crit: 8, luck: 8, spd: 14, hp: 24, desc: "治安と正義を守る現場の捜査・警備職" },
+  { id: "j_m_detective",  name: "探偵", category: "現実・社会/専門職", atk: 8, def: 6, crit: 12, luck: 13, spd: 13, hp: 15, desc: "手がかりと推理力で真実を暴く調査の達人" },
+  { id: "j_m_journalist", name: "ジャーナリスト・記者", category: "現実・社会/専門職", atk: 7, def: 6, crit: 8, luck: 12, spd: 14, hp: 14, desc: "足で情報を集め事実を伝える取材の走者" },
+  { id: "j_m_banker",     name: "銀行員・金融職", category: "現実・社会/専門職", atk: 7, def: 9, crit: 6, luck: 13, spd: 10, hp: 16, desc: "信用と資金を扱う堅実な金融の担い手" },
+  { id: "j_m_sales",      name: "営業・セールス", category: "現実・社会/専門職", atk: 8, def: 6, crit: 8, luck: 13, spd: 14, hp: 15, desc: "対話力と提案力で人と人を繋ぐ交渉のプロ" },
+  { id: "j_m_hr",         name: "人事・タレント採用", category: "現実・社会/専門職", atk: 6, def: 8, crit: 7, luck: 12, spd: 11, hp: 16, desc: "人の適性と魅力を見抜く組織づくりの要" },
+  { id: "j_m_civil_srv",  name: "公務員", category: "現実・社会/専門職", atk: 6, def: 10, crit: 6, luck: 9, spd: 9, hp: 22, desc: "制度と公共の安定を支える堅実な実務職" },
+  { id: "j_m_translator", name: "翻訳家・通訳", category: "現実・社会/専門職", atk: 7, def: 6, crit: 8, luck: 11, spd: 12, hp: 14, desc: "異なる言語と文化の橋渡しをする言葉の達人" },
+  { id: "j_m_librarian",  name: "司書・アーキビスト", category: "現実・社会/専門職", atk: 7, def: 7, crit: 8, luck: 13, spd: 9, hp: 15, desc: "膨大な書庫と記録を整理・検索する知識の番人" },
+  { id: "j_m_athlete",    name: "アスリート・選手", category: "現実・社会/専門職", atk: 10, def: 8, crit: 10, luck: 6, spd: 21, hp: 26, desc: "鍛え抜かれた身体能力とスタミナを誇る運動選手" },
+  { id: "j_m_coach",      name: "トレーナー・コーチ", category: "現実・社会/専門職", atk: 8, def: 9, crit: 8, luck: 9, spd: 13, hp: 22, desc: "フォームとコンディショニングを導く指導者" },
+
+  // --- 現実・飲食/サービス/第一次産業/職人職 (24種) ---
+  { id: "j_c_chef",       name: "シェフ・料理人", category: "現実・表現/職人", atk: 9, def: 6, crit: 9, luck: 10, spd: 13, hp: 18, desc: "火加減と調味料の配合で絶品を生む調理の匠" },
+  { id: "j_c_patissier",  name: "パティシエ", category: "現実・表現/職人", atk: 7, def: 6, crit: 9, luck: 12, spd: 12, hp: 14, desc: "繊細な甘味と造形美を仕上げる菓子職人" },
+  { id: "j_c_barista",    name: "バリスタ", category: "現実・表現/職人", atk: 7, def: 6, crit: 8, luck: 11, spd: 13, hp: 14, desc: "一杯の抽出と香りで心を整える珈琲の職人" },
+  { id: "j_c_bartender",  name: "バーテンダー", category: "現実・表現/職人", atk: 8, def: 7, crit: 9, luck: 12, spd: 13, hp: 15, desc: "シェイカー捌きと会話で夜を彩る調酒師" },
+  { id: "j_c_sommelier",  name: "ソムリエ", category: "現実・表現/職人", atk: 7, def: 7, crit: 8, luck: 13, spd: 10, hp: 14, desc: "香りと味わいの相性を見抜く鑑定眼を持つ" },
+  { id: "j_c_hairstylist",name: "美容師・スタイリスト", category: "現実・表現/職人", atk: 8, def: 5, crit: 10, luck: 12, spd: 15, hp: 12, desc: "髪型と装いのバランスで魅力を引き出す表現者" },
+  { id: "j_c_fashion_des",name: "ファッションデザイナー", category: "現実・表現/職人", atk: 7, def: 6, crit: 9, luck: 13, spd: 12, hp: 12, desc: "シルエットと素材感でトレンドを創る衣装職" },
+  { id: "j_c_perfumer",   name: "調香師", category: "現実・表現/職人", atk: 8, def: 5, crit: 9, luck: 13, spd: 11, hp: 12, desc: "香りの調合で記憶と感覚を刺激する調香士" },
+  { id: "j_c_watchmaker", name: "時計師", category: "現実・表現/職人", atk: 8, def: 7, crit: 12, luck: 11, spd: 11, hp: 14, desc: "微細な歯車と機構を極める精密機械の職人" },
+  { id: "j_c_blacksmith", name: "鍛冶師・刀匠", category: "現実・表現/職人", atk: 12, def: 10, crit: 9, luck: 7, spd: 9, hp: 22, desc: "鋼を打ち鍛え銘刀・武具を生み出す鍛冶の匠" },
+  { id: "j_c_carpenter",  name: "大工・木工職人", category: "現実・表現/職人", atk: 9, def: 10, crit: 7, luck: 8, spd: 10, hp: 22, desc: "木材の癖を読み堅牢な組手と建築を生む職人" },
+  { id: "j_c_potter",     name: "陶芸家", category: "現実・表現/職人", atk: 7, def: 8, crit: 7, luck: 11, spd: 9, hp: 16, desc: "土と炎の窯変から器を焼き上げる焼き物師" },
+  { id: "j_c_farmer",     name: "農家・農業家", category: "現実・社会/専門職", atk: 7, def: 9, crit: 6, luck: 12, spd: 10, hp: 24, desc: "大地と作物を育て豊かな収穫をもたらす農耕職" },
+  { id: "j_c_fisherman",  name: "漁師・海士", category: "現実・社会/専門職", atk: 9, def: 9, crit: 8, luck: 12, spd: 13, hp: 22, desc: "海と潮流を読み大海原から恵みを引き上げる" },
+  { id: "j_c_forester",   name: "林業家・木こり", category: "現実・社会/専門職", atk: 10, def: 9, crit: 8, luck: 9, spd: 11, hp: 22, desc: "森の循環を守り巨木を扱う山林のスペシャリスト" },
+  { id: "j_c_florist",    name: "フローリスト・花屋", category: "現実・表現/職人", atk: 6, def: 6, crit: 8, luck: 12, spd: 12, hp: 14, desc: "花々の色彩と香りを束ねる華やぎの職人" },
+  { id: "j_c_musician",   name: "ミュージシャン・奏者", category: "現実・表現/職人", atk: 8, def: 5, crit: 10, luck: 11, spd: 15, hp: 12, desc: "旋律と技巧で観客を魅了する音楽家" },
+  { id: "j_c_actor",      name: "俳優・パフォーマー", category: "現実・表現/職人", atk: 8, def: 6, crit: 10, luck: 12, spd: 14, hp: 14, desc: "表現力と存在感で舞台や画面を支配する表現者" },
+  { id: "j_c_guide",      name: "ツアーガイド・案内人", category: "現実・社会/専門職", atk: 6, def: 7, crit: 7, luck: 13, spd: 14, hp: 16, desc: "地理と歴史の知識で旅路を案内する先導者" },
+  { id: "j_c_concierge",  name: "コンシェルジュ", category: "現実・社会/専門職", atk: 7, def: 8, crit: 8, luck: 13, spd: 13, hp: 16, desc: "あらゆる要望に応えるホスピタリティの達人" },
+  { id: "j_c_tailor",     name: "テーラー・仕立屋", category: "現実・表現/職人", atk: 7, def: 7, crit: 9, luck: 11, spd: 12, hp: 14, desc: "身体に合わせて一着を仕立て上げる縫製の匠" },
+  { id: "j_c_jeweler",    name: "宝石細工師", category: "現実・表現/職人", atk: 8, def: 6, crit: 10, luck: 15, spd: 11, hp: 12, desc: "原石の輝きを引き出し装飾品に仕上げる職人" },
+  { id: "j_c_courier",    name: "メッセンジャー・配達員", category: "現実・社会/専門職", atk: 7, def: 6, crit: 8, luck: 10, spd: 23, hp: 15, desc: "誰よりも速く確実に荷物を届ける疾走の配達人" },
+  { id: "j_c_freeter",    name: "フリーランス・何でも屋", category: "融合・自由職", atk: 8, def: 7, crit: 9, luck: 14, spd: 15, hp: 16, desc: "縛られず自由に渡り歩く現代の何でも屋" }
+];
+
+// 種族・存在プリセット（16種）
+const RACE_PRESETS = [
+  { key: "silver_fox", label: "銀狐人", hairStyle: "parted", hairColor: "#e2e8f0", skinColor: "#fde68a", eyeColor: "#0f172a", outfitColor: "#2563eb", foxParts: "both" },
+  { key: "human",      label: "人間", hairStyle: "short", hairColor: "#1e293b", skinColor: "#fed7aa", eyeColor: "#0f172a", outfitColor: "#334155", foxParts: "none" },
+  { key: "elf",        label: "エルフ", hairStyle: "long", hairColor: "#a7f3d0", skinColor: "#fef3c7", eyeColor: "#059669", outfitColor: "#047857", foxParts: "ears" },
+  { key: "dark_elf",   label: "闇エルフ", hairStyle: "wave", hairColor: "#c084fc", skinColor: "#cbd5e1", eyeColor: "#e879f9", outfitColor: "#312e81", foxParts: "ears" },
+  { key: "flame_oni",  label: "紅蓮鬼人", hairStyle: "spiky", hairColor: "#fb7185", skinColor: "#fca5a5", eyeColor: "#facc15", outfitColor: "#991b1b", foxParts: "none" },
+  { key: "beastkin",   label: "獣人", hairStyle: "wolfcut", hairColor: "#d97706", skinColor: "#fde68a", eyeColor: "#92400e", outfitColor: "#78350f", foxParts: "both" },
+  { key: "cyborg",     label: "サイボーグ", hairStyle: "undercut", hairColor: "#38bdf8", skinColor: "#e2e8f0", eyeColor: "#22d3ee", outfitColor: "#0f172a", foxParts: "none" },
+  { key: "spirit",     label: "精霊", hairStyle: "bob", hairColor: "#6ee7b7", skinColor: "#ecfdf5", eyeColor: "#10b981", outfitColor: "#0d9488", foxParts: "none" },
+  { key: "vampire",    label: "吸血鬼", hairStyle: "allback", hairColor: "#f8fafc", skinColor: "#f1f5f9", eyeColor: "#ef4444", outfitColor: "#4c0519", foxParts: "none" },
+  { key: "dragonkin",  label: "龍人", hairStyle: "pompadour", hairColor: "#22d3ee", skinColor: "#bae6fd", eyeColor: "#f59e0b", outfitColor: "#1e3a8a", foxParts: "tail" },
+  { key: "angel",      label: "天使", hairStyle: "halfup", hairColor: "#fef08a", skinColor: "#fffbeb", eyeColor: "#60a5fa", outfitColor: "#e0f2fe", foxParts: "none" },
+  { key: "demon",      label: "悪魔", hairStyle: "asymmetric", hairColor: "#f43f5e", skinColor: "#fecdd3", eyeColor: "#fbbf24", outfitColor: "#27272a", foxParts: "tail" },
+  { key: "magi",       label: "魔導人", hairStyle: "braid", hairColor: "#a855f7", skinColor: "#fae8ff", eyeColor: "#c084fc", outfitColor: "#3b0764", foxParts: "none" },
+  { key: "astral",     label: "星界人", hairStyle: "messy", hairColor: "#93c5fd", skinColor: "#eff6ff", eyeColor: "#fde047", outfitColor: "#172554", foxParts: "both" },
+  { key: "traveler",   label: "旅人", hairStyle: "ponytail", hairColor: "#92400e", skinColor: "#fed7aa", eyeColor: "#0f172a", outfitColor: "#065f46", foxParts: "none" },
+  { key: "reincarnated",label:"異世界転生者", hairStyle: "twin_tail", hairColor: "#fb923c", skinColor: "#fde68a", eyeColor: "#38bdf8", outfitColor: "#1d4ed8", foxParts: "both" }
+];
+
+// 髪型24種
 const HAIR_STYLES = [
-  { key: "short",   label: "ショート" },
-  { key: "parted",  label: "センター分け" },
-  { key: "spiky",   label: "ツンツン" },
-  { key: "long",    label: "ロング" }
+  { key: "short",       label: "ショート" },
+  { key: "parted",      label: "センター分け" },
+  { key: "spiky",       label: "ツンツン" },
+  { key: "long",        label: "ロング" },
+  { key: "ponytail",    label: "ポニーテール" },
+  { key: "bob",         label: "ボブ" },
+  { key: "messy",       label: "無造作ウェーブ" },
+  { key: "twin_tail",   label: "サイドテール" },
+  { key: "wave",        label: "ゆるウェーブ" },
+  { key: "bun",         label: "お団子" },
+  { key: "twin_bun",    label: "ツインお団子" },
+  { key: "braid",       label: "三つ編み" },
+  { key: "cornrow",     label: "編み込み" },
+  { key: "wolfcut",     label: "ウルフカット" },
+  { key: "hime",        label: "姫カット" },
+  { key: "halfup",      label: "ハーフアップ" },
+  { key: "allback",     label: "オールバック" },
+  { key: "undercut",    label: "ツーブロック" },
+  { key: "mash",        label: "マッシュ" },
+  { key: "dread",       label: "ドレッド" },
+  { key: "curl",        label: "スパイラルカール" },
+  { key: "asymmetric",  label: "アシンメトリー" },
+  { key: "pompadour",   label: "ポンパドール" },
+  { key: "straight_xl", label: "超ロングストレート" }
 ];
 
 const HAIR_COLORS = [
@@ -967,7 +1372,10 @@ const HAIR_COLORS = [
   { key: "#1e293b", label: "黒髪" },
   { key: "#92400e", label: "茶髪" },
   { key: "#93c5fd", label: "星青" },
-  { key: "#c084fc", label: "妖紫" }
+  { key: "#c084fc", label: "妖紫" },
+  { key: "#fb7185", label: "紅桜" },
+  { key: "#facc15", label: "金髪" },
+  { key: "#34d399", label: "翠碧" }
 ];
 
 const OUTFIT_COLORS = [
@@ -975,7 +1383,10 @@ const OUTFIT_COLORS = [
   { key: "#1e293b", label: "黒装束" },
   { key: "#059669", label: "翠嵐" },
   { key: "#b91c1c", label: "紅蓮" },
-  { key: "#4f46e5", label: "星夜" }
+  { key: "#4f46e5", label: "星夜" },
+  { key: "#d97706", label: "琥珀" },
+  { key: "#7e22ce", label: "紫紺" },
+  { key: "#0284c7", label: "群青" }
 ];
 
 const FOX_PARTS_MODES = [
@@ -997,6 +1408,9 @@ const state = {
   hasMagicMirror: false,
   kills: 0,
   chapterIdx: 0,
+  jobId: "j_f_adventurer",
+  jobFilterCategory: "all",
+  customJobs: [],
   unlockedSkills: new Set(["n_core"]),
   selectedSkillId: "n_phys_r1_0",
   equippedSkillArts: [null, null, null],
@@ -1006,14 +1420,18 @@ const state = {
   dragStart: { x: 0, y: 0 },
   isHoldingAttack: false,
   equipFilterSlot: "all",
-  // キャラクター見た目カスタム設定
+  selectedDollSlot: "weapon",
   appearance: {
+    charName: "銀狐",
+    charTitle: "時空を渡る旅人",
+    raceKey: "silver_fox",
     hairStyle: "parted",
     hairColor: "#e2e8f0",
+    skinColor: "#fde68a",
+    eyeColor: "#0f172a",
     outfitColor: "#2563eb",
     foxParts: "both"
   },
-  // 見た目装備（レイヤード・未設定時は実性能装備の見た目を反映）
   cosmeticSlots: {
     weapon: null,
     head: null,
@@ -1021,13 +1439,12 @@ const state = {
     cape: null,
     aura: null
   },
-  // モンスター図鑑（種族IDごとの討伐カウント）
   dexKills: {},
   player: {
     x: CAMP.x, y: CAMP.y, r: 16,
     hp: 100, maxHp: 100,
-    baseAtk: 18, baseDef: 6, baseCrit: 14, baseLuck: 5, baseSpd: 245,
-    hitstop: 0.035,
+    baseAtk: 18, baseDef: 6, baseCrit: 14, baseLuck: 5, baseSpd: 255,
+    hitstop: 0.03,
     facingX: 1, facingY: 0,
     facingDir: "right",
     atkCooldown: 0, slashTimer: 0, slashMaxTimer: 0.15,
@@ -1043,9 +1460,11 @@ const state = {
   },
   inventory: [],
   itemBox: [],
+  petGearInventory: [],
+  equippedPetGear: {},
   ownedPets: [],
   activePetId: "fox",
-  petEntity: { x: CAMP.x - 28, y: CAMP.y + 18, atkCd: 0.8 },
+  petEntity: { x: CAMP.x - 28, y: CAMP.y + 18, atkCd: 0.8, healCd: 4.5 },
   camera: { x: 0, y: 0 },
   enemies: [],
   drops: [],
@@ -1059,6 +1478,23 @@ const state = {
   lastUiSync: 0
 };
 
+// ウィンドウサイズに合わせてキャンバス解像度を最適化
+function resizeCanvasToViewport() {
+  const col = document.querySelector(".canvas-col");
+  if (!col) return;
+  const w = Math.max(480, Math.min(1120, Math.floor(col.clientWidth)));
+  const h = Math.max(360, Math.min(680, Math.floor(window.innerHeight * 0.66)));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+}
+window.addEventListener("resize", resizeCanvasToViewport);
+
+function isInTownArea() {
+  return Math.hypot(state.player.x - CAMP.x, state.player.y - CAMP.y) <= CAMP.r + 30;
+}
+
 function vectorToCardinalDir(vx, vy) {
   if (Math.abs(vx) >= Math.abs(vy)) {
     return vx >= 0 ? "right" : "left";
@@ -1068,7 +1504,7 @@ function vectorToCardinalDir(vx, vy) {
 
 function getZoneAt(x, y) {
   const dist = Math.hypot(x - CAMP.x, y - CAMP.y);
-  if (dist <= CAMP.r + 120) return ZONES[0];
+  if (dist <= CAMP.r + 160) return ZONES[0];
   const dx = x - CAMP.x;
   const dy = y - CAMP.y;
   if (Math.abs(dx) >= Math.abs(dy)) {
@@ -1083,7 +1519,7 @@ function getDistanceFromCamp(x, y) {
 
 function getDistanceRecommendedLevel(x, y) {
   const distUnits = Math.hypot(x - CAMP.x, y - CAMP.y);
-  return Math.max(1, Math.min(20, 1 + Math.floor(distUnits / 420)));
+  return Math.max(1, Math.min(30, 1 + Math.floor(distUnits / 2200)));
 }
 
 function getFitStatusLabel(enemyLv) {
@@ -1131,6 +1567,22 @@ function getActivePet() {
   return state.ownedPets.find(p => p.id === state.activePetId) || state.ownedPets[0] || PET_CATALOG[0];
 }
 
+function getActivePetEffectiveStats() {
+  const pet = getActivePet();
+  const gear = pet ? state.equippedPetGear[pet.id] : null;
+  return {
+    pet,
+    gear,
+    atk: (pet ? pet.atkBonus : 0) + (gear ? gear.atk : 0),
+    def: (pet ? pet.defBonus : 0) + (gear ? gear.def : 0),
+    crit: (pet ? pet.critBonus : 0) + (gear ? gear.crit : 0),
+    luck: (pet ? pet.luckBonus : 0) + (gear ? gear.luck : 0),
+    spd: (pet ? pet.spdBonus : 0) + (gear ? gear.spd : 0),
+    traitKey: gear ? gear.traitKey : (pet ? pet.traitKey : null),
+    traitLabel: gear ? `${pet.traitLabel}＋${gear.traitLabel}` : (pet ? pet.traitLabel : "-")
+  };
+}
+
 function logMsg(text, cls = "") {
   const box = document.getElementById("logBox");
   const div = document.createElement("div");
@@ -1157,6 +1609,16 @@ function getComputedStats() {
   let spd = state.player.baseSpd;
   let maxHp = state.player.maxHp;
   let hitstop = state.player.hitstop;
+
+  const curJob = getCurrentJob();
+  if (curJob) {
+    atk += curJob.atk || 0;
+    def += curJob.def || 0;
+    crit += curJob.crit || 0;
+    luck += curJob.luck || 0;
+    spd += curJob.spd || 0;
+    maxHp += curJob.hp || 0;
+  }
 
   for (const id of state.unlockedSkills) {
     const n = SKILL_MAP.nodes.find(x => x.id === id);
@@ -1203,14 +1665,14 @@ function getComputedStats() {
     }
   }
 
-  const pet = getActivePet();
-  if (pet) {
-    atk += pet.atkBonus || 0;
-    def += pet.defBonus || 0;
-    crit += pet.critBonus || 0;
-    luck += pet.luckBonus || 0;
-    spd += pet.spdBonus || 0;
-  }
+  const tileBon = getUnlockedSkillTileBonuses();
+  atk += tileBon.atk; def += tileBon.def; crit += tileBon.crit; luck += tileBon.luck; spd += tileBon.spd; maxHp += tileBon.hp;
+  const petEff = getActivePetEffectiveStats();
+  atk += petEff.atk;
+  def += petEff.def;
+  crit += petEff.crit;
+  luck += petEff.luck;
+  spd += petEff.spd + (state.freedomSpeedBonus || 0);
 
   return {
     atk: Math.max(1, Math.round(atk)),
@@ -1220,7 +1682,8 @@ function getComputedStats() {
     spd: Math.max(120, Math.round(spd)),
     maxHp: Math.max(30, Math.round(maxHp)),
     hitstop: Math.min(0.14, hitstop),
-    wType
+    wType,
+    petEff
   };
 }
 
@@ -1293,49 +1756,71 @@ function rollItem(enemyLv, luck, forcedSlotKey = null, forcedWeaponKey = null) {
   };
 }
 
-// 48種のモンスター図鑑から各エリアへ配置
+function createPetGearFromTemplate(tplId, enemyLv) {
+  const tpl = PET_GEAR_TEMPLATES.find(t => t.id === tplId) || PET_GEAR_TEMPLATES[0];
+  const scale = 1 + Math.max(0, enemyLv - 1) * 0.15;
+  return {
+    uid: Math.random().toString(36).slice(2, 8),
+    templateId: tpl.id,
+    name: `${tpl.name} +${Math.max(1, enemyLv)}`,
+    kind: tpl.kind,
+    traitKey: tpl.traitKey,
+    traitLabel: tpl.traitLabel,
+    desc: tpl.desc,
+    atk: Math.round(tpl.atk * scale),
+    def: Math.round(tpl.def * scale),
+    crit: Math.round(tpl.crit * (1 + Math.max(0, enemyLv - 1) * 0.06)),
+    luck: Math.round(tpl.luck * (1 + Math.max(0, enemyLv - 1) * 0.08)),
+    spd: Math.round(tpl.spd * (1 + Math.max(0, enemyLv - 1) * 0.05))
+  };
+}
+
+// 広大なオープンワールド全体に魔物を配置（各48種×2群=96体配置）
 function populateWorldEnemies() {
   state.enemies = [];
   const zonesConfig = [
-    { zoneId: "forest",   genPos: () => ({ x: CAMP.x + 550 + Math.random() * 3200, y: 450 + Math.random() * (WORLD_H - 900) }) },
-    { zoneId: "mountain", genPos: () => ({ x: 700 + Math.random() * (WORLD_W - 1400), y: 350 + Math.random() * 2650 }) },
-    { zoneId: "sea",      genPos: () => ({ x: 450 + Math.random() * 3200, y: 450 + Math.random() * (WORLD_H - 900) }) },
-    { zoneId: "river",    genPos: () => ({ x: 700 + Math.random() * (WORLD_W - 1400), y: CAMP.y + 550 + Math.random() * 2600 }) }
+    { zoneId: "forest",   genPos: () => ({ x: CAMP.x + 700 + Math.random() * 6800, y: 700 + Math.random() * (WORLD_H - 1400) }) },
+    { zoneId: "mountain", genPos: () => ({ x: 1000 + Math.random() * (WORLD_W - 2000), y: 600 + Math.random() * 5600 }) },
+    { zoneId: "sea",      genPos: () => ({ x: 700 + Math.random() * 6800, y: 700 + Math.random() * (WORLD_H - 1400) }) },
+    { zoneId: "river",    genPos: () => ({ x: 1000 + Math.random() * (WORLD_W - 2000), y: CAMP.y + 700 + Math.random() * 5600 }) }
   ];
 
-  for (const zc of zonesConfig) {
-    const dexGroup = MONSTER_DEX_CATALOG.filter(m => m.zoneId === zc.zoneId);
-    for (const dex of dexGroup) {
-      const pos = zc.genPos();
-      if (Math.hypot(pos.x - CAMP.x, pos.y - CAMP.y) < CAMP.r + 240) {
-        pos.x = CAMP.x + (pos.x >= CAMP.x ? 520 : -520);
-      }
-      const distLv = getDistanceRecommendedLevel(pos.x, pos.y);
-      const lv = Math.max(1, Math.min(20, distLv + (dex.isBoss ? 2 : 0)));
-      const maxHp = Math.round((42 + lv * 23) * (dex.isBoss ? 2.4 : 1.0));
+  for (let rep = 0; rep < 2; rep++) {
+    for (const zc of zonesConfig) {
+      const dexGroup = MONSTER_DEX_CATALOG.filter(m => m.zoneId === zc.zoneId);
+      for (const dex of dexGroup) {
+        const pos = zc.genPos();
+        if (Math.hypot(pos.x - CAMP.x, pos.y - CAMP.y) < CAMP.r + 320) {
+          pos.x = CAMP.x + (pos.x >= CAMP.x ? 680 : -680);
+        }
+        const distLv = getDistanceRecommendedLevel(pos.x, pos.y);
+        const lv = Math.max(1, Math.min(20, distLv + (dex.isBoss ? 2 : 0)));
+        const maxHp = Math.round((42 + lv * 22) * (dex.isBoss ? 2.3 : 1.0));
 
-      state.enemies.push({
-        dexId: dex.id,
-        zoneId: dex.zoneId,
-        name: `Lv.${lv} ${dex.roleName}`,
-        roleName: dex.roleName,
-        shapeType: dex.shapeType,
-        color: dex.color,
-        lv,
-        isBoss: dex.isBoss,
-        homeX: pos.x, homeY: pos.y,
-        x: pos.x, y: pos.y,
-        r: dex.isBoss ? 24 : 16,
-        hp: maxHp,
-        maxHp,
-        atk: Math.round((7 + lv * 3.6) * (dex.isBoss ? 1.35 : 1.0)),
-        def: Math.round((2 + lv * 1.9) * (dex.isBoss ? 1.25 : 1.0)),
-        spd: dex.isBoss ? 92 : (80 + lv * 4),
-        facingDir: "left",
-        hitFlash: 0,
-        atkCd: 0.7,
-        respawnTimer: 0
-      });
+        state.enemies.push({
+          dexId: dex.id,
+          zoneId: dex.zoneId,
+          name: `Lv.${lv} ${dex.roleName}`,
+          roleName: dex.roleName,
+          shapeType: dex.shapeType,
+          color: dex.color,
+          petGearId: dex.petGearId || null,
+          lv,
+          isBoss: dex.isBoss,
+          homeX: pos.x, homeY: pos.y,
+          x: pos.x, y: pos.y,
+          r: dex.isBoss ? 24 : 16,
+          hp: maxHp,
+          maxHp,
+          atk: Math.round((7 + lv * 3.5) * (dex.isBoss ? 1.3 : 1.0)),
+          def: Math.round((2 + lv * 1.8) * (dex.isBoss ? 1.2 : 1.0)),
+          spd: dex.isBoss ? 92 : (82 + lv * 4),
+          facingDir: "left",
+          hitFlash: 0,
+          atkCd: 0.7,
+          respawnTimer: 0
+        });
+      }
     }
   }
 }
@@ -1360,8 +1845,8 @@ function addSparks(x, y, color, count = 8) {
 
 function addCriticalEffect(x, y) {
   state.critEffects.push({ x, y, life: 0.34, maxLife: 0.34 });
-  addSparks(x, y, "#f472b6", 18);
-  addSparks(x, y, "#fde047", 10);
+  addSparks(x, y, "#f472b6", 16);
+  addSparks(x, y, "#fde047", 8);
 }
 
 function clampPlayerPos(p) {
@@ -1370,6 +1855,7 @@ function clampPlayerPos(p) {
 }
 
 function damageEnemy(e, rawMultiplier, stats, labelPrefix = "") {
+  if (!e || e.hp <= 0) return false;
   const variance = 0.85 + Math.random() * 0.32;
   const isCrit = Math.random() * 100 < stats.crit;
   const mitigation = 100 / (100 + e.def);
@@ -1385,16 +1871,17 @@ function damageEnemy(e, rawMultiplier, stats, labelPrefix = "") {
 
   if (isCrit) {
     addCriticalEffect(e.x, e.y);
-    state.screenShake = Math.max(state.screenShake, 7);
+    state.screenShake = Math.max(state.screenShake, 6);
     addFloatingText(`CRIT! ${labelPrefix}${dmg}`, e.x, e.y - e.r - 10, "#f472b6", true);
   } else {
-    addSparks(e.x, e.y, "#fbbf24", 8);
+    addSparks(e.x, e.y, "#fbbf24", 7);
     addFloatingText(`${labelPrefix}${dmg}`, e.x, e.y - e.r - 6, "#fff", false);
   }
 
   logMsg(`${labelPrefix}${e.name} に ${dmg} ダメージ${isCrit ? " [CRITICAL!]" : ""}`, isCrit ? "log-crit" : "");
 
   if (e.hp <= 0) {
+    e.hp = 0;
     handleEnemyDefeated(e, stats);
     e.respawnTimer = 14;
   }
@@ -1469,7 +1956,7 @@ function performAttack() {
   }
 
   if (hitAny) {
-    state.hitstopTimer = stats.hitstop;
+    state.hitstopTimer = Math.min(0.06, stats.hitstop);
     state.screenShake = Math.max(state.screenShake, wType.motion === "heavy_cleave" ? 6 : 4);
   }
 }
@@ -1524,7 +2011,7 @@ function performWeaponSkill() {
     }
   }
   if (hitAny) {
-    state.hitstopTimer = Math.min(0.14, stats.hitstop * 1.4);
+    state.hitstopTimer = Math.min(0.06, stats.hitstop * 1.2);
     state.screenShake = Math.max(state.screenShake, 7);
   }
 }
@@ -1573,7 +2060,7 @@ function useEquippedSkillArt(slotIdx) {
     }
   }
   if (hitAny) {
-    state.hitstopTimer = Math.min(0.14, stats.hitstop * 1.35);
+    state.hitstopTimer = Math.min(0.06, stats.hitstop * 1.2);
     state.screenShake = Math.max(state.screenShake, 8);
   }
   renderUI();
@@ -1609,17 +2096,25 @@ function buyHealPotion() {
 }
 
 function sellInventoryItem(idx) {
+  if (!isInTownArea()) {
+    logMsg("🏪 装備の売却は「街（銀狐の拠点エリア内）」でのみ行えます！帰還(R)して街へ戻りましょう。", "log-warn");
+    return;
+  }
   const item = state.inventory[idx];
   if (!item) return;
   const price = getItemSellPrice(item);
   state.inventory.splice(idx, 1);
   state.gold += price;
-  logMsg(`🏪 「[${item.rarity}] ${item.name}」を売却（+${price} G）`, "log-rare");
+  logMsg(`🏪 街の商店で「[${item.rarity}] ${item.name}」を売却（+${price} G）`, "log-rare");
   renderUI();
   renderShopModal();
 }
 
 function sellAllInventoryItems() {
+  if (!isInTownArea()) {
+    logMsg("🏪 一括売却は「街（銀狐の拠点エリア内）」でのみ行えます！帰還(R)して街へ戻りましょう。", "log-warn");
+    return;
+  }
   if (state.inventory.length === 0) {
     logMsg("売却できるインベントリ装備がありません。");
     return;
@@ -1631,7 +2126,7 @@ function sellAllInventoryItems() {
   }
   state.inventory = [];
   state.gold += total;
-  logMsg(`🏪 不要装備 ${count}点を一括売却（+${total} G）`, "log-rare");
+  logMsg(`🏪 街の商店で不要装備 ${count}点を一括売却（+${total} G）`, "log-rare");
   renderUI();
   renderShopModal();
 }
@@ -1663,6 +2158,7 @@ function handleEnemyDefeated(e, stats) {
   if (e.dexId) {
     state.dexKills[e.dexId] = (state.dexKills[e.dexId] || 0) + 1;
   }
+  registerMegaMobNumber(1 + ((state.kills * 7919 + e.lv * 131) % MEGA_MOB_TOTAL));
 
   const lvDiff = e.lv - state.lv;
   const effMult = lvDiff < -3 ? 0.65 : (lvDiff > 4 ? 1.35 : 1.0 + Math.max(0, lvDiff) * 0.08);
@@ -1673,10 +2169,10 @@ function handleEnemyDefeated(e, stats) {
   state.gold += gainGold;
   logMsg(`★ ${e.name} 撃破 (+${gainXp} EXP / +${gainGold} G)`, "log-sys");
 
-  while (state.xp >= state.nextXp) {
+  while (state.xp >= state.nextXp && state.lv < MAX_PLAYER_LEVEL) {
     state.xp -= state.nextXp;
     state.lv += 1;
-    state.sp += 1;
+    state.sp = Math.min(MAX_SKILL_POINTS_CAP, state.sp + 1);
     state.nextXp = Math.round(state.nextXp * 1.35 + 15);
     const newMaxHp = getComputedStats().maxHp;
     state.player.hp = newMaxHp;
@@ -1699,6 +2195,12 @@ function handleEnemyDefeated(e, stats) {
     logMsg("✦ 帰還の魔導書をドロップ獲得！", "log-sys");
   }
 
+  if (e.petGearId && (e.isBoss || Math.random() < 0.42)) {
+    const pGear = createPetGearFromTemplate(e.petGearId, e.lv);
+    state.petGearInventory.push(pGear);
+    logMsg(`🐾 特定討伐ドロップ！ペット装備「${pGear.name}」[${pGear.traitLabel}] を獲得！`, "log-rare");
+  }
+
   if (e.isBoss || Math.random() < 0.85) {
     const item = rollItem(e.lv, stats.luck);
     state.drops.push({
@@ -1711,13 +2213,14 @@ function handleEnemyDefeated(e, stats) {
     }
   }
 
+  if (state.dungeon.active) { state.dungeon.floorKills += 1; checkDungeonFloorClear(); }
   checkStoryProgress();
 }
 
 function useReturnItem() {
   if (!state.hasMagicMirror) {
     if (state.returnItems <= 0) {
-      logMsg("帰還アイテムがありません（購入・作成・拠点補充・ドロップで入手）", "log-warn");
+      logMsg("帰還アイテムがありません（購入・拠点補充・ドロップで入手）", "log-warn");
       return;
     }
     state.returnItems -= 1;
@@ -1729,8 +2232,8 @@ function useReturnItem() {
   state.player.invulnTimer = 1.0;
   setViewMode("world");
   logMsg(state.hasMagicMirror
-    ? "✦ 帰還の魔法の鏡が光り、中央の銀狐の拠点へ帰還しました（永続）"
-    : "✦ 帰還の魔導書を発動！中央の銀狐の拠点へ帰還しました", "log-sys");
+    ? "✦ 帰還の魔法の鏡が光り、中央の街・銀狐の拠点へ帰還しました（永続）"
+    : "✦ 帰還の魔導書を発動！中央の街・銀狐の拠点へ帰還しました", "log-sys");
   renderUI();
 }
 
@@ -1779,9 +2282,38 @@ function equipItemById(itemId) {
     const wType = WEAPON_TYPES.find(w => w.key === target.weaponKey) || WEAPON_TYPES[0];
     state.player.weaponSkillMaxCd = wType.skillCd;
   }
-  logMsg(`実性能装備変更[${target.slotLabel}]: [${target.rarity}] ${target.name}（スコア ${getItemPowerScore(target)}）`, "log-sys");
+  logMsg(`実性能装備更新[${target.slotLabel}]: [${target.rarity}] ${target.name}（スコア ${getItemPowerScore(target)}）`, "log-sys");
   renderUI();
   if (document.getElementById("equipModal").style.display === "flex") renderEquipModal();
+}
+
+function equipPetGearByUid(uid) {
+  const pet = getActivePet();
+  if (!pet) return;
+  const idx = state.petGearInventory.findIndex(g => g.uid === uid);
+  if (idx === -1) return;
+  const nextGear = state.petGearInventory[idx];
+  const prevGear = state.equippedPetGear[pet.id];
+
+  state.equippedPetGear[pet.id] = nextGear;
+  state.petGearInventory.splice(idx, 1);
+  if (prevGear) state.petGearInventory.push(prevGear);
+
+  logMsg(`🐾 「${pet.name}」にペット装備「${nextGear.name}」を装着！`, "log-rare");
+  renderUI();
+  renderPetModal();
+}
+
+function unequipPetGear() {
+  const pet = getActivePet();
+  if (!pet) return;
+  const prevGear = state.equippedPetGear[pet.id];
+  if (!prevGear) return;
+  state.petGearInventory.push(prevGear);
+  state.equippedPetGear[pet.id] = null;
+  logMsg(`🐾 「${pet.name}」のペット装備を外しました`, "log-sys");
+  renderUI();
+  renderPetModal();
 }
 
 function setCosmeticFromInventory(slotKey, itemId) {
@@ -1831,20 +2363,25 @@ function equipAllBetterItems() {
     }
   }
   if (updated > 0) {
-    logMsg(`✦ 上位装備へ ${updated}部位を一括更新しました！`, "log-rare");
+    logMsg(`✦ 上位ドロップ装備へ ${updated}部位を一括更新しました！`, "log-rare");
   } else {
-    logMsg("現在よりスコアが高いインベントリ装備はありません。");
+    logMsg("現在よりスコアが高いドロップ装備はありません。");
   }
   renderUI();
   if (document.getElementById("equipModal").style.display === "flex") renderEquipModal();
 }
 
 function depositToBox(invIdx) {
+  if (state.itemBox.length >= ITEM_BOX_MAX) {
+    logMsg(`📦 アイテムBOXが上限（${ITEM_BOX_MAX}/${ITEM_BOX_MAX}）に達しています！街へ戻って整理・売却しましょう。`, "log-warn");
+    addFloatingText("BOX満杯！街へ戻ろう", state.player.x, state.player.y - 28, "#f87171", true);
+    return;
+  }
   const item = state.inventory[invIdx];
   if (!item) return;
   state.inventory.splice(invIdx, 1);
   state.itemBox.push(item);
-  logMsg(`📦 アイテムBOXへ預入: [${item.slotLabel}/${item.rarity}] ${item.name}`, "log-sys");
+  logMsg(`📦 アイテムBOXへ預入（${state.itemBox.length}/${ITEM_BOX_MAX}）: [${item.slotLabel}/${item.rarity}] ${item.name}`, "log-sys");
   renderUI();
   openItemBoxModal();
 }
@@ -1864,7 +2401,7 @@ function scoutPet(petId) {
   if (!spec) return;
   if (state.ownedPets.some(p => p.id === petId)) {
     state.activePetId = petId;
-    logMsg(`🐾 同行ペットを変更：${spec.name}（${spec.taxon}）`, "log-sys");
+    logMsg(`🐾 同行ペットを変更：${spec.name}（特性: ${spec.traitLabel}）`, "log-sys");
     renderUI();
     renderPetModal();
     return;
@@ -1877,7 +2414,7 @@ function scoutPet(petId) {
   state.gold -= cost;
   state.ownedPets.push({ ...spec });
   state.activePetId = spec.id;
-  logMsg(`🐾 「${spec.name}（${spec.taxon}）」をスカウトして同行させました！(-${cost}G)`, "log-rare");
+  logMsg(`🐾 「${spec.name}（${spec.traitLabel}）」をスカウトして同行させました！(-${cost}G)`, "log-rare");
   renderUI();
   renderPetModal();
 }
@@ -1936,21 +2473,51 @@ function closeEquipModal() {
   document.getElementById("equipModal").style.display = "none";
 }
 
+// ディアブロ風 紙人形（10部位配置）レンダリング
 function renderEquipModal() {
-  const grid = document.getElementById("equippedSlotsGrid");
-  grid.innerHTML = "";
-  for (const sl of EQUIP_SLOTS) {
-    const eq = state.equippedSlots[sl.key];
-    const box = document.createElement("div");
-    box.className = "inspector-box";
+  const leftKeys = ["head", "neck", "chest", "arm", "ring"];
+  const rightKeys = ["weapon", "back", "cape", "aura", "foot"];
+
+  const buildSlotCard = (slotKey) => {
+    const sl = EQUIP_SLOTS.find(s => s.key === slotKey);
+    const eq = state.equippedSlots[slotKey];
+    const isSel = state.selectedDollSlot === slotKey;
+    const div = document.createElement("div");
+    div.className = `doll-slot ${isSel ? "selected" : ""}`;
+    div.onclick = () => {
+      state.selectedDollSlot = slotKey;
+      state.equipFilterSlot = slotKey;
+      renderEquipModal();
+    };
     if (eq) {
       const af = (eq.affixes || []).map(a => `${a.key}+${a.val}`).join(",");
-      box.innerHTML = `<div style="display:flex;justify-content:space-between;"><strong style="color:#fde68a;">[${sl.label}] 装備中</strong><span class="pill">スコア ${getItemPowerScore(eq)}</span></div><div class="rarity-${eq.rarity}">${eq.name}</div><div style="color:#94a3b8;font-size:10px;">基礎${eq.basePower} ${af ? "/ " + af : ""}</div>`;
+      div.innerHTML = `<div style="display:flex;justify-content:space-between;"><strong style="color:#fde68a;">[${sl.label}]</strong><span>Pwr ${getItemPowerScore(eq)}</span></div><div class="rarity-${eq.rarity}" style="font-weight:700;">${eq.name}</div><div style="color:#94a3b8;font-size:10px;">${af || `基礎+${eq.basePower}`}</div>`;
     } else {
-      box.innerHTML = `<div style="color:#64748b;"><strong>[${sl.label}]</strong> 未装備</div>`;
+      div.innerHTML = `<div style="color:#94a3b8;"><strong>[${sl.label}]</strong> <span style="color:#64748b;">未装備</span></div><div style="color:#64748b;font-size:10px;">クリックで絞り込み</div>`;
     }
-    grid.appendChild(box);
-  }
+    return div;
+  };
+
+  const leftCol = document.getElementById("dollLeftCol");
+  const rightCol = document.getElementById("dollRightCol");
+  const centerBox = document.getElementById("dollCenterBox");
+  leftCol.innerHTML = "";
+  rightCol.innerHTML = "";
+
+  for (const k of leftKeys) leftCol.appendChild(buildSlotCard(k));
+  for (const k of rightKeys) rightCol.appendChild(buildSlotCard(k));
+
+  const st = getComputedStats();
+  const curSelSlot = EQUIP_SLOTS.find(s => s.key === state.selectedDollSlot) || EQUIP_SLOTS[0];
+  const curSelItem = state.equippedSlots[curSelSlot.key];
+  centerBox.innerHTML = `
+    <div style="color:#fde68a;font-weight:700;font-size:12px;margin-bottom:4px;">⚔ 紙人形ステータス概要</div>
+    <div style="color:#e2e8f0;">ATK: <strong>${st.atk}</strong> / DEF: <strong>${st.def}</strong></div>
+    <div style="color:#cbd5e1;">CRIT: <strong>${st.crit}%</strong> / LUCK: <strong>${st.luck}</strong></div>
+    <hr style="border:none;border-top:1px solid #2b3650;margin:6px 0;">
+    <div style="color:#93c5fd;font-weight:700;">選択部位: [${curSelSlot.label}]</div>
+    <div style="color:#fde68a;margin-top:2px;">${curSelItem ? `${curSelItem.name} (Pwr ${getItemPowerScore(curSelItem)})` : "未装備（ドロップで更新！）"}</div>
+  `;
 
   const filterBar = document.getElementById("equipFilterButtons");
   filterBar.innerHTML = "";
@@ -1964,7 +2531,7 @@ function renderEquipModal() {
     const b = document.createElement("button");
     b.className = `mini-btn ${state.equipFilterSlot === sl.key ? "accent" : ""}`;
     b.textContent = sl.label;
-    b.onclick = () => { state.equipFilterSlot = sl.key; renderEquipModal(); };
+    b.onclick = () => { state.equipFilterSlot = sl.key; state.selectedDollSlot = sl.key; renderEquipModal(); };
     filterBar.appendChild(b);
   }
 
@@ -1972,7 +2539,7 @@ function renderEquipModal() {
   list.innerHTML = "";
   const filtered = state.inventory.filter(it => state.equipFilterSlot === "all" || (it.slotKey || "weapon") === state.equipFilterSlot);
   if (filtered.length === 0) {
-    list.innerHTML = `<div style="color:#64748b;font-size:11px;">該当するインベントリ装備はありません</div>`;
+    list.innerHTML = `<div style="color:#64748b;font-size:11px;">該当するドロップ装備はありません。魔物を倒して装備を更新しよう！</div>`;
     return;
   }
 
@@ -1981,10 +2548,10 @@ function renderEquipModal() {
     const af = (it.affixes || []).map(a => `${a.key}+${a.val}`).join(",");
     const row = document.createElement("div");
     row.className = "item-row";
-    row.innerHTML = `<div>${cmpBadge} <span class="rarity-${it.rarity}">[${it.slotLabel}/${it.rarity}] ${it.name}</span> (スコア${getItemPowerScore(it)}) <span style="color:#94a3b8">${af}</span></div>`;
+    row.innerHTML = `<div>${cmpBadge} <span class="rarity-${it.rarity}">[${it.slotLabel}/${it.rarity}] ${it.name}</span> (Pwr ${getItemPowerScore(it)}) <span style="color:#94a3b8">${af}</span></div>`;
     const btn = document.createElement("button");
     btn.className = "mini-btn accent";
-    btn.textContent = "装備";
+    btn.textContent = "装備更新";
     btn.onclick = () => equipItemById(it.id);
     row.appendChild(btn);
     list.appendChild(row);
@@ -2000,7 +2567,27 @@ function closeAppearanceModal() {
   document.getElementById("appearanceModal").style.display = "none";
 }
 
+function applyRacePreset(preset) {
+  state.appearance.raceKey = preset.key;
+  state.appearance.hairStyle = preset.hairStyle;
+  state.appearance.hairColor = preset.hairColor;
+  state.appearance.outfitColor = preset.outfitColor;
+  state.appearance.foxParts = preset.foxParts;
+  logMsg(`✨ 種族スタイル「${preset.label}」を適用しました`, "log-rare");
+  renderAppearanceModal();
+}
+
 function renderAppearanceModal() {
+  const rpBox = document.getElementById("racePresetButtons");
+  rpBox.innerHTML = "";
+  for (const rp of RACE_PRESETS) {
+    const b = document.createElement("button");
+    b.className = `mini-btn ${state.appearance.raceKey === rp.key ? "accent" : ""}`;
+    b.textContent = rp.label;
+    b.onclick = () => applyRacePreset(rp);
+    rpBox.appendChild(b);
+  }
+
   const hsBox = document.getElementById("hairStyleButtons");
   hsBox.innerHTML = "";
   for (const hs of HAIR_STYLES) {
@@ -2078,27 +2665,7 @@ function renderAppearanceModal() {
 }
 
 function openMonsterDexModal() {
-  const list = document.getElementById("monsterDexList");
-  list.innerHTML = "";
-  const shapeNames = {
-    wolf: "狼・獣型",
-    golem: "巨岩・ゴーレム型",
-    jellyfish: "クラゲ・触手型",
-    bird: "鳥・翼型",
-    crocodile: "ワニ・爬虫類型",
-    spirit: "精霊・浮遊型",
-    dragon: "飛竜型",
-    boss: "エリア覇王型"
-  };
-
-  for (const m of MONSTER_DEX_CATALOG) {
-    const kc = state.dexKills[m.id] || 0;
-    const zName = (ZONES.find(z => z.id === m.zoneId) || ZONES[1]).name;
-    const row = document.createElement("div");
-    row.className = "item-row";
-    row.innerHTML = `<div><strong style="color:${m.color};">${m.roleName}</strong> <span class="pill">${zName}</span> <span class="pill">${shapeNames[m.shapeType] || m.shapeType}</span> <div style="color:#cbd5e1;font-size:10px;margin-top:2px;">${m.desc}</div></div><div style="text-align:right;white-space:nowrap;"><span class="pill" style="color:${kc > 0 ? "#4ade80" : "#94a3b8"};">討伐 ${kc}体</span></div>`;
-    list.appendChild(row);
-  }
+  switchMonsterDexTab(state.monsterDexTab || "normal");
   document.getElementById("monsterDexModal").style.display = "flex";
 }
 
@@ -2108,6 +2675,27 @@ function closeMonsterDexModal() {
 
 function openPetModal() {
   renderPetModal();
+  let megaPetSec = document.getElementById("megaPet100MSection");
+  if (!megaPetSec) {
+    megaPetSec = document.createElement("div");
+    megaPetSec.id = "megaPet100MSection";
+    megaPetSec.className = "inspector-box";
+    megaPetSec.style.marginTop = "12px";
+    document.getElementById("petModal").querySelector(".modal-card").insertBefore(megaPetSec, document.getElementById("petModal").querySelector(".modal-actions"));
+  }
+  const pCnt = Array.isArray(state.megaDiscoveredPetIds) ? state.megaDiscoveredPetIds.length : 0;
+  const activeVis = state.activeMegaPetVisualNum ? formatMegaPetVisualSpec(state.activeMegaPetVisualNum) : null;
+  const recentPets = [...(state.megaDiscoveredPetIds || [])].reverse().slice(0, 12).map(n => formatMegaPetVisualSpec(n));
+  megaPetSec.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+      <div><strong style="color:#fde68a;">🐾 1億品種ペット図鑑＆見た目:</strong> <span style="color:#4ade80;font-weight:bold;">${pCnt.toLocaleString()} / 100,000,000</span> (${((pCnt / MEGA_PET_TOTAL) * 100).toFixed(6)}%)</div>
+      <button class="mini-btn accent" onclick="discoverMegaPetsBatch(50)">+50品種＆見た目 連続発見</button>
+    </div>
+    <div style="color:#cbd5e1;margin-top:4px;">現在の1億品種見た目: <strong style="color:#93c5fd;">${activeVis ? activeVis.label : "未設定（図鑑から選択可能）"}</strong></div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">
+      ${recentPets.map(rp => `<button class="mini-btn" style="border-color:${rp.color};" onclick="equipMegaPetVisualByNum(${rp.num})">${rp.species}・${rp.pattern}を適用</button>`).join("")}
+    </div>
+  `;
   document.getElementById("petModal").style.display = "flex";
 }
 
@@ -2116,13 +2704,44 @@ function closePetModal() {
 }
 
 function renderPetModal() {
+  const petEff = getActivePetEffectiveStats();
+  const pet = petEff.pet;
+  const gear = petEff.gear;
+  const box = document.getElementById("activePetEquipBox");
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+      <div><strong style="color:#fde68a;font-size:12px;">★ 同行中: ${pet.name}</strong> <span class="pill">${pet.taxon}</span> <span class="pill mirror">特性: ${petEff.traitLabel}</span></div>
+      ${gear ? `<button class="mini-btn" onclick="unequipPetGear()">ペット装備を外す</button>` : `<span style="color:#94a3b8;font-size:11px;">ペット装備: 未装着</span>`}
+    </div>
+    <div style="color:#cbd5e1;margin-top:4px;">${pet.desc}${gear ? ` ／ 装備中「${gear.name}」: ${gear.desc}` : ""}</div>
+    <div style="color:#86efac;margin-top:4px;">合計付与: ATK+${petEff.atk} / DEF+${petEff.def} / CRIT+${petEff.crit}% / LUCK+${petEff.luck} / SPD+${petEff.spd}</div>
+  `;
+
+  const gearList = document.getElementById("petGearInvList");
+  gearList.innerHTML = "";
+  if (state.petGearInventory.length === 0) {
+    gearList.innerHTML = `<div style="color:#64748b;font-size:11px;">所持ペット装備はありません（図鑑で「🐾ドロ」表示がある魔物を倒すと入手できます）</div>`;
+  } else {
+    state.petGearInventory.forEach(g => {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `<div><strong style="color:#fde68a;">[${g.kind}] ${g.name}</strong> <span class="pill mirror">${g.traitLabel}</span> <span style="color:#94a3b8;">ATK+${g.atk} DEF+${g.def} CRIT+${g.crit}% LUCK+${g.luck} SPD+${g.spd}</span></div>`;
+      const btn = document.createElement("button");
+      btn.className = "mini-btn accent";
+      btn.textContent = `${pet.name}に装備`;
+      btn.onclick = () => equipPetGearByUid(g.uid);
+      row.appendChild(btn);
+      gearList.appendChild(row);
+    });
+  }
+
   const ownedBox = document.getElementById("ownedPetList");
   ownedBox.innerHTML = "";
   state.ownedPets.forEach(p => {
     const isAct = p.id === state.activePetId;
     const row = document.createElement("div");
     row.className = "item-row";
-    row.innerHTML = `<div><strong style="color:${p.color};">${isAct ? "★同行中: " : ""}${p.name}</strong> <span class="pill">${p.taxon}</span> <span style="color:#94a3b8;">ATK+${p.atkBonus} DEF+${p.defBonus} CRIT+${p.critBonus}% LUCK+${p.luckBonus}</span></div>`;
+    row.innerHTML = `<div><strong style="color:${p.color};">${isAct ? "★同行中: " : ""}${p.name}</strong> <span class="pill mirror">${p.traitLabel}</span> <span style="color:#94a3b8;">ATK+${p.atkBonus} DEF+${p.defBonus} CRIT+${p.critBonus}% LUCK+${p.luckBonus}</span></div>`;
     const btn = document.createElement("button");
     btn.className = isAct ? "mini-btn mirror" : "mini-btn accent";
     btn.textContent = isAct ? "同行中" : "同行させる";
@@ -2139,7 +2758,7 @@ function renderPetModal() {
     const cost = p.taxon === "幻獣" || p.taxon === "霊獣" ? 120 : 60;
     const row = document.createElement("div");
     row.className = "item-row";
-    row.innerHTML = `<div><strong style="color:${p.color};">${p.name}</strong> <span class="pill">${p.taxon}</span> <span style="color:#cbd5e1;">${p.desc}</span></div>`;
+    row.innerHTML = `<div><strong style="color:${p.color};">${p.name}</strong> <span class="pill">${p.taxon}</span> <span class="pill mirror">${p.traitLabel}</span> <span style="color:#cbd5e1;">${p.desc}</span></div>`;
     const btn = document.createElement("button");
     btn.className = owned ? (isAct ? "mini-btn mirror" : "mini-btn accent") : "mini-btn";
     btn.textContent = owned ? (isAct ? "同行中" : "同行切替") : `スカウト (${cost}G)`;
@@ -2160,6 +2779,14 @@ function closeShopModal() {
 
 function renderShopModal() {
   document.getElementById("shopGoldLabel").textContent = state.gold;
+  const inTown = isInTownArea();
+  const locBox = document.getElementById("shopLocationStatus");
+  if (inTown) {
+    locBox.innerHTML = `<strong style="color:#4ade80;">● 街（銀狐の拠点）エリア内：</strong> 装備の売却が可能です。`;
+  } else {
+    locBox.innerHTML = `<strong style="color:#f87171;">▲ 遠征フィールド中：</strong> 装備の売却は「街（銀狐の拠点）」に戻ってから行ってください。 <button class="mini-btn accent" style="margin-left:8px;" onclick="useReturnItem(); renderShopModal();">帰還して街へ戻る (R)</button>`;
+  }
+
   const sellList = document.getElementById("shopSellList");
   sellList.innerHTML = "";
   if (state.inventory.length === 0) {
@@ -2171,10 +2798,11 @@ function renderShopModal() {
     const af = (it.affixes || []).map(a => `${a.key}+${a.val}`).join(",");
     const row = document.createElement("div");
     row.className = "item-row";
-    row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.slotLabel}/${it.rarity}] ${it.name}</span> (スコア${getItemPowerScore(it)}) <span style="color:#94a3b8">${af}</span></div>`;
+    row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.slotLabel}/${it.rarity}] ${it.name}</span> (Pwr ${getItemPowerScore(it)}) <span style="color:#94a3b8">${af}</span></div>`;
     const btn = document.createElement("button");
-    btn.className = "mini-btn accent";
-    btn.textContent = `売却 (+${price}G)`;
+    btn.className = inTown ? "mini-btn accent" : "mini-btn";
+    btn.disabled = !inTown;
+    btn.textContent = inTown ? `売却 (+${price}G)` : "街でのみ売却可";
     btn.onclick = () => sellInventoryItem(idx);
     row.appendChild(btn);
     sellList.appendChild(row);
@@ -2182,6 +2810,7 @@ function renderShopModal() {
 }
 
 function openItemBoxModal() {
+  document.getElementById("boxMaxLabel").textContent = ITEM_BOX_MAX;
   document.getElementById("boxCountLabel").textContent = state.itemBox.length;
   const boxList = document.getElementById("boxList");
   boxList.innerHTML = "";
@@ -2192,7 +2821,7 @@ function openItemBoxModal() {
       const row = document.createElement("div");
       row.className = "item-row";
       const af = (it.affixes || []).map(a => `${a.key}+${a.val}`).join(",");
-      row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.slotLabel}/${it.rarity}] ${it.name}</span> (スコア${getItemPowerScore(it)}) <span style="color:#94a3b8">${af}</span></div>`;
+      row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.slotLabel}/${it.rarity}] ${it.name}</span> (Pwr ${getItemPowerScore(it)}) <span style="color:#94a3b8">${af}</span></div>`;
       const btn = document.createElement("button");
       btn.className = "mini-btn accent";
       btn.textContent = "引き出す";
@@ -2204,6 +2833,7 @@ function openItemBoxModal() {
 
   const boxInvList = document.getElementById("boxInvList");
   boxInvList.innerHTML = "";
+  const isFull = state.itemBox.length >= ITEM_BOX_MAX;
   if (state.inventory.length === 0) {
     boxInvList.innerHTML = `<div style="color:#64748b;font-size:11px;">インベントリに預けられる装備はありません</div>`;
   } else {
@@ -2211,10 +2841,11 @@ function openItemBoxModal() {
       const row = document.createElement("div");
       row.className = "item-row";
       const af = (it.affixes || []).map(a => `${a.key}+${a.val}`).join(",");
-      row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.slotLabel}/${it.rarity}] ${it.name}</span> (スコア${getItemPowerScore(it)}) <span style="color:#94a3b8">${af}</span></div>`;
+      row.innerHTML = `<div><span class="rarity-${it.rarity}">[${it.slotLabel}/${it.rarity}] ${it.name}</span> (Pwr ${getItemPowerScore(it)}) <span style="color:#94a3b8">${af}</span></div>`;
       const btn = document.createElement("button");
-      btn.className = "mini-btn";
-      btn.textContent = "BOXへ預入";
+      btn.className = isFull ? "mini-btn" : "mini-btn accent";
+      btn.disabled = isFull;
+      btn.textContent = isFull ? `BOX上限(${ITEM_BOX_MAX}/${ITEM_BOX_MAX})` : "BOXへ預入";
       btn.onclick = () => depositToBox(idx);
       row.appendChild(btn);
       boxInvList.appendChild(row);
@@ -2233,7 +2864,7 @@ function openStoryModal() {
   document.getElementById("modalTitle").textContent = ch.title;
   document.getElementById("modalBody").textContent = ch.detail;
   document.getElementById("modalExtra").textContent =
-    `討伐数: ${state.kills} / ${ch.ch === 4 ? "∞" : ch.targetKills} ｜ 拠点距離: ${getDistanceFromCamp(state.player.x, state.player.y)}m (目標:${ch.targetDist === 9999 ? "-" : ch.targetDist + "m"})`;
+    `討伐数: ${state.kills} / ${ch.ch === 4 ? "∞" : ch.targetKills} ｜ 拠点距離: ${getDistanceFromCamp(state.player.x, state.player.y)}m (目標:${ch.targetDist === 99999 ? "-" : ch.targetDist + "m"})`;
   const rSlotText = ch.rewardSlot ? `${getSlotLabel(ch.rewardSlot)}装備1点` : "なし";
   document.getElementById("modalRewardDetail").textContent =
     `クリア報酬：+${ch.rewardGold}G ／ SP+${ch.rewardSp} ／ 報酬装備: ${rSlotText}`;
@@ -2250,19 +2881,30 @@ function renderUI() {
   const ch = STORY_CHAPTERS[state.chapterIdx];
   const recLv = getDistanceRecommendedLevel(state.player.x, state.player.y);
   const fit = getFitStatusLabel(recLv);
-  const pet = getActivePet();
+  const petEff = st.petEff;
+  const pet = petEff.pet;
 
+  const curJobObj = getCurrentJob();
+  const hsObj = HAIR_STYLES.find(h => h.key === state.appearance.hairStyle) || HAIR_STYLES[0];
+  const rpObj = RACE_PRESETS.find(r => r.key === state.appearance.raceKey) || RACE_PRESETS[0];
+  document.getElementById("uiJobName").textContent = `${state.appearance.charName || "銀狐"} (${curJobObj ? curJobObj.name : "冒険者"})`;
+  document.getElementById("uiPersonaBadge").textContent = `${rpObj.label} / ${hsObj.label}`;
   document.getElementById("uiZoneBadge").textContent = z.name;
   document.getElementById("uiZoneBadge").style.color = z.accent;
   document.getElementById("uiQuestTitle").textContent = ch.title;
   document.getElementById("uiQuestDesc").textContent = `${ch.shortDesc} (討伐:${state.kills}/${ch.ch === 4 ? "∞" : ch.targetKills})`;
   document.getElementById("uiQuestRewardHint").textContent = ch.ch === 4
-    ? "全ストーリー章クリア達成！（自由探索フェーズ）"
+    ? "全ストーリー章クリア達成！（オープンワールド自由探索）"
     : `クリア報酬: +${ch.rewardGold}G / SP+${ch.rewardSp} / ${getSlotLabel(ch.rewardSlot)}装備1点`;
 
   document.getElementById("uiRangeBadge").textContent = `${st.wType.rangeLabel}`;
   document.getElementById("uiPotionCount").textContent = state.potions;
-  document.getElementById("uiPetBadge").textContent = `🐾 同行: ${pet ? pet.name : "なし"} (${pet ? pet.taxon : "-"})`;
+  document.getElementById("uiPetBadge").textContent = `🐾 ${pet ? pet.name : "なし"} [${petEff.traitLabel}]`;
+
+  const boxBadge = document.getElementById("uiBoxBadge");
+  const isBoxFull = state.itemBox.length >= ITEM_BOX_MAX;
+  boxBadge.textContent = `📦 BOX: ${state.itemBox.length}/${ITEM_BOX_MAX}${isBoxFull ? " (満杯!街へ)" : ""}`;
+  boxBadge.className = isBoxFull ? "pill sp-hot" : "pill";
 
   const spBadge = document.getElementById("spBadge");
   const tabSpBadge = document.getElementById("tabSpBadge");
@@ -2380,32 +3022,38 @@ function renderUI() {
 
 let lastTime = performance.now();
 function loop(now) {
-  const rawDt = Math.min(0.05, (now - lastTime) / 1000);
+  const rawDt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
   lastTime = now;
 
   for (const k of Object.keys(state.skillArtCooldowns)) {
     state.skillArtCooldowns[k] = Math.max(0, state.skillArtCooldowns[k] - rawDt);
   }
 
-  if (state.viewMode === "world") {
-    if (state.hitstopTimer > 0) {
-      state.hitstopTimer -= rawDt;
-      drawWorld();
-      requestAnimationFrame(loop);
-      return;
+  try {
+    if (state.viewMode === "world") {
+      if (state.hitstopTimer > 0) {
+        state.hitstopTimer = Math.max(0, state.hitstopTimer - rawDt);
+        drawWorld();
+        requestAnimationFrame(loop);
+        return;
+      }
+      updateWorld(rawDt);
     }
-    updateWorld(rawDt);
-  }
 
-  if (state.viewMode === "skill") {
-    drawSkillMap();
-  } else {
-    drawWorld();
-  }
+    if (state.viewMode === "skill") {
+      drawSkillMap();
+    } else {
+      drawWorld();
+    }
 
-  if (now - state.lastUiSync > 90) {
-    state.lastUiSync = now;
-    renderUI();
+    if (now - state.lastUiSync > 90) {
+      state.lastUiSync = now;
+      renderUI();
+    }
+  } catch (err) {
+    state.hitstopTimer = 0;
+    state.isHoldingAttack = false;
+    console.warn("Recovered loop error:", err);
   }
   requestAnimationFrame(loop);
 }
@@ -2442,25 +3090,43 @@ function updateWorld(dt) {
     p.walkPhase = 0;
   }
 
-  const pet = getActivePet();
+  const petEff = st.petEff;
+  const pet = petEff.pet;
   if (pet) {
     const targetX = p.x - p.facingX * 36;
     const targetY = p.y - p.facingY * 36 + 16;
     state.petEntity.x += (targetX - state.petEntity.x) * Math.min(1, dt * 7.5);
     state.petEntity.y += (targetY - state.petEntity.y) * Math.min(1, dt * 7.5);
     state.petEntity.atkCd = Math.max(0, state.petEntity.atkCd - dt);
+    state.petEntity.healCd = Math.max(0, state.petEntity.healCd - dt);
+
+    if (petEff.traitKey === "aura_heal" && state.petEntity.healCd <= 0 && p.hp < st.maxHp) {
+      state.petEntity.healCd = 5.0;
+      const hVal = Math.max(3, Math.round(st.maxHp * 0.06));
+      p.hp = Math.min(st.maxHp, p.hp + hVal);
+      addFloatingText(`🐾+${hVal}`, p.x, p.y - 26, "#4ade80", false);
+    }
 
     if (state.petEntity.atkCd <= 0) {
       for (const e of state.enemies) {
         if (e.hp <= 0) continue;
         if (Math.hypot(e.x - state.petEntity.x, e.y - state.petEntity.y) <= 135) {
-          state.petEntity.atkCd = 1.15;
-          const petDmg = Math.max(2, Math.round((pet.atkBonus || 5) * 1.2));
+          state.petEntity.atkCd = 1.1;
+          let petDmg = Math.max(2, Math.round(petEff.atk * 1.25));
+          if (petEff.traitKey === "heavy_ram" || petEff.traitKey === "venom_fang") {
+            petDmg = Math.round(petDmg * 1.3);
+          }
           e.hp -= petDmg;
           e.hitFlash = 0.08;
           addSparks(e.x, e.y, pet.color || "#fde68a", 5);
           addFloatingText(`🐾${petDmg}`, e.x + 8, e.y - e.r - 12, pet.color || "#fde68a", false);
+
+          if (petEff.traitKey === "lifesteal" && p.hp < st.maxHp) {
+            const absHp = Math.max(1, Math.round(petDmg * 0.25));
+            p.hp = Math.min(st.maxHp, p.hp + absHp);
+          }
           if (e.hp <= 0) {
+            e.hp = 0;
             handleEnemyDefeated(e, st);
             e.respawnTimer = 14;
           }
@@ -2484,12 +3150,13 @@ function updateWorld(dt) {
       if (!state.hasMagicMirror && state.returnItems < 1) state.returnItems = 1;
       if (state.potions < 2) state.potions = 2;
       p.campReplenished = true;
-      logMsg("✦ 拠点の補給所で回復薬と帰還書が補充されました", "log-sys");
+      logMsg("✦ 街・拠点の補給所で回復薬と帰還書が補充されました", "log-sys");
     }
   } else {
     p.campReplenished = false;
   }
 
+  if (state.dungeon.active) { state.dungeon.floorKills += 1; checkDungeonFloorClear(); }
   checkStoryProgress();
 
   state.camera.x = Math.max(0, Math.min(WORLD_W - canvas.width, p.x - canvas.width / 2));
@@ -2533,7 +3200,16 @@ function updateWorld(dt) {
   for (let i = state.drops.length - 1; i >= 0; i--) {
     const d = state.drops[i];
     if (Math.hypot(d.x - p.x, d.y - p.y) <= p.r + 20) {
+      if (state.itemBox.length >= ITEM_BOX_MAX) {
+        if (!d._warnShown) {
+          d._warnShown = true;
+          logMsg(`📦 アイテムBOXが上限（${ITEM_BOX_MAX}/${ITEM_BOX_MAX}）のため拾えません！街(拠点)へ帰還して整理・売却しましょう。`, "log-warn");
+          addFloatingText("BOX満杯！街へ戻ろう", p.x, p.y - 28, "#f87171", true);
+        }
+        continue;
+      }
       state.inventory.push(d.item);
+      registerMegaItemNumber(1 + Math.floor(Math.random() * MEGA_ITEM_TOTAL));
       logMsg(`拾得: [${d.item.slotLabel}/${d.item.rarity}] ${d.item.name}`, d.item.rarity === "Mythic" || d.item.rarity === "Epic" ? "log-rare" : "");
       state.drops.splice(i, 1);
       renderUI();
@@ -2544,7 +3220,7 @@ function updateWorld(dt) {
     if (e.hp <= 0) {
       e.respawnTimer -= dt;
       if (e.respawnTimer <= 0) {
-        const maxHp = Math.round((42 + e.lv * 23) * (e.isBoss ? 2.4 : 1.0));
+        const maxHp = Math.round((42 + e.lv * 22) * (e.isBoss ? 2.3 : 1.0));
         e.x = e.homeX;
         e.y = e.homeY;
         e.hp = maxHp;
@@ -2597,9 +3273,10 @@ function updateWorld(dt) {
     if (pt.life <= 0) state.particles.splice(i, 1);
   }
 
+  // バグ修正: state.critEffects 配列から splice する
   for (let i = state.critEffects.length - 1; i >= 0; i--) {
     state.critEffects[i].life -= dt;
-    if (state.critEffects[i].life <= 0) state.critEffects[i].splice(i, 1);
+    if (state.critEffects[i].life <= 0) state.critEffects.splice(i, 1);
   }
 
   for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
@@ -2753,9 +3430,10 @@ function drawAttackEffect(p, baseAng, wType) {
   ctx.restore();
 }
 
-// 主人公を「人型（頭・胴体・両腕・両足・髪型・狐耳/尻尾・マント/オーラ）」として描画
+// 上下左右（4方向）＆拡張髪型・種族カスタムを反映した人型描画
 function drawHumanoidPlayer(p) {
   const app = state.appearance;
+  const dir = p.facingDir || "right";
   const stride = Math.sin(p.walkPhase) * 6;
   const hasCape = Boolean(state.cosmeticSlots.cape || state.equippedSlots.cape);
   const hasAura = Boolean(state.cosmeticSlots.aura || state.equippedSlots.aura);
@@ -2771,75 +3449,83 @@ function drawHumanoidPlayer(p) {
 
   // オーラ見た目
   if (hasAura) {
-    ctx.strokeStyle = "rgba(192, 132, 252, 0.55)";
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(192, 132, 252, 0.65)";
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.arc(0, 0, 22, 0, Math.PI * 2);
     ctx.stroke();
   }
 
-  // 狐尻尾（後ろ側）
+  // 尻尾（向きの反対方向へ配置）
   if (app.foxParts === "both" || app.foxParts === "tail") {
+    const tx = dir === "left" ? 11 : (dir === "right" ? -11 : 0);
+    const ty = dir === "down" ? -4 : (dir === "up" ? 10 : 6);
     ctx.fillStyle = app.hairColor;
     ctx.strokeStyle = "#0f172a";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.ellipse(-p.facingX * 11, 6 - p.facingY * 6, 8, 5, 0.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    ctx.ellipse(tx, ty, 8, 5, 0.3, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
   }
 
   // マント見た目
   if (hasCape) {
     ctx.fillStyle = "rgba(147, 197, 253, 0.35)";
     ctx.beginPath();
-    ctx.moveTo(-10, -4);
-    ctx.lineTo(10, -4);
-    ctx.lineTo(14, 14);
-    ctx.lineTo(-14, 14);
+    ctx.moveTo(-10, -4); ctx.lineTo(10, -4); ctx.lineTo(14, 14); ctx.lineTo(-14, 14);
     ctx.closePath();
     ctx.fill();
   }
 
-  // 両足（歩行アニメーション）
+  // 両足（上下左右で歩幅を反映）
   ctx.strokeStyle = p.invulnTimer > 0 ? "#ffffff" : "#e2e8f0";
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(-4, 6);
-  ctx.lineTo(-5 - stride * 0.5, 17);
-  ctx.moveTo(4, 6);
-  ctx.lineTo(5 + stride * 0.5, 17);
+  if (dir === "left" || dir === "right") {
+    ctx.moveTo(-3, 6); ctx.lineTo(-3 - stride, 17);
+    ctx.moveTo(3, 6);  ctx.lineTo(3 + stride, 17);
+  } else {
+    ctx.moveTo(-4, 6); ctx.lineTo(-5, 17 - stride * 0.3);
+    ctx.moveTo(4, 6);  ctx.lineTo(5, 17 + stride * 0.3);
+  }
   ctx.stroke();
 
-  // 胴体（服カラー）
+  // 胴体
   ctx.fillStyle = p.invulnTimer > 0 ? "#ffffff" : app.outfitColor;
   ctx.strokeStyle = "#0f172a";
   ctx.lineWidth = 1.8;
   ctx.beginPath();
   ctx.roundRect(-7, -6, 14, 14, 4);
-  ctx.fill();
-  ctx.stroke();
+  ctx.fill(); ctx.stroke();
 
   // 両腕
   ctx.strokeStyle = p.invulnTimer > 0 ? "#ffffff" : "#f1f5f9";
   ctx.lineWidth = 2.6;
   ctx.beginPath();
-  ctx.moveTo(-7, -3);
-  ctx.lineTo(-12, 5 + stride * 0.4);
-  ctx.moveTo(7, -3);
-  ctx.lineTo(12, 5 - stride * 0.4);
+  ctx.moveTo(-7, -3); ctx.lineTo(-12, 5 + stride * 0.4);
+  ctx.moveTo(7, -3);  ctx.lineTo(12, 5 - stride * 0.4);
   ctx.stroke();
 
-  // 頭
-  ctx.fillStyle = p.invulnTimer > 0 ? "#ffffff" : "#fde68a";
+  // 頭（肌色・瞳色カスタム反映）
+  ctx.fillStyle = p.invulnTimer > 0 ? "#ffffff" : (app.skinColor || "#fde68a");
   ctx.strokeStyle = "#0f172a";
   ctx.lineWidth = 1.8;
   ctx.beginPath();
   ctx.arc(0, -13, 7.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
+  ctx.fill(); ctx.stroke();
 
-  // 狐耳
+  // 上下左右に応じた顔パーツ（下向き＝目、上向き＝後頭部、左/右向き＝横目）
+  ctx.fillStyle = app.eyeColor || "#0f172a";
+  if (dir === "down") {
+    ctx.fillRect(-4, -14, 2.2, 3);
+    ctx.fillRect(2, -14, 2.2, 3);
+  } else if (dir === "right") {
+    ctx.fillRect(3, -14, 2.6, 3);
+  } else if (dir === "left") {
+    ctx.fillRect(-5.6, -14, 2.6, 3);
+  }
+
+  // 狐耳（または種族耳）
   if (app.foxParts === "both" || app.foxParts === "ears") {
     ctx.fillStyle = app.hairColor;
     ctx.beginPath();
@@ -2850,45 +3536,75 @@ function drawHumanoidPlayer(p) {
     ctx.fill();
   }
 
-  // 髪型
+  // 髪型（24種対応）
   ctx.fillStyle = app.hairColor;
-  if (app.hairStyle === "long") {
+  ctx.strokeStyle = app.hairColor;
+  if (app.hairStyle === "long" || app.hairStyle === "straight_xl") {
+    const lenH = app.hairStyle === "straight_xl" ? 21 : 14;
+    ctx.beginPath(); ctx.roundRect(-8.5, -20, 17, lenH, 5); ctx.fill();
+  } else if (app.hairStyle === "twin_tail") {
+    ctx.beginPath(); ctx.arc(0, -15, 7.5, Math.PI, Math.PI * 2); ctx.fill();
+    ctx.fillRect(-11.5, -16, 3.5, 14);
+    ctx.fillRect(8, -16, 3.5, 14);
+  } else if (app.hairStyle === "ponytail") {
+    ctx.beginPath(); ctx.arc(0, -15, 7.5, Math.PI, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(-6, -16); ctx.lineTo(-14, -10); ctx.lineTo(-12, -4); ctx.stroke();
+  } else if (app.hairStyle === "bun" || app.hairStyle === "twin_bun") {
+    ctx.beginPath(); ctx.arc(0, -15, 7.5, Math.PI, Math.PI * 2); ctx.fill();
+    if (app.hairStyle === "bun") {
+      ctx.beginPath(); ctx.arc(0, -23, 4, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.arc(-8, -20, 3.6, 0, Math.PI * 2); ctx.arc(8, -20, 3.6, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (app.hairStyle === "braid" || app.hairStyle === "cornrow" || app.hairStyle === "dread") {
+    ctx.beginPath(); ctx.roundRect(-8, -20, 16, 11, 4); ctx.fill();
+    ctx.lineWidth = 2.2;
+    for (let bx = -6; bx <= 6; bx += 4) {
+      ctx.beginPath(); ctx.moveTo(bx, -10); ctx.lineTo(bx + (app.hairStyle === "braid" ? 2 : 0), 2); ctx.stroke();
+    }
+  } else if (app.hairStyle === "spiky" || app.hairStyle === "pompadour" || app.hairStyle === "allback") {
     ctx.beginPath();
-    ctx.roundRect(-8.5, -20, 17, 13, 5);
-    ctx.fill();
-  } else if (app.hairStyle === "spiky") {
+    ctx.moveTo(-8, -16); ctx.lineTo(-5, -25); ctx.lineTo(0, -21); ctx.lineTo(5, -25); ctx.lineTo(8, -16);
+    ctx.closePath(); ctx.fill();
+  } else if (app.hairStyle === "bob" || app.hairStyle === "hime" || app.hairStyle === "mash") {
+    ctx.beginPath(); ctx.roundRect(-8.5, -20, 17, 11, 5); ctx.fill();
+    if (app.hairStyle === "hime") {
+      ctx.fillRect(-8.5, -13, 2.5, 8);
+      ctx.fillRect(6, -13, 2.5, 8);
+    }
+  } else if (app.hairStyle === "wave" || app.hairStyle === "curl" || app.hairStyle === "messy" || app.hairStyle === "wolfcut" || app.hairStyle === "halfup" || app.hairStyle === "asymmetric" || app.hairStyle === "undercut") {
     ctx.beginPath();
-    ctx.moveTo(-7, -17); ctx.lineTo(-4, -24); ctx.lineTo(0, -19); ctx.lineTo(4, -24); ctx.lineTo(7, -17);
-    ctx.closePath();
-    ctx.fill();
-  } else if (app.hairStyle === "parted") {
-    ctx.beginPath();
-    ctx.arc(0, -15, 7.5, Math.PI, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(-8.5, -15); ctx.lineTo(-6, -22); ctx.lineTo(0, -20); ctx.lineTo(6, -23); ctx.lineTo(8.5, -15);
+    ctx.closePath(); ctx.fill();
+    if (app.hairStyle === "wolfcut" || app.hairStyle === "halfup") {
+      ctx.fillRect(-7.5, -14, 2.5, 9);
+      ctx.fillRect(5, -14, 2.5, 9);
+    }
   } else {
-    ctx.beginPath();
-    ctx.arc(0, -15, 7, Math.PI * 1.1, Math.PI * 1.9);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -15, 7.5, Math.PI, Math.PI * 2); ctx.fill();
   }
 
-  // 向きインジケータ（足元方向矢印）
+  // 上下左右の向き矢印
   const ang = Math.atan2(p.facingY, p.facingX);
   ctx.rotate(ang);
   ctx.fillStyle = "#fef08a";
   ctx.beginPath();
-  ctx.moveTo(22, 0);
-  ctx.lineTo(15, -4);
-  ctx.lineTo(15, 4);
+  ctx.moveTo(22, 0); ctx.lineTo(15, -4); ctx.lineTo(15, 4);
   ctx.closePath();
   ctx.fill();
 
   ctx.restore();
 }
 
-// 敵を種族/役割に応じた特徴的なシルエット形状で描画
+// 敵も上下左右（facingDir）の向きを反映して描画
 function drawMonsterByShape(e) {
   ctx.save();
   ctx.translate(e.x, e.y);
+
+  const dir = e.facingDir || "left";
+  const flipX = dir === "right" ? -1 : 1;
+  ctx.scale(flipX, 1);
 
   const fill = e.hitFlash > 0 ? "#ffffff" : (e.color || "#ea580c");
   ctx.strokeStyle = "#0f172a";
@@ -2902,7 +3618,6 @@ function drawMonsterByShape(e) {
   ctx.fillStyle = fill;
 
   if (e.shapeType === "wolf") {
-    // 狼・獣型（四つ足＋耳＋尾）
     ctx.beginPath();
     ctx.ellipse(0, 0, e.r * 1.05, e.r * 0.68, 0, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
@@ -2911,14 +3626,12 @@ function drawMonsterByShape(e) {
     ctx.moveTo(e.r * 0.2, -e.r * 0.5);  ctx.lineTo(e.r * 0.5, -e.r * 1.15);  ctx.lineTo(e.r * 0.7, -e.r * 0.55);
     ctx.fill(); ctx.stroke();
   } else if (e.shapeType === "golem") {
-    // ゴーレム・巨岩型（角張った肩と太い腕）
     ctx.beginPath();
     ctx.roundRect(-e.r * 0.95, -e.r * 0.9, e.r * 1.9, e.r * 1.7, 4);
     ctx.fill(); ctx.stroke();
     ctx.fillRect(-e.r * 1.25, -e.r * 0.5, e.r * 0.35, e.r * 1.1);
     ctx.fillRect(e.r * 0.9, -e.r * 0.5, e.r * 0.35, e.r * 1.1);
   } else if (e.shapeType === "jellyfish") {
-    // クラゲ・触手型（傘＋垂れる触手）
     ctx.beginPath();
     ctx.arc(0, -e.r * 0.2, e.r * 0.9, Math.PI, Math.PI * 2);
     ctx.closePath();
@@ -2929,7 +3642,6 @@ function drawMonsterByShape(e) {
       ctx.beginPath(); ctx.moveTo(tx, -e.r * 0.2); ctx.lineTo(tx + 3, e.r * 0.85); ctx.stroke();
     }
   } else if (e.shapeType === "bird") {
-    // 鳥・翼型（左右に広がる翼＋嘴）
     ctx.beginPath();
     ctx.ellipse(0, 0, e.r * 0.7, e.r * 0.65, 0, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
@@ -2938,7 +3650,6 @@ function drawMonsterByShape(e) {
     ctx.moveTo(e.r * 0.5, 0);  ctx.lineTo(e.r * 1.35, -e.r * 0.55);  ctx.lineTo(e.r * 0.6, e.r * 0.3);
     ctx.fill(); ctx.stroke();
   } else if (e.shapeType === "crocodile") {
-    // ワニ・爬虫類型（長い胴体＋背びれ）
     ctx.beginPath();
     ctx.roundRect(-e.r * 1.15, -e.r * 0.55, e.r * 2.3, e.r * 1.05, 5);
     ctx.fill(); ctx.stroke();
@@ -2946,7 +3657,6 @@ function drawMonsterByShape(e) {
       ctx.beginPath(); ctx.moveTo(sx, -e.r * 0.55); ctx.lineTo(sx + 4, -e.r * 0.95); ctx.lineTo(sx + 8, -e.r * 0.55); ctx.fill();
     }
   } else if (e.shapeType === "dragon") {
-    // 飛竜型（角＋翼＋尾）
     ctx.beginPath();
     ctx.ellipse(0, 0, e.r * 0.95, e.r * 0.72, 0, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
@@ -2955,7 +3665,6 @@ function drawMonsterByShape(e) {
     ctx.moveTo(e.r * 0.3, -e.r * 0.5);  ctx.lineTo(e.r * 1.2, -e.r * 1.1);  ctx.lineTo(e.r * 0.8, 0);
     ctx.fill(); ctx.stroke();
   } else if (e.shapeType === "boss") {
-    // エリア覇王型（威厳ある冠/角＋大型ボディ）
     ctx.beginPath();
     ctx.arc(0, 0, e.r, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
@@ -2966,18 +3675,27 @@ function drawMonsterByShape(e) {
     ctx.closePath();
     ctx.fill(); ctx.stroke();
   } else {
-    // 精霊・浮遊型（ひし形/光輪）
     ctx.beginPath();
     ctx.moveTo(0, -e.r); ctx.lineTo(e.r * 0.9, 0); ctx.lineTo(0, e.r); ctx.lineTo(-e.r * 0.9, 0);
     ctx.closePath();
     ctx.fill(); ctx.stroke();
   }
 
+  // 上/下向きの視線アクセント
+  if (dir === "up") {
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath(); ctx.arc(0, -e.r * 0.55, 2.5, 0, Math.PI * 2); ctx.fill();
+  } else if (dir === "down") {
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.arc(0, e.r * 0.45, 2.5, 0, Math.PI * 2); ctx.fill();
+  }
+
   ctx.restore();
 }
 
 function drawCompanionPet() {
-  const pet = getActivePet();
+  const petEff = getActivePetEffectiveStats();
+  const pet = petEff.pet;
   if (!pet) return;
   const px = state.petEntity.x;
   const py = state.petEntity.y;
@@ -2992,7 +3710,14 @@ function drawCompanionPet() {
   ctx.ellipse(0, 0, 10, 7, 0, 0, Math.PI * 2);
   ctx.fill(); ctx.stroke();
 
-  // 耳/翼の簡易アクセント
+  if (petEff.gear) {
+    ctx.strokeStyle = "#fbbf24";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 13, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
   ctx.beginPath();
   ctx.moveTo(-5, -5); ctx.lineTo(-7, -11); ctx.lineTo(-1, -6);
   ctx.moveTo(3, -5);  ctx.lineTo(5, -11);  ctx.lineTo(7, -6);
@@ -3000,7 +3725,7 @@ function drawCompanionPet() {
 
   ctx.fillStyle = "#fef08a";
   ctx.font = "bold 9px sans-serif";
-  ctx.fillText(`🐾${pet.name}`, -18, -14);
+  ctx.fillText(`🐾${pet.name}${petEff.gear ? "★" : ""}`, -20, -14);
 
   ctx.restore();
 }
@@ -3074,10 +3799,10 @@ function drawWorld() {
 
   ctx.strokeStyle = "rgba(255,255,255,0.04)";
   ctx.lineWidth = 1;
-  for (let x = 0; x <= WORLD_W; x += 90) {
+  for (let x = 0; x <= WORLD_W; x += 120) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); ctx.stroke();
   }
-  for (let y = 0; y <= WORLD_H; y += 90) {
+  for (let y = 0; y <= WORLD_H; y += 120) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
   }
 
@@ -3100,7 +3825,7 @@ function drawWorld() {
   ctx.fill(); ctx.stroke();
   ctx.fillStyle = "#86efac";
   ctx.font = "bold 12px sans-serif";
-  ctx.fillText("中央：銀狐の拠点（HP回復・補給・BOX）", CAMP.x - 115, CAMP.y - CAMP.r - 10);
+  ctx.fillText("街・銀狐の拠点（売却・補給・BOX50枠）", CAMP.x - 115, CAMP.y - CAMP.r - 10);
 
   ctx.fillStyle = "rgba(251, 191, 36, 0.22)";
   ctx.strokeStyle = "#fbbf24";
@@ -3110,12 +3835,12 @@ function drawWorld() {
   ctx.fill(); ctx.stroke();
   ctx.fillStyle = "#fde68a";
   ctx.font = "bold 11px sans-serif";
-  ctx.fillText("🏪 拠点商店 (B)", SHOP_POS.x - 36, SHOP_POS.y - 22);
+  ctx.fillText("🏪 街の商店 (B)", SHOP_POS.x - 36, SHOP_POS.y - 22);
 
   const curZ = getZoneAt(state.player.x, state.player.y);
   ctx.fillStyle = curZ.accent;
   ctx.font = "bold 14px sans-serif";
-  ctx.fillText(`【${curZ.name}】 基準Lv.${curZ.lvMin}〜${curZ.lvMax}（48種図鑑・広域3倍マップ）`, camX + 16, camY + 26);
+  ctx.fillText(`【${curZ.name}】 基準Lv.${curZ.lvMin}〜${curZ.lvMax}（オープンワールド広域探索）`, camX + 16, camY + 26);
 
   for (const d of state.drops) {
     ctx.fillStyle = d.item.rarity === "Mythic" ? "#fbbf24" : d.item.rarity === "Epic" ? "#c084fc" : "#60a5fa";
@@ -3296,7 +4021,21 @@ function drawSkillMap() {
   ctx.font = "10px sans-serif";
   ctx.fillText("右:物理 / 下:近距離 / 左:遠距離 / 上:魔法（全113ノード・7リング）", 22, 46);
   ctx.fillStyle = "#94a3b8";
-  ctx.fillText("ドラッグ移動 / ホイール拡大縮小 / ノード選択→SP割振り・技セット", 22, 60);
+  ctx.fillText("ドラッグ移動 / ホイール拡大縮小 / 100方向×100段階(10,000マス) Nキーで1SP割振", 22, 60);
+  const tInfo = getSkillTileInfo(state.selectedTileDirIdx, state.selectedTileStepIdx);
+  const tOwned = Array.isArray(state.unlockedSkillTiles) && state.unlockedSkillTiles.includes(tInfo.key);
+  ctx.fillStyle = "rgba(15, 23, 42, 0.90)";
+  ctx.fillRect(12, canvas.height - 72, 540, 60);
+  ctx.strokeStyle = "#fbbf24";
+  ctx.strokeRect(12, canvas.height - 72, 540, 60);
+  ctx.fillStyle = "#fde68a";
+  ctx.font = "bold 11px sans-serif";
+  ctx.fillText(`選択マス: ${tInfo.title} [${tOwned ? "習得済" : "未習得 / Nキーで1SP割振"}]`, 22, canvas.height - 52);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "10px sans-serif";
+  ctx.fillText(tInfo.desc, 22, canvas.height - 34);
+  ctx.fillStyle = "#93c5fd";
+  ctx.fillText(`上限: Lv.${MAX_PLAYER_LEVEL} / 最大${MAX_SKILL_POINTS_CAP}SP（現在 Lv.${state.lv} / 所持 ${state.sp}SP）`, 22, canvas.height - 18);
   ctx.restore();
 }
 
@@ -3334,6 +4073,26 @@ window.addEventListener("keydown", e => {
   }
   if (e.code === "KeyB") {
     openShopModal();
+    return;
+  }
+  if (e.code === "KeyJ") {
+    openJobModal();
+    return;
+  }
+  if (e.code === "KeyD") {
+    openDungeonModal();
+    return;
+  }
+  if (e.code === "KeyK") {
+    openMegaEncyclopediaModal();
+    return;
+  }
+  if (e.code === "KeyN") {
+    allocateSelectedSkillTile();
+    return;
+  }
+  if (e.code === "KeyF") {
+    openFreedomModal();
     return;
   }
   if (e.code === "KeyM") {
@@ -3445,8 +4204,931 @@ if (initialFox) {
   state.activePetId = initialFox.id;
 }
 
+function getAllJobs() {
+  return [...state.customJobs, ...JOB_CATALOG];
+}
+
+function getCurrentJob() {
+  const all = getAllJobs();
+  return all.find(j => j.id === state.jobId) || all[0];
+}
+
+function openJobModal() {
+  renderJobModal();
+  document.getElementById("jobModal").style.display = "flex";
+}
+
+function closeJobModal() {
+  document.getElementById("jobModal").style.display = "none";
+}
+
+function equipJobById(jobId) {
+  const all = getAllJobs();
+  const job = all.find(j => j.id === jobId);
+  if (!job) return;
+  state.jobId = job.id;
+  const st = getComputedStats();
+  state.player.hp = Math.min(st.maxHp, Math.max(state.player.hp, Math.round(st.maxHp * 0.6)));
+  logMsg(`💼 職業「${job.name}」(${job.category}) に転職しました！`, "log-rare");
+  renderUI();
+  renderJobModal();
+}
+
+function createAndEquipCustomJob() {
+  const nameEl = document.getElementById("customJobNameInput");
+  const catEl = document.getElementById("customJobCategorySelect");
+  const focusEl = document.getElementById("customJobStatFocusSelect");
+  const rawName = (nameEl && nameEl.value ? nameEl.value.trim() : "") || "自由開拓者";
+  const cat = catEl ? catEl.value : "融合・自由職";
+  const focus = focusEl ? focusEl.value : "balanced";
+
+  const bonusMap = {
+    atk:      { atk: 14, def: 5,  crit: 8,  luck: 6,  spd: 14, hp: 15 },
+    def:      { atk: 6,  def: 15, crit: 4,  luck: 6,  spd: 8,  hp: 45 },
+    luck:     { atk: 7,  def: 6,  crit: 9,  luck: 15, spd: 22, hp: 15 },
+    balanced: { atk: 10, def: 9,  crit: 8,  luck: 10, spd: 15, hp: 22 }
+  };
+  const b = bonusMap[focus] || bonusMap.balanced;
+
+  const newJob = {
+    id: `j_custom_${Date.now().toString(36)}`,
+    name: rawName,
+    category: cat,
+    atk: b.atk,
+    def: b.def,
+    crit: b.crit,
+    luck: b.luck,
+    spd: b.spd,
+    hp: b.hp,
+    desc: `あなたが創り出したオリジナル職業「${rawName}」(${focus})`
+  };
+  state.customJobs.unshift(newJob);
+  state.jobId = newJob.id;
+  if (nameEl) nameEl.value = "";
+  logMsg(`★ オリジナル職業「${newJob.name}」を作成し転職しました！`, "log-rare");
+  renderUI();
+  renderJobModal();
+}
+
+function renderJobModal() {
+  const curJob = getCurrentJob();
+  document.getElementById("jobModalCurrentName").textContent = `${curJob.name} [${curJob.category}]`;
+  document.getElementById("jobModalCurrentBonus").textContent =
+    `ATK+${curJob.atk} / DEF+${curJob.def} / CRIT+${curJob.crit}% / LUCK+${curJob.luck} / SPD+${curJob.spd} / HP+${curJob.hp}`;
+  document.getElementById("jobModalCurrentDesc").textContent = curJob.desc;
+
+  const categories = ["all", "ファンタジー職", "現実・テック職", "現実・社会/専門職", "現実・表現/職人", "融合・自由職"];
+  const catBar = document.getElementById("jobCategoryFilterButtons");
+  catBar.innerHTML = "";
+  for (const c of categories) {
+    const b = document.createElement("button");
+    b.className = `mini-btn ${state.jobFilterCategory === c ? "accent" : ""}`;
+    b.textContent = c === "all" ? `全職 (${getAllJobs().length})` : c;
+    b.onclick = () => { state.jobFilterCategory = c; renderJobModal(); };
+    catBar.appendChild(b);
+  }
+
+  const qEl = document.getElementById("jobSearchInput");
+  const q = (qEl && qEl.value ? qEl.value.trim().toLowerCase() : "");
+  const list = document.getElementById("jobCatalogList");
+  list.innerHTML = "";
+
+  const items = getAllJobs().filter(j => {
+    const catOk = state.jobFilterCategory === "all" || j.category === state.jobFilterCategory;
+    const qOk = !q || j.name.toLowerCase().includes(q) || j.desc.toLowerCase().includes(q) || j.category.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+
+  for (const j of items) {
+    const isCur = j.id === state.jobId;
+    const row = document.createElement("div");
+    row.className = "item-row";
+    row.innerHTML = `<div><strong style="color:${isCur ? "#fde68a" : "#93c5fd"};">${j.name}</strong> <span class="pill">${j.category}</span> <span style="color:#86efac;">ATK+${j.atk} DEF+${j.def} CRIT+${j.crit}% LUCK+${j.luck} SPD+${j.spd}</span><div style="color:#cbd5e1;font-size:10px;margin-top:2px;">${j.desc}</div></div>`;
+    const btn = document.createElement("button");
+    btn.className = isCur ? "mini-btn mirror" : "mini-btn accent";
+    btn.textContent = isCur ? "現職中" : "転職";
+    btn.onclick = () => equipJobById(j.id);
+    row.appendChild(btn);
+    list.appendChild(row);
+  }
+}
+
+function updateCustomIdentity() {
+  const nEl = document.getElementById("charNameInput");
+  const tEl = document.getElementById("charTitleInput");
+  if (nEl) state.appearance.charName = nEl.value;
+  if (tEl) state.appearance.charTitle = tEl.value;
+  renderUI();
+}
+
+function updateCustomColors() {
+  const skEl = document.getElementById("skinColorPicker");
+  const eyEl = document.getElementById("eyeColorPicker");
+  const hrEl = document.getElementById("hairColorPicker");
+  const otEl = document.getElementById("outfitColorPicker");
+  if (skEl && skEl.value) state.appearance.skinColor = skEl.value;
+  if (eyEl && eyEl.value) state.appearance.eyeColor = eyEl.value;
+  if (hrEl && hrEl.value) state.appearance.hairColor = hrEl.value;
+  if (otEl && otEl.value) state.appearance.outfitColor = otEl.value;
+}
+
+const origApplyRacePreset = applyRacePreset;
+applyRacePreset = function(preset) {
+  origApplyRacePreset(preset);
+  state.appearance.skinColor = preset.skinColor || "#fde68a";
+  state.appearance.eyeColor = preset.eyeColor || "#0f172a";
+  const skEl = document.getElementById("skinColorPicker");
+  const eyEl = document.getElementById("eyeColorPicker");
+  const hrEl = document.getElementById("hairColorPicker");
+  const otEl = document.getElementById("outfitColorPicker");
+  if (skEl) skEl.value = state.appearance.skinColor;
+  if (eyEl) eyEl.value = state.appearance.eyeColor;
+  if (hrEl) hrEl.value = state.appearance.hairColor;
+  if (otEl) otEl.value = state.appearance.outfitColor;
+};
+
+const origRenderAppearanceModal = renderAppearanceModal;
+renderAppearanceModal = function() {
+  origRenderAppearanceModal();
+  const nEl = document.getElementById("charNameInput");
+  const tEl = document.getElementById("charTitleInput");
+  const skEl = document.getElementById("skinColorPicker");
+  const eyEl = document.getElementById("eyeColorPicker");
+  const hrEl = document.getElementById("hairColorPicker");
+  const otEl = document.getElementById("outfitColorPicker");
+  if (nEl && document.activeElement !== nEl) nEl.value = state.appearance.charName || "";
+  if (tEl && document.activeElement !== tEl) tEl.value = state.appearance.charTitle || "";
+  if (skEl) skEl.value = state.appearance.skinColor || "#fde68a";
+  if (eyEl) eyEl.value = state.appearance.eyeColor || "#0f172a";
+  if (hrEl) hrEl.value = state.appearance.hairColor || "#e2e8f0";
+  if (otEl) otEl.value = state.appearance.outfitColor || "#2563eb";
+};
+
+
+const DUNGEON_CATALOG = [
+  { id: "dg_ruin",    name: "古代遺跡ダンジョン",   theme: "#34d399", bg: "#11211b", baseLv: 2,  desc: "苔と石碑が眠る広大な地下遺跡。古の遺物と魔物が待ち受ける" },
+  { id: "dg_magma",   name: "溶岩魔導坑道",       theme: "#fb923c", bg: "#241412", baseLv: 6,  desc: "地熱と魔導炉が渦巻く灼熱の坑道。高火力・高ドロップ" },
+  { id: "dg_abyssal", name: "深海水晶洞窟",       theme: "#38bdf8", bg: "#0e1d2b", baseLv: 9,  desc: "発光する結晶が照らす海中洞窟。水棲の魔物と霊玉が集う" },
+  { id: "dg_crypt",   name: "霧の地下墓地",       theme: "#c084fc", bg: "#1c1429", baseLv: 12, desc: "静寂と霊気に包まれた地下回廊。希少装備を狙いやすい" },
+  { id: "dg_cyber",   name: "ネオン電脳深層",     theme: "#f472b6", bg: "#211226", baseLv: 15, desc: "現実の電脳空間と幻想が交錯する融合ダンジョン" },
+  { id: "dg_fox_laby",name: "銀狐の試練迷宮",     theme: "#fde047", bg: "#221e12", baseLv: 18, desc: "霊狐の導きが試される高難度・高報酬の試練ダンジョン" }
+];
+
+state.dungeon = {
+  active: false,
+  dungeonId: null,
+  floor: 1,
+  floorKills: 0,
+  floorGoal: 4,
+  savedSurfacePos: null
+};
+state.freedomSpeedBonus = 0;
+
+function getDungeonById(id) {
+  return DUNGEON_CATALOG.find(d => d.id === id) || DUNGEON_CATALOG[0];
+}
+
+function openDungeonModal() {
+  renderDungeonModal();
+  document.getElementById("dungeonModal").style.display = "flex";
+}
+
+function closeDungeonModal() {
+  document.getElementById("dungeonModal").style.display = "none";
+}
+
+function enterDungeon(dungeonId, floorNum = 1) {
+  const dg = getDungeonById(dungeonId);
+  const fNum = Math.max(1, Math.min(5, Number(floorNum) || 1));
+  if (!state.dungeon.active) {
+    state.dungeon.savedSurfacePos = { x: state.player.x, y: state.player.y };
+  }
+  state.dungeon.active = true;
+  state.dungeon.dungeonId = dg.id;
+  state.dungeon.floor = fNum;
+  state.dungeon.floorKills = 0;
+  state.dungeon.floorGoal = 3 + fNum;
+
+  state.player.x = CAMP.x;
+  state.player.y = CAMP.y;
+  spawnDungeonFloorEnemies(dg, fNum);
+  setViewMode("world");
+  closeDungeonModal();
+  logMsg(`🕳 「${dg.name}・第${fNum}層」に突入！目標: 魔物${state.dungeon.floorGoal}体討伐`, "log-rare");
+  renderUI();
+}
+
+function exitDungeonToSurface() {
+  if (!state.dungeon.active) {
+    logMsg("すでに地上オープンワールドにいます。");
+    return;
+  }
+  const dg = getDungeonById(state.dungeon.dungeonId);
+  const sp = state.dungeon.savedSurfacePos || { x: CAMP.x, y: CAMP.y };
+  state.dungeon.active = false;
+  state.dungeon.dungeonId = null;
+  state.player.x = sp.x;
+  state.player.y = sp.y;
+  populateWorldEnemies();
+  closeDungeonModal();
+  logMsg(`⬆ 「${dg.name}」から地上オープンワールドへ帰還しました`, "log-sys");
+  renderUI();
+}
+
+function spawnDungeonFloorEnemies(dg, floorNum) {
+  state.enemies = [];
+  const lv = Math.max(1, dg.baseLv + (floorNum - 1) * 2);
+  const zonePool = MONSTER_DEX_CATALOG.filter(m => !m.isBoss);
+  const count = 8 + floorNum * 2;
+  for (let i = 0; i < count; i++) {
+    const dex = zonePool[(i + floorNum * 3) % zonePool.length];
+    const ang = (i / count) * Math.PI * 2;
+    const rad = 260 + (i % 4) * 190;
+    const ex = CAMP.x + Math.cos(ang) * rad;
+    const ey = CAMP.y + Math.sin(ang) * rad;
+    const maxHp = Math.round(45 + lv * 24);
+    state.enemies.push({
+      dexId: dex.id,
+      zoneId: dex.zoneId,
+      name: `Lv.${lv} ${dex.roleName}`,
+      roleName: dex.roleName,
+      shapeType: dex.shapeType,
+      color: dg.theme || dex.color,
+      petGearId: dex.petGearId || null,
+      lv,
+      isBoss: false,
+      homeX: ex, homeY: ey,
+      x: ex, y: ey,
+      r: 17,
+      hp: maxHp,
+      maxHp,
+      atk: Math.round(8 + lv * 3.6),
+      def: Math.round(2 + lv * 1.8),
+      spd: 86 + lv * 4,
+      facingDir: "left",
+      hitFlash: 0,
+      atkCd: 0.7,
+      respawnTimer: 0
+    });
+  }
+}
+
+function checkDungeonFloorClear() {
+  if (!state.dungeon.active) return;
+  if (state.dungeon.floorKills >= state.dungeon.floorGoal) {
+    const dg = getDungeonById(state.dungeon.dungeonId);
+    const curFloor = state.dungeon.floor;
+    const bonusGold = 90 * curFloor;
+    const bonusSp = curFloor >= 3 ? 1 : 0;
+    state.gold += bonusGold;
+    state.sp += bonusSp;
+    const rewardGear = rollItem(Math.max(1, dg.baseLv + curFloor), 14);
+    state.inventory.push(rewardGear);
+    logMsg(`★ 「${dg.name}・第${curFloor}層」踏破！報酬: +${bonusGold}G${bonusSp ? " / SP+1" : ""} / 装備「${rewardGear.name}」`, "log-rare");
+
+    if (curFloor < 5) {
+      enterDungeon(dg.id, curFloor + 1);
+    } else {
+      state.dungeon.floorKills = 0;
+      state.dungeon.floorGoal = 5;
+      spawnDungeonFloorEnemies(dg, curFloor);
+      logMsg(`◆ 「${dg.name}・第5層」最深部周回モード突入！`, "log-sys");
+    }
+  }
+}
+
+function renderDungeonModal() {
+  const statusBox = document.getElementById("dungeonStatusBox");
+  if (state.dungeon.active) {
+    const dg = getDungeonById(state.dungeon.dungeonId);
+    statusBox.innerHTML = `<strong style="color:#fde68a;">● ダンジョン探索中: ${dg.name}（第${state.dungeon.floor}層）</strong> — 階層討伐: <strong>${state.dungeon.floorKills} / ${state.dungeon.floorGoal}</strong>`;
+  } else {
+    statusBox.innerHTML = `<strong style="color:#86efac;">● 地上オープンワールド滞在中</strong> — 好きなダンジョンを選んで潜れます。`;
+  }
+
+  const fSel = document.getElementById("dungeonFloorSelect");
+  const startFloor = fSel ? Number(fSel.value) : 1;
+  const list = document.getElementById("dungeonCatalogList");
+  list.innerHTML = "";
+  for (const dg of DUNGEON_CATALOG) {
+    const row = document.createElement("div");
+    row.className = "item-row";
+    row.innerHTML = `<div><strong style="color:${dg.theme};">${dg.name}</strong> <span class="pill">基準Lv.${dg.baseLv}〜</span><div style="color:#cbd5e1;font-size:10px;margin-top:2px;">${dg.desc}</div></div>`;
+    const btn = document.createElement("button");
+    btn.className = "mini-btn accent";
+    btn.textContent = `第${startFloor}層へ潜入`;
+    btn.onclick = () => enterDungeon(dg.id, startFloor);
+    row.appendChild(btn);
+    list.appendChild(row);
+  }
+}
+
+function openFreedomModal() {
+  const box = document.getElementById("fastTravelButtons");
+  box.innerHTML = "";
+  const spots = [
+    { label: "中央: 銀狐の拠点", x: CAMP.x, y: CAMP.y },
+    { label: "東: 翠嵐の大森林", x: CAMP.x + 9500, y: CAMP.y },
+    { label: "北: 黒曜の霊峰群", x: CAMP.x, y: CAMP.y - 9500 },
+    { label: "西: 群青の外洋", x: CAMP.x - 9500, y: CAMP.y },
+    { label: "南: 急流の大河域", x: CAMP.x, y: CAMP.y + 9500 },
+    { label: "外縁: 北西観測所", x: CAMP.x - 16000, y: CAMP.y - 12000 },
+    { label: "外縁: 南東忘却遺構", x: CAMP.x + 16000, y: CAMP.y + 12000 }
+  ];
+  for (const sp of spots) {
+    const b = document.createElement("button");
+    b.className = "mini-btn";
+    b.textContent = sp.label;
+    b.onclick = () => {
+      if (state.dungeon.active) {
+        state.dungeon.active = false;
+        state.dungeon.dungeonId = null;
+        populateWorldEnemies();
+      }
+      state.player.x = sp.x;
+      state.player.y = sp.y;
+      setViewMode("world");
+      closeFreedomModal();
+      logMsg(`🧭 自由ファストトラベル: ${sp.label} へ移動しました`, "log-sys");
+      renderUI();
+    };
+    box.appendChild(b);
+  }
+  document.getElementById("freedomModal").style.display = "flex";
+}
+
+function closeFreedomModal() {
+  document.getElementById("freedomModal").style.display = "none";
+}
+
+function freedomGrantResources(lvAdd, goldAdd, spAdd) {
+  state.lv += lvAdd;
+  state.gold += goldAdd;
+  state.sp += spAdd;
+  const st = getComputedStats();
+  state.player.hp = st.maxHp;
+  logMsg(`🧭 自由設定適用: Lv+${lvAdd} / +${goldAdd}G / +${spAdd}SP`, "log-rare");
+  renderUI();
+}
+
+function freedomFullHealAndMirror() {
+  const st = getComputedStats();
+  state.player.hp = st.maxHp;
+  state.potions = Math.max(state.potions, 10);
+  state.hasMagicMirror = true;
+  logMsg("🧭 全回復＆回復薬10個＆永続「帰還の魔法の鏡」を付与しました", "log-rare");
+  renderUI();
+}
+
+function freedomBoostSpeed() {
+  state.freedomSpeedBonus += 80;
+  logMsg(`🧭 自由疾走ブースト適用（追加SPD +${state.freedomSpeedBonus}）`, "log-sys");
+  renderUI();
+}
+
+function freedomSpawnWaveHere() {
+  const pool = MONSTER_DEX_CATALOG.filter(m => !m.isBoss);
+  const lv = Math.max(1, state.lv);
+  for (let i = 0; i < 6; i++) {
+    const dex = pool[Math.floor(Math.random() * pool.length)];
+    const ang = (i / 6) * Math.PI * 2;
+    const rad = 140 + (i % 2) * 70;
+    const ex = Math.max(80, Math.min(WORLD_W - 80, state.player.x + Math.cos(ang) * rad));
+    const ey = Math.max(80, Math.min(WORLD_H - 80, state.player.y + Math.sin(ang) * rad));
+    const maxHp = 45 + lv * 22;
+    state.enemies.push({
+      dexId: dex.id,
+      zoneId: dex.zoneId,
+      name: `Lv.${lv} ${dex.roleName}`,
+      roleName: dex.roleName,
+      shapeType: dex.shapeType,
+      color: dex.color,
+      petGearId: dex.petGearId || null,
+      lv,
+      isBoss: false,
+      homeX: ex, homeY: ey,
+      x: ex, y: ey,
+      r: 17,
+      hp: maxHp,
+      maxHp,
+      atk: 7 + lv * 3,
+      def: 2 + lv * 2,
+      spd: 95,
+      facingDir: "left",
+      hitFlash: 0,
+      atkCd: 0.7,
+      respawnTimer: 0
+    });
+  }
+  logMsg("🧭 周辺に自由討伐用の魔物群を6体召喚しました！", "log-sys");
+}
+
+
+const SAVE_STORAGE_KEY = "TRIGLAV_EB_AUTOSAVE_V00_17";
+const MEGA_MOB_TOTAL = 1000000;
+const MEGA_ITEM_TOTAL = 100000000;
+
+const REAL_AND_FANTASY_CREATURE_SEEDS = [
+  "キタキツネ", "ホッキョクギツネ", "フェネック", "九尾狐", "天狐", "雪豹", "アムールトラ", "ユキヒョウ", "オオカミ", "ハイイロオオカミ",
+  "シロクマ", "マレーグマ", "レッサーパンダ", "ハシビロコウ", "メンフクロウ", "シロフクロウ", "イヌワシ", "コンドル", "ホオジロザメ", "ジンベエザメ",
+  "リュウグウノツカイ", "シーラカンス", "ダイオウイカ", "メンダコ", "アカウミガメ", "オサガメ", "コモドドラゴン", "イリエワニ", "ガラパゴスゾウガメ", "アルマジロ",
+  "センザンコウ", "リカオン", "オセロット", "サーバル", "マヌルネコ", "ベンガルヤマネコ", "リカオン", "カモノハシ", "ハリモグラ", "タスマニアデビル",
+  "グリフォン", "ワイバーン", "バジリスク", "キマイラ", "ケルベロス", "ペガサス", "ユニコーン", "フェニックス", "リヴァイアサン", "ベヒモス",
+  "スフィンクス", "マンティコア", "ヒッポグリフ", "コカトリス", "サラマンダー", "シルフ", "ウンディーネ", "ノーム", "イフリート", "クラーケン",
+  "サイバー狼", "ネオン狐", "量子精霊", "重力ゴーレム", "時空竜", "星屑ワイバーン", "電脳キマイラ", "磁場クラーケン", "銀狐の使徒", "羅針の番人"
+];
+
+const BOSS_MONSTER_ENTRIES = [
+  { id: "b_01", roleName: "【ボス】深淵の古竜イグニス", shapeType: "dragon", color: "#fb7185", desc: "灼熱の息吹と古代魔力を操る深淵の古竜" },
+  { id: "b_02", roleName: "【ボス】星界の裁定者アストリア", shapeType: "boss", color: "#c084fc", desc: "星辰の軌道を曲げ光の裁きを下す星界の支配者" },
+  { id: "b_03", roleName: "【ボス】翠嵐の樹神アルカディア", shapeType: "golem", color: "#34d399", desc: "千年の大樹と精霊群を束ねる森の王" },
+  { id: "b_04", roleName: "【ボス】深海の帝王リヴァイア", shapeType: "jellyfish", color: "#38bdf8", desc: "海溝の潮流と雷撃を操る深海の覇者" },
+  { id: "b_05", roleName: "【ボス】黒曜の魔導巨像タロス", shapeType: "golem", color: "#a855f7", desc: "魔導炉を心臓に持つ超重量級の古代巨像" },
+  { id: "b_06", roleName: "【ボス】急流の龍神スサノオ", shapeType: "dragon", color: "#22d3ee", desc: "荒ぶる大河と嵐を従える水龍神" },
+  { id: "b_07", roleName: "【ボス】ネオン電脳の主コア・ゼロ", shapeType: "boss", color: "#f472b6", desc: "電脳と現実の境界を書き換える融合存在" },
+  { id: "b_08", roleName: "【ボス】銀狐の九尾神王", shapeType: "wolf", color: "#fde047", desc: "九本の尾に霊力と幸運を秘めた神域の狐王" }
+];
+
+const MEGA_ITEM_PREFIXES = ["星界の", "量子", "神域の", "古の", "銀狐の", "深淵の", "翠嵐の", "ネオン", "白銀の", "禁断の"];
+const MEGA_ITEM_CORES = ["霊剣", "魔導書", "インフラコア", "星辰環", "古の羅針", "聖典", "電脳端末", "竜鱗鎧", "精霊石", "秘伝書"];
+const MEGA_ITEM_SUFFIXES = ["MK-I", "MK-II", "α", "Ω", "EX", "零式", "真伝", "神髄", "改", "∞"];
+
+state.monsterDexTab = "normal";
+state.megaTab = "mob";
+state.megaDiscoveredMobIds = []; // 100万図鑑の登録済み番号リスト（配列化してJSON保存対応）
+state.megaDiscoveredItemIds = []; // 1億図鑑の登録済み番号リスト（配列化してJSON保存対応）
+state.lastSavedAt = null;
+
+function switchMonsterDexTab(tab) {
+  state.monsterDexTab = tab;
+  document.getElementById("dexTabNormalBtn").className = `mini-btn ${tab === "normal" ? "accent" : ""}`;
+  document.getElementById("dexTabBossBtn").className = `mini-btn ${tab === "boss" ? "accent" : ""}`;
+  renderMonsterDexList();
+}
+
+function getExpandedNormalMonsters() {
+  const list = [...MONSTER_DEX_CATALOG.filter(m => !m.isBoss)];
+  const zones = ["forest", "mountain", "sea", "river"];
+  const shapes = ["wolf", "golem", "jellyfish", "bird", "crocodile", "spirit", "dragon"];
+  for (let i = 0; i < 96; i++) {
+    const baseName = REAL_AND_FANTASY_CREATURE_SEEDS[i % REAL_AND_FANTASY_CREATURE_SEEDS.length];
+    const zId = zones[i % zones.length];
+    const sh = shapes[i % shapes.length];
+    const id = `m_ext_${i + 1}`;
+    list.push({
+      id,
+      zoneId: zId,
+      roleName: `${baseName}（亜種#${i + 1}）`,
+      shapeType: sh,
+      color: i % 2 === 0 ? "#60a5fa" : "#34d399",
+      isBoss: false,
+      petGearId: i % 5 === 0 ? "pg_charm_fox" : null,
+      desc: `現実と幻想の境界に棲む「${baseName}」の図鑑登録エントリ`
+    });
+  }
+  return list;
+}
+
+function renderMonsterDexList() {
+  const list = document.getElementById("monsterDexList");
+  list.innerHTML = "";
+  const tab = state.monsterDexTab || "normal";
+
+  if (tab === "boss") {
+    document.getElementById("monsterDexCountSummary").textContent = `ボス図鑑: ${BOSS_MONSTER_ENTRIES.length}種`;
+    for (const b of BOSS_MONSTER_ENTRIES) {
+      const kc = state.dexKills[b.id] || 0;
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `<div><strong style="color:${b.color};">${b.roleName}</strong> <span class="pill mirror">BOSS</span><div style="color:#cbd5e1;font-size:10px;margin-top:2px;">${b.desc}</div></div><div style="text-align:right;white-space:nowrap;"><span class="pill" style="color:${kc > 0 ? "#4ade80" : "#94a3b8"};">討伐 ${kc}体</span></div>`;
+      list.appendChild(row);
+    }
+    return;
+  }
+
+  const normalList = getExpandedNormalMonsters();
+  document.getElementById("monsterDexCountSummary").textContent = `通常モンスター図鑑: ${normalList.length}種`;
+  for (const m of normalList) {
+    const kc = state.dexKills[m.id] || 0;
+    const zName = (ZONES.find(z => z.id === m.zoneId) || ZONES[1]).name;
+    const row = document.createElement("div");
+    row.className = "item-row";
+    row.innerHTML = `<div><strong style="color:${m.color};">${m.roleName}</strong> <span class="pill">${zName}</span><div style="color:#cbd5e1;font-size:10px;margin-top:2px;">${m.desc}</div></div><div style="text-align:right;white-space:nowrap;"><span class="pill" style="color:${kc > 0 ? "#4ade80" : "#94a3b8"};">討伐 ${kc}体</span></div>`;
+    list.appendChild(row);
+  }
+}
+
+function formatMegaMobName(num) {
+  const seed = REAL_AND_FANTASY_CREATURE_SEEDS[num % REAL_AND_FANTASY_CREATURE_SEEDS.length];
+  return `No.${String(num).padStart(7, "0")} ${seed}・個体#${num}`;
+}
+
+function formatMegaItemName(num) {
+  const p = MEGA_ITEM_PREFIXES[num % MEGA_ITEM_PREFIXES.length];
+  const c = MEGA_ITEM_CORES[Math.floor(num / 10) % MEGA_ITEM_CORES.length];
+  const s = MEGA_ITEM_SUFFIXES[Math.floor(num / 100) % MEGA_ITEM_SUFFIXES.length];
+  return `No.${String(num).padStart(9, "0")} ${p}${c}【${s}】`;
+}
+
+function registerMegaMobNumber(num) {
+  const clamped = Math.max(1, Math.min(MEGA_MOB_TOTAL, Math.floor(num)));
+  if (!state.megaDiscoveredMobIds.includes(clamped)) {
+    state.megaDiscoveredMobIds.push(clamped);
+  }
+}
+
+function registerMegaItemNumber(num) {
+  const clamped = Math.max(1, Math.min(MEGA_ITEM_TOTAL, Math.floor(num)));
+  if (!state.megaDiscoveredItemIds.includes(clamped)) {
+    state.megaDiscoveredItemIds.push(clamped);
+  }
+}
+
+function discoverMegaMonstersBatch(count = 25) {
+  let added = 0;
+  for (let i = 0; i < count; i++) {
+    const randNum = 1 + Math.floor(Math.random() * MEGA_MOB_TOTAL);
+    const before = state.megaDiscoveredMobIds.length;
+    registerMegaMobNumber(randNum);
+    if (state.megaDiscoveredMobIds.length > before) added += 1;
+  }
+  logMsg(`📚 100万モンスター図鑑: 新規 ${added}種を登録（累計 ${state.megaDiscoveredMobIds.length.toLocaleString()} / 1,000,000）`, "log-rare");
+  saveGameToStorage(false);
+  renderMegaEncyclopediaModal();
+}
+
+function discoverMegaItemsBatch(count = 50) {
+  let added = 0;
+  for (let i = 0; i < count; i++) {
+    const randNum = 1 + Math.floor(Math.random() * MEGA_ITEM_TOTAL);
+    const before = state.megaDiscoveredItemIds.length;
+    registerMegaItemNumber(randNum);
+    if (state.megaDiscoveredItemIds.length > before) added += 1;
+  }
+  logMsg(`📚 1億アイテム図鑑: 新規 ${added}種を登録（累計 ${state.megaDiscoveredItemIds.length.toLocaleString()} / 100,000,000）`, "log-rare");
+  saveGameToStorage(false);
+  renderMegaEncyclopediaModal();
+}
+
+function openMegaEncyclopediaModal() {
+  renderMegaEncyclopediaModal();
+  document.getElementById("megaEncyclopediaModal").style.display = "flex";
+}
+
+function closeMegaEncyclopediaModal() {
+  document.getElementById("megaEncyclopediaModal").style.display = "none";
+}
+
+function switchMegaTab(tab) {
+  state.megaTab = tab;
+  document.getElementById("megaTabMobBtn").className = `mini-btn ${tab === "mob" ? "accent" : ""}`;
+  document.getElementById("megaTabItemBtn").className = `mini-btn ${tab === "item" ? "accent" : ""}`;
+  renderMegaEncyclopediaModal();
+}
+
+function renderMegaEncyclopediaModal() {
+  const mobCnt = state.megaDiscoveredMobIds.length;
+  const itemCnt = state.megaDiscoveredItemIds.length;
+  document.getElementById("megaMobCountLabel").textContent = `${mobCnt.toLocaleString()} / 1,000,000`;
+  document.getElementById("megaMobPctLabel").textContent = `${((mobCnt / MEGA_MOB_TOTAL) * 100).toFixed(4)}%`;
+  document.getElementById("megaItemCountLabel").textContent = `${itemCnt.toLocaleString()} / 100,000,000`;
+  document.getElementById("megaItemPctLabel").textContent = `${((itemCnt / MEGA_ITEM_TOTAL) * 100).toFixed(6)}%`;
+
+  const qEl = document.getElementById("megaSearchInput");
+  const q = (qEl && qEl.value ? qEl.value.trim().toLowerCase() : "");
+  const list = document.getElementById("megaEncyclopediaList");
+  list.innerHTML = "";
+
+  if (state.megaTab === "mob") {
+    const recent = [...state.megaDiscoveredMobIds].reverse().map(n => ({ num: n, label: formatMegaMobName(n) }));
+    const filtered = recent.filter(x => !q || x.label.toLowerCase().includes(q) || String(x.num).includes(q));
+    if (filtered.length === 0) {
+      list.innerHTML = `<div style="color:#94a3b8;font-size:11px;">「+25種 連続調査・登録」を押すか、魔物を倒して100万モンスター図鑑を埋めよう！</div>`;
+      return;
+    }
+    for (const it of filtered.slice(0, 80)) {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `<div><strong style="color:#4ade80;">${it.label}</strong> <span class="pill">登録済</span></div>`;
+      list.appendChild(row);
+    }
+  } else {
+    const recent = [...state.megaDiscoveredItemIds].reverse().map(n => ({ num: n, label: formatMegaItemName(n) }));
+    const filtered = recent.filter(x => !q || x.label.toLowerCase().includes(q) || String(x.num).includes(q));
+    if (filtered.length === 0) {
+      list.innerHTML = `<div style="color:#94a3b8;font-size:11px;">「+50種 連続鑑定・登録」を押すか、装備を拾って1億アイテム図鑑を埋めよう！</div>`;
+      return;
+    }
+    for (const it of filtered.slice(0, 80)) {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `<div><strong style="color:#60a5fa;">${it.label}</strong> <span class="pill">登録済</span></div>`;
+      list.appendChild(row);
+    }
+  }
+}
+
+function openSaveSystemModal() {
+  renderSaveSystemModal();
+  document.getElementById("saveSystemModal").style.display = "flex";
+}
+
+function closeSaveSystemModal() {
+  document.getElementById("saveSystemModal").style.display = "none";
+}
+
+function renderSaveSystemModal() {
+  const box = document.getElementById("saveStatusBox");
+  const hasSave = Boolean(localStorage.getItem(SAVE_STORAGE_KEY));
+  box.innerHTML = `
+    <div><strong>オートセーブ状態:</strong> <span style="color:#4ade80;">有効（定期保存・重要イベント時保存・離脱時保存）</span></div>
+    <div style="margin-top:4px;"><strong>保存データ存在:</strong> ${hasSave ? "あり" : "なし"} ／ <strong>最終保存時刻:</strong> ${state.lastSavedAt || "未保存"}</div>
+    <div style="margin-top:4px;color:#cbd5e1;">現在の進行: Lv.${state.lv} / ${state.gold}G / 討伐${state.kills}体 / 100万図鑑 ${state.megaDiscoveredMobIds.length}件 / 1億図鑑 ${state.megaDiscoveredItemIds.length}件</div>
+  `;
+}
+
+function saveGameToStorage(showLog = false) {
+  try {
+    const payload = {
+      savedAt: new Date().toLocaleTimeString("ja-JP"),
+      lv: state.lv,
+      xp: state.xp,
+      nextXp: state.nextXp,
+      sp: state.sp,
+      gold: state.gold,
+      potions: state.potions,
+      returnItems: state.returnItems,
+      hasMagicMirror: state.hasMagicMirror,
+      kills: state.kills,
+      chapterIdx: state.chapterIdx,
+      jobId: state.jobId,
+      customJobs: state.customJobs,
+      unlockedSkills: Array.from(state.unlockedSkills),
+      equippedSkillArts: state.equippedSkillArts,
+      appearance: state.appearance,
+      cosmeticSlots: state.cosmeticSlots,
+      dexKills: state.dexKills,
+      playerPos: { x: state.player.x, y: state.player.y, hp: state.player.hp },
+      equippedSlots: state.equippedSlots,
+      inventory: state.inventory,
+      itemBox: state.itemBox,
+      petGearInventory: state.petGearInventory,
+      equippedPetGear: state.equippedPetGear,
+      ownedPets: state.ownedPets,
+      activePetId: state.activePetId,
+      megaDiscoveredMobIds: state.megaDiscoveredMobIds,
+      megaDiscoveredItemIds: state.megaDiscoveredItemIds,
+      unlockedSkillTiles: state.unlockedSkillTiles,
+      megaDiscoveredPetIds: state.megaDiscoveredPetIds,
+      activeMegaPetVisualNum: state.activeMegaPetVisualNum
+    };
+    localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(payload));
+    state.lastSavedAt = payload.savedAt;
+    if (showLog) {
+      logMsg(`💾 セーブ完了 (${payload.savedAt}) — リロードしても続きから再開できます`, "log-sys");
+    }
+  } catch (err) {
+    console.warn("Save error:", err);
+  }
+}
+
+function loadGameFromStorage(showLog = false) {
+  try {
+    const raw = localStorage.getItem(SAVE_STORAGE_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data) return false;
+
+    state.lv = data.lv || 1;
+    state.xp = data.xp || 0;
+    state.nextXp = data.nextXp || 50;
+    state.sp = data.sp ?? 3;
+    state.gold = data.gold ?? 100;
+    state.potions = data.potions ?? 3;
+    state.returnItems = data.returnItems ?? 1;
+    state.hasMagicMirror = Boolean(data.hasMagicMirror);
+    state.kills = data.kills || 0;
+    state.chapterIdx = data.chapterIdx || 0;
+    state.jobId = data.jobId || "j_f_adventurer";
+    state.customJobs = Array.isArray(data.customJobs) ? data.customJobs : [];
+    state.unlockedSkills = new Set(Array.isArray(data.unlockedSkills) ? data.unlockedSkills : ["n_core"]);
+    state.equippedSkillArts = Array.isArray(data.equippedSkillArts) ? data.equippedSkillArts : [null, null, null];
+    state.appearance = { ...state.appearance, ...(data.appearance || {}) };
+    state.cosmeticSlots = { ...state.cosmeticSlots, ...(data.cosmeticSlots || {}) };
+    state.dexKills = data.dexKills || {};
+
+    if (data.playerPos) {
+      state.player.x = data.playerPos.x ?? CAMP.x;
+      state.player.y = data.playerPos.y ?? CAMP.y;
+      state.player.hp = data.playerPos.hp ?? state.player.maxHp;
+    }
+    state.equippedSlots = { ...state.equippedSlots, ...(data.equippedSlots || {}) };
+    state.inventory = Array.isArray(data.inventory) ? data.inventory : [];
+    state.itemBox = Array.isArray(data.itemBox) ? data.itemBox : [];
+    state.petGearInventory = Array.isArray(data.petGearInventory) ? data.petGearInventory : [];
+    state.equippedPetGear = data.equippedPetGear || {};
+    if (Array.isArray(data.ownedPets) && data.ownedPets.length > 0) {
+      state.ownedPets = data.ownedPets;
+    }
+    state.activePetId = data.activePetId || "fox";
+    state.megaDiscoveredMobIds = Array.isArray(data.megaDiscoveredMobIds) ? data.megaDiscoveredMobIds : [];
+    state.megaDiscoveredItemIds = Array.isArray(data.megaDiscoveredItemIds) ? data.megaDiscoveredItemIds : [];
+    state.unlockedSkillTiles = Array.isArray(data.unlockedSkillTiles) ? data.unlockedSkillTiles : ["0:0"];
+    state.megaDiscoveredPetIds = Array.isArray(data.megaDiscoveredPetIds) ? data.megaDiscoveredPetIds : [];
+    state.activeMegaPetVisualNum = data.activeMegaPetVisualNum || null;
+    state.lastSavedAt = data.savedAt || "読込済";
+
+    const st = getComputedStats();
+    state.player.hp = Math.min(st.maxHp, Math.max(1, state.player.hp));
+    if (showLog) {
+      logMsg(`💾 セーブデータを読み込みました (Lv.${state.lv} / ${state.gold}G)`, "log-sys");
+    }
+    return true;
+  } catch (err) {
+    console.warn("Load error:", err);
+    return false;
+  }
+}
+
+function resetSavedGameStorage() {
+  localStorage.removeItem(SAVE_STORAGE_KEY);
+  state.lastSavedAt = null;
+  logMsg("💾 セーブデータを削除しました。画面を更新すると初期状態になります。", "log-warn");
+}
+
+window.addEventListener("beforeunload", () => saveGameToStorage(false));
+setInterval(() => saveGameToStorage(false), 12000);
+
+
+const MAX_PLAYER_LEVEL = 1000;
+const MAX_SKILL_POINTS_CAP = 1000;
+const GRID_DIRECTIONS_COUNT = 100;
+const GRID_STEPS_COUNT = 100;
+const TOTAL_SKILL_TILES = GRID_DIRECTIONS_COUNT * GRID_STEPS_COUNT; // 10,000マス
+const MEGA_PET_TOTAL = 100000000; // 1億品種
+
+const MARTIAL_AND_WEAPON_DIRECTIONS = [
+  "柔道・投げ技", "空手・寸勁", "ボクシング・連打", "ムエタイ・肘膝", "BJJ・絞め関節", "合気道・柔制", "テコンドー・蹴技", "カポエイラ・舞蹴", "レスリング・組技", "中国拳法・八卦",
+  "少林拳・剛拳", "詠春拳・寸勁", "太極拳・化勁", "剣術・一刀", "二刀流・交差", "居合術・抜刀", "槍術・突貫", "弓術・連射", "棒術・回転", "薙刀術・大薙",
+  "短剣術・急所", "斧術・破砕", "鞭術・蛇腹", "鎖鎌術・分銅", "銃術・精密弾", "盾術・鉄壁", "体術・無手", "忍術・煙閃", "抜刀居合・神速", "剛柔流・崩し",
+  "クラヴマガ・実戦", "シラット・近接", "サンボ・関節", "剣道・面胴", "フェンシング・刺突", "アーチェリー・長射", "投擲術・飛刃", "格闘・カウンター", "柔術・寝技", "拳法・気功",
+  "抜撃・瞬殺", "双剣術・疾風", "大剣術・重断", "拳銃術・速射", "魔導格闘・詠拳", "精霊剣・共鳴", "星辰拳・連星", "深淵斬・断界", "翠嵐歩・疾走", "岩砕拳・剛力",
+  "水流剣・渦潮", "雷鳴槍・閃電", "炎舞拳・業火", "氷結剣・静寂", "風刃術・旋風", "重力拳・圧縮", "時空斬・跳躍", "霊狐術・幻惑", "古武術・体捌き", "戦場術・制圧",
+  "護身術・捌き", "徒手格闘・ラッシュ", "長柄術・払拭", "弩弓術・貫通", "双槍術・乱舞", "錫杖術・打撃", "扇術・舞撃", "鉄扇術・剛打", "鉤爪術・裂傷", "トンファー・打撃",
+  "ヌンチャク術・連撃", "サイ術・受け流し", "カリ・スティック", "エスクリマ・連打", "クラヴ・制圧", "パンクラス・組打", "相撲・押し出し", "剣戟・連斬", "狙撃術・長間", "跳弾術・反射",
+  "結界術・守護", "呪符術・封縛", "錬金体術・強化", "気弾術・放出", "波動拳・衝撃", "心眼術・見切り", "影分身・幻影", "疾風脚・連蹴", "金剛身・硬化", "天翔剣・空斬",
+  "極意・無双", "奥義・天地", "神技・一閃", "覇道・王剣", "仙術・妙技", "魔道・深淵", "星術・星辰", "理術・万物", "自由流・創始", "銀狐流・極致"
+];
+
+const PET_SPECIES_POOL = [
+  "銀狐", "キタキツネ", "ホッキョクギツネ", "フェネック", "九尾狐", "天狐", "森林狼", "黒狼", "雪狼", "星狼",
+  "ヒグマ", "シロクマ", "パンダ", "レッサーパンダ", "黒猫", "白猫", "シャム猫", "ベンガル猫", "野兎", "雪ウサギ",
+  "森鹿", "トナカイ", "大猪", "カワウソ", "夜コウモリ", "巨象", "ハリネズミ", "森フクロウ", "シロフクロウ", "ハヤブサ",
+  "カラス", "白鳥", "ペンギン", "カメレオン", "ヤモリ", "陸ガメ", "翠蛇", "雨蛙", "サンショウウオ", "錦鯉",
+  "蒼鮫", "オニイトマキ", "岩蟹", "深海ダコ", "カブトムシ", "オオカマキリ", "瑠璃蝶", "蛍", "銀糸グモ", "翠龍の子",
+  "蒼炎の鳳凰", "ユニコーン", "グリフォン", "麒麟", "化け狸", "川童", "孔雀", "玄武の亀", "サイバー狐", "ネオン猫"
+];
+
+const PET_VISUAL_PATTERNS = ["無地", "縞模様", "斑点", "星紋", "グラデ", "霊光", "双色", "幾何学"];
+const PET_VISUAL_ACCESSORIES = ["なし", "鈴首輪", "星冠", "翼飾り", "霊尾", "魔導珠", "紋章帯", "光輪"];
+const PET_VISUAL_COLORS = ["#f8fafc", "#fde68a", "#93c5fd", "#6ee7b7", "#c084fc", "#fb7185", "#38bdf8", "#facc15"];
+
+state.selectedTileDirIdx = 0;   // 0..99 (100方向)
+state.selectedTileStepIdx = 0;  // 0..99 (100段階 -> 合計10,000マス)
+state.unlockedSkillTiles = ["0:0"]; // "dirIdx:stepIdx"
+state.megaDiscoveredPetIds = []; // 1億ペット品種図鑑の登録済み番号リスト
+
+function getSkillTileKey(dirIdx, stepIdx) {
+  return `${dirIdx}:${stepIdx}`;
+}
+
+function getSkillTileInfo(dirIdx, stepIdx) {
+  const dIdx = Math.max(0, Math.min(GRID_DIRECTIONS_COUNT - 1, dirIdx));
+  const sIdx = Math.max(0, Math.min(GRID_STEPS_COUNT - 1, stepIdx));
+  const styleName = MARTIAL_AND_WEAPON_DIRECTIONS[dIdx % MARTIAL_AND_WEAPON_DIRECTIONS.length];
+  const tileNo = dIdx * GRID_STEPS_COUNT + sIdx + 1;
+  const tier = sIdx + 1;
+  const isArtTile = (sIdx + 1) % 10 === 0;
+
+  let bonuses = { atk: 1 + Math.floor(tier / 8), crit: 1 + Math.floor(tier / 20), luck: 1 + Math.floor(tier / 25) };
+  if (dIdx % 4 === 1) bonuses = { spd: 2 + Math.floor(tier / 6), crit: 1 + Math.floor(tier / 15), atk: 1 + Math.floor(tier / 12) };
+  else if (dIdx % 4 === 2) bonuses = { def: 2 + Math.floor(tier / 8), hp: 4 + Math.floor(tier / 4), luck: 1 + Math.floor(tier / 20) };
+  else if (dIdx % 4 === 3) bonuses = { atk: 1 + Math.floor(tier / 10), crit: 2 + Math.floor(tier / 15), luck: 2 + Math.floor(tier / 18) };
+
+  const skillArt = isArtTile ? {
+    id: `tile_art_${dIdx}_${sIdx}`,
+    name: `${styleName.split("・")[0]}・奥義${tier}段`,
+    axis: dIdx % 4 === 0 ? "phys" : (dIdx % 4 === 1 ? "melee" : (dIdx % 4 === 2 ? "ranged" : "magic")),
+    mult: Number((1.5 + tier * 0.03).toFixed(2)),
+    cd: 2.5,
+    range: dIdx % 4 >= 2 ? 340 : 155,
+    isAoE: true
+  } : null;
+
+  return {
+    key: getSkillTileKey(dIdx, sIdx),
+    dirIdx: dIdx,
+    stepIdx: sIdx,
+    tileNo,
+    tier,
+    styleName,
+    title: `${styleName} 第${tier}段 [マス#${tileNo}/10,000]`,
+    cost: 1,
+    bonuses,
+    skillArt,
+    desc: `ATK+${bonuses.atk || 0} DEF+${bonuses.def || 0} CRIT+${bonuses.crit || 0}% LUCK+${bonuses.luck || 0} SPD+${bonuses.spd || 0} HP+${bonuses.hp || 0}${skillArt ? ` / 【技】${skillArt.name}` : ""}`
+  };
+}
+
+function getUnlockedSkillTileBonuses() {
+  let atk = 0, def = 0, crit = 0, luck = 0, spd = 0, hp = 0;
+  const list = Array.isArray(state.unlockedSkillTiles) ? state.unlockedSkillTiles : [];
+  for (const k of list) {
+    const [dStr, sStr] = String(k).split(":");
+    const info = getSkillTileInfo(Number(dStr) || 0, Number(sStr) || 0);
+    atk += info.bonuses.atk || 0;
+    def += info.bonuses.def || 0;
+    crit += info.bonuses.crit || 0;
+    luck += info.bonuses.luck || 0;
+    spd += info.bonuses.spd || 0;
+    hp += info.bonuses.hp || 0;
+  }
+  return { atk, def, crit, luck, spd, hp };
+}
+
+function allocateSelectedSkillTile() {
+  const info = getSkillTileInfo(state.selectedTileDirIdx, state.selectedTileStepIdx);
+  if (!Array.isArray(state.unlockedSkillTiles)) state.unlockedSkillTiles = [];
+  if (state.unlockedSkillTiles.includes(info.key)) {
+    logMsg(`「${info.title}」はすでに習得済みです。`);
+    return;
+  }
+  if (state.sp < info.cost) {
+    logMsg(`SPが足りません（${info.cost}SP必要 / 現在 ${state.sp}SP）。Lv.1000まで1Lvにつき1SP（最大1,000SP）獲得できます。`, "log-warn");
+    return;
+  }
+  state.sp -= info.cost;
+  state.unlockedSkillTiles.push(info.key);
+  if (info.skillArt) {
+    const emptyIdx = state.equippedSkillArts.findIndex(x => x === null);
+    if (emptyIdx !== -1) {
+      state.equippedSkillArts[emptyIdx] = info.skillArt;
+    }
+  }
+  logMsg(`✦ 10,000マスマップ習得: ${info.title}（残りSP: ${state.sp}）`, "log-rare");
+  saveGameToStorage(false);
+  renderUI();
+}
+
+function formatMegaPetVisualSpec(num) {
+  const species = PET_SPECIES_POOL[num % PET_SPECIES_POOL.length];
+  const pattern = PET_VISUAL_PATTERNS[Math.floor(num / 7) % PET_VISUAL_PATTERNS.length];
+  const acc = PET_VISUAL_ACCESSORIES[Math.floor(num / 13) % PET_VISUAL_ACCESSORIES.length];
+  const color = PET_VISUAL_COLORS[num % PET_VISUAL_COLORS.length];
+  return {
+    num,
+    code: `PET-${String(num).padStart(9, "0")}`,
+    species,
+    pattern,
+    acc,
+    color,
+    label: `No.${String(num).padStart(9, "0")} ${species}（${pattern}・${acc}）`
+  };
+}
+
+function registerMegaPetNumber(num) {
+  const clamped = Math.max(1, Math.min(MEGA_PET_TOTAL, Math.floor(num)));
+  if (!Array.isArray(state.megaDiscoveredPetIds)) state.megaDiscoveredPetIds = [];
+  if (!state.megaDiscoveredPetIds.includes(clamped)) {
+    state.megaDiscoveredPetIds.push(clamped);
+  }
+}
+
+function discoverMegaPetsBatch(count = 50) {
+  let added = 0;
+  for (let i = 0; i < count; i++) {
+    const randNum = 1 + Math.floor(Math.random() * MEGA_PET_TOTAL);
+    const before = state.megaDiscoveredPetIds.length;
+    registerMegaPetNumber(randNum);
+    if (state.megaDiscoveredPetIds.length > before) added += 1;
+  }
+  logMsg(`🐾 1億ペット品種図鑑: 新規 ${added}品種＆見た目を登録（累計 ${state.megaDiscoveredPetIds.length.toLocaleString()} / 100,000,000）`, "log-rare");
+  saveGameToStorage(false);
+  renderPetModal();
+}
+
+function equipMegaPetVisualByNum(num) {
+  const spec = formatMegaPetVisualSpec(num);
+  state.activeMegaPetVisualNum = spec.num;
+  logMsg(`🐾 1億品種見た目適用: ${spec.label}`, "log-rare");
+  saveGameToStorage(false);
+  renderPetModal();
+}
+
+resizeCanvasToViewport();
 populateWorldEnemies();
-logMsg("v00.12起動！人型キャラ＆敵シルエット・見た目カスタム・48種モンスター図鑑を追加", "log-sys");
+const loadedSave = loadGameFromStorage(false);
+logMsg(loadedSave ? "v00.17起動！オートセーブ読込完了・100万モンスター図鑑(通常/ボス別タブ)・1億アイテム図鑑" : "v00.17起動！Lv.1000/1000SP・格闘技＆武器術100方向10,000マスマップ・1億品種ペット図鑑＆見た目", "log-sys");
 renderUI();
 requestAnimationFrame(loop);
 </script>
