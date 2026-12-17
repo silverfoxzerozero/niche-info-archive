@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>TRIGLAV-EB Prototype v00.06 | 銀狐の書庫</title>
+<title>TRIGLAV-EB Prototype v00.07 | 銀狐の書庫</title>
 <style>
   * { box-sizing: border-box; user-select: none; }
   body {
@@ -17,7 +17,7 @@
     gap: 10px;
   }
   .top-bar {
-    width: 1180px;
+    width: 1200px;
     max-width: 100%;
     display: flex;
     justify-content: space-between;
@@ -40,10 +40,10 @@
   }
   .controls { color: #a5b1c9; font-size: 11px; }
   .main-wrap {
-    width: 1180px;
+    width: 1200px;
     max-width: 100%;
     display: grid;
-    grid-template-columns: 760px 1fr;
+    grid-template-columns: 780px 1fr;
     gap: 12px;
     align-items: start;
   }
@@ -54,6 +54,31 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: #1c2333;
+    border: 1px solid #35415e;
+    color: #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { border-color: #93c5fd; color: #fff; }
+  .tab-btn.active {
+    background: #1f3347;
+    border-color: #60a5fa;
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35);
   }
   canvas {
     background: #141822;
@@ -115,30 +140,13 @@
   }
   .bar-hp { height: 100%; background: #4ade80; transition: width 0.08s; }
   .bar-xp { height: 100%; background: #60a5fa; transition: width 0.08s; }
-  .skill-list, .inv-list {
+  .inv-list {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    max-height: 150px;
+    max-height: 155px;
     overflow-y: auto;
   }
-  .skill-btn {
-    background: #202738;
-    border: 1px solid #35415e;
-    color: #e6e9f2;
-    border-radius: 6px;
-    padding: 5px 8px;
-    text-align: left;
-    cursor: pointer;
-    font-size: 11px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-  }
-  .skill-btn:hover:not(:disabled) { border-color: #93c5fd; background: #262f44; }
-  .skill-btn.active { border-color: #4ade80; background: #1a3129; }
-  .skill-btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .item-row {
     background: #1f2536;
     border: 1px solid #323c57;
@@ -160,9 +168,9 @@
     border: 1px solid #48567a;
     color: #fff;
     border-radius: 4px;
-    padding: 2px 7px;
+    padding: 3px 8px;
     cursor: pointer;
-    font-size: 10px;
+    font-size: 11px;
   }
   .mini-btn:hover { background: #3c4a6b; }
   .mini-btn.accent {
@@ -204,10 +212,16 @@
     color: #fde68a;
     border: 1px solid #f59e0b;
   }
+  .pill.sp-hot {
+    background: #1e3a2f;
+    color: #86efac;
+    border: 1px solid #4ade80;
+    font-weight: bold;
+  }
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(8, 10, 16, 0.72);
+    background: rgba(8, 10, 16, 0.76);
     display: none;
     align-items: center;
     justify-content: center;
@@ -215,35 +229,53 @@
     padding: 16px;
   }
   .modal-card {
-    width: 520px;
+    width: 620px;
     max-width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
     background: #191f2e;
     border: 1px solid #3c496b;
     border-radius: 10px;
     padding: 16px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
   }
-  .modal-card h3 { margin: 0 0 8px 0; color: #fde68a; font-size: 15px; }
+  .modal-card h3 { margin: 0 0 10px 0; color: #fde68a; font-size: 15px; }
   .modal-card p { margin: 0 0 12px 0; font-size: 13px; line-height: 1.6; color: #dbe2f2; }
-  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .inspector-box {
+    background: #121722;
+    border: 1px solid #2b3650;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
 </style>
 </head>
 <body>
 
 <div class="top-bar">
-  <h1>TRIGLAV-EB Prototype v00.06 <span class="pill">武器種別モーション・フルキーボード対応</span></h1>
-  <div class="controls">移動: WASD/矢印 | 攻撃: Space/Z/J/左クリ | 武器技: E/X/K/右クリ | 装備切替: 1〜5/Tab | 回避: Shift | 帰還: R | 修理: H | 物語: M</div>
+  <h1>TRIGLAV-EB Prototype v00.07 <span class="pill">円形広大スキルマップ・耐久度撤廃</span></h1>
+  <div class="controls">移動: WASD/矢印 | 攻撃: Space/Z/J/左クリ | 武器技: E/X/K/右クリ | マップ切替: G | 装備/状況メニュー: C | 帰還: R</div>
 </div>
 
 <div class="main-wrap">
   <div class="canvas-col">
-    <canvas id="gameCanvas" width="760" height="520"></canvas>
+    <div class="mode-tabs">
+      <button id="tabWorld" class="tab-btn active" onclick="setViewMode('world')">🗺 探索フィールド</button>
+      <button id="tabSkill" class="tab-btn" onclick="setViewMode('skill')">✦ 円形スキルマップ (G) <span id="tabSpBadge" class="pill">SP: 0</span></button>
+      <button class="tab-btn" onclick="openStatusMenuModal()">🛡 装備・習得スキル一覧 (C)</button>
+      <button class="tab-btn" onclick="openStoryModal()">📖 物語/進行 (M)</button>
+    </div>
+
+    <canvas id="gameCanvas" width="780" height="510"></canvas>
+
     <div class="story-banner">
       <div>
         <span class="pill" id="uiZoneBadge">銀狐の拠点</span>
         <strong id="uiQuestTitle">第1章：四方へ開く古の羅針</strong> — <span id="uiQuestDesc">中央拠点から東（森）・北（山）・西（海）・南（川）へ進み、魔物を3体討伐しよう。</span>
       </div>
-      <button class="mini-btn" onclick="openStoryModal()">物語/進行</button>
+      <button class="mini-btn" onclick="openStoryModal()">詳細</button>
     </div>
   </div>
 
@@ -266,11 +298,19 @@
       <div class="bar-bg"><div id="uiHpBar" class="bar-hp" style="width:100%"></div></div>
       <div style="margin-top:6px;">EXP <span id="uiXpText">0/50</span></div>
       <div class="bar-bg"><div id="uiXpBar" class="bar-xp" style="width:0%"></div></div>
-      <div style="margin-top:6px; color:#9fb0cf; font-size:11px;">
-        装備: <span id="uiWeapon">-</span>
+      <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <span style="color:#9fb0cf; font-size:11px;">装備・スキル状況はメニューで確認</span>
+        <button class="mini-btn" onclick="openStatusMenuModal()">装備・スキル状況を開く</button>
       </div>
-      <div style="margin-top:4px; color:#cbd5e1; font-size:11px;">
-        武器スキル(E/X/K): <span id="uiWeaponSkill" style="color:#fde68a;">-</span> ｜ 動作: <span id="uiMoveStyle" style="color:#93c5fd;">-</span>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>選択中スキルノード（クリックで割振り）</span>
+        <button class="mini-btn accent" onclick="setViewMode('skill')">マップを開く</button>
+      </h2>
+      <div id="selectedSkillInspector" class="inspector-box">
+        円形スキルマップ上のノードをクリックすると詳細が表示され、SPを割り振れます。中央の「銀狐の核」から外側へリング状に広がっています。
       </div>
     </div>
 
@@ -285,33 +325,38 @@
         <button id="btnReturnCraft" class="mini-btn" onclick="craftReturnItem()">自作作成 (25G)</button>
       </div>
       <div style="color:#94a3b8; font-size:11px; line-height:1.45;">
-        ・序盤は消耗書（拠点補充・購入・作成・ドロップ）。中盤以降（Lv.4以上または外周エリアの敵撃破時）で「帰還の魔法の鏡」ドロップにより永続帰還へ進化！
+        ・武器耐久度は廃止済み（何度でも気兼ねなく武器を振り回せます）。中盤以降は「帰還の魔法の鏡」で永続帰還に進化！
       </div>
     </div>
 
     <div class="card">
       <h2>
-        <span>スキルマップ（排他選択あり）</span>
-        <span class="pill">どれでも生存可</span>
-      </h2>
-      <div id="skillList" class="skill-list"></div>
-    </div>
-
-    <div class="card">
-      <h2>
         <span>インベントリ（1〜5/Tabでキーボード装備）</span>
-        <button class="mini-btn" onclick="repairEquipped()">武器修理 (50G)</button>
+        <button class="mini-btn" onclick="openStatusMenuModal()">現在の装備確認</button>
       </h2>
       <div id="invList" class="inv-list"></div>
     </div>
 
     <div class="card">
-      <h2><span>遠征・戦闘・物語ログ</span></h2>
+      <h2><span>遠征・戦闘・スキルログ</span></h2>
       <div id="logBox" class="log-box"></div>
     </div>
   </div>
 </div>
 
+<!-- 現在の装備・スキル状況メニューモーダル -->
+<div id="statusMenuModal" class="modal-backdrop" onclick="if(event.target===this)closeStatusMenuModal()">
+  <div class="modal-card">
+    <h3>🛡 現在の装備 ＆ 習得スキル状況</h3>
+    <div id="statusMenuContent" class="inspector-box" style="font-size:12px; line-height:1.65;"></div>
+    <div class="modal-actions">
+      <button class="mini-btn accent" onclick="closeStatusMenuModal(); setViewMode('skill');">円形スキルマップへ (G)</button>
+      <button class="mini-btn" onclick="closeStatusMenuModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- メインストーリーモーダル -->
 <div id="storyModal" class="modal-backdrop" onclick="if(event.target===this)closeStoryModal()">
   <div class="modal-card">
     <h3 id="modalTitle">メインストーリー</h3>
@@ -361,7 +406,7 @@ const STORY_CHAPTERS = [
     ch: 2,
     title: "第2章：東西南北の遺構巡り",
     shortDesc: "拠点から650m以上離れた外周へ進み、魔物を計8体討伐しよう。",
-    detail: "四方それぞれの地に古の遺構と手強い魔物が潜む。武器種ごとのモーション（踏み込み・薙ぎ払い・突き・後退射撃など）を活かしながら前線へ進もう。",
+    detail: "四方それぞれの地に古の遺構と手強い魔物が潜む。レベルアップで得たSPを円形スキルマップに振り、自分だけのビルドを育てよう。",
     targetKills: 8,
     targetDist: 650,
     rewardGold: 200
@@ -370,7 +415,7 @@ const STORY_CHAPTERS = [
     ch: 3,
     title: "第3章：四方の覇者と魔法の鏡",
     shortDesc: "拠点から1000m超の深部へ到達し、魔物を計16体討伐しよう。",
-    detail: "海・山・森・川の最奥には強大な魔物と稀少な【銘】が待つ。中盤以降は「帰還の魔法の鏡」のドロップも狙いながら、自分だけのビルドを研ぎ澄まそう。",
+    detail: "海・山・森・川の最奥には強大な魔物と稀少な【銘】が待つ。中盤以降は「帰還の魔法の鏡」のドロップも狙いながら、外周リングの奥義ノードへ迫ろう。",
     targetKills: 16,
     targetDist: 1000,
     rewardGold: 420
@@ -378,7 +423,7 @@ const STORY_CHAPTERS = [
   {
     ch: 4,
     title: "終章：終わりのない遠征の書",
-    shortDesc: "自由探索フェーズ：古今東西の武器と【銘】を掘り尽くせ。",
+    shortDesc: "自由探索フェーズ：古今東西の武器と円形スキルマップを極めよ。",
     detail: "四方の探索は続き、ハクスラと育成に終わりはない。気になる武器種・スキルルート・【銘】を追求し、自分だけのプレイスタイルを極めよう。",
     targetKills: 999,
     targetDist: 9999,
@@ -386,13 +431,174 @@ const STORY_CHAPTERS = [
   }
 ];
 
-const SKILL_NODES = [
-  { id: "s_heavy", name: "重撃の心得", group: "style", cost: 1, desc: "ATK+8 / ヒットストップ強化", atk: 8, crit: 0, luck: 0, def: 0, hp: 0, hitstop: 0.06 },
-  { id: "s_swift", name: "迅雷の連撃", group: "style", cost: 1, desc: "CRIT+12% / 移動速度+20", atk: 2, crit: 12, luck: 0, def: 0, hp: 0, spd: 20 },
-  { id: "s_ward",  name: "鉄壁と耐久", group: "style", cost: 1, desc: "DEF+8 / MaxHP+25 / 耐久温存", atk: 0, crit: 0, luck: 0, def: 8, hp: 25, saveDur: 0.35 },
-  { id: "s_scav",  name: "銀狐の嗅覚", group: "loot",  cost: 1, desc: "LUCK+12 / 希少【銘】出現率UP", atk: 0, crit: 4, luck: 12, def: 0, hp: 0 },
-  { id: "s_risk",  name: "背水の逆転", group: "loot",  cost: 1, desc: "CRIT+10% / ATK+6（被弾リスク大）", atk: 6, crit: 10, luck: 4, def: -2, hp: 0 }
-];
+// 円形・放射状に広がる広大なスキルマップ（中心ノード + 3重リング・全37ノード）
+// 扇形エリアごとにテーマを配置：
+// - 右上〜右（0°付近）：剛撃・重撃・会心ダメージ系
+// - 右下〜下（90°付近）：疾風・連撃・移動速度・クリティカル率系
+// - 左下〜左（180°付近）：鉄壁・生命・防御・生存系
+// - 左上〜上（270°付近）：銀狐の幸運・ドロップ・爆風/爆発・奥義系
+function buildRadialSkillMap() {
+  const nodes = [];
+  const edges = [];
+
+  nodes.push({
+    id: "n_core",
+    name: "銀狐の核",
+    ring: 0,
+    angleDeg: 0,
+    radius: 0,
+    cost: 0,
+    desc: "全ビルドの起点。ここから四方のリングへ広がる",
+    bonuses: { atk: 3, def: 2, crit: 2, luck: 2, hp: 10 }
+  });
+
+  const ringSpecs = [
+    {
+      ring: 1,
+      radius: 130,
+      cost: 1,
+      items: [
+        { id: "r1_0", name: "剛剣の芽生え", angleDeg: 0,   desc: "ATK+6", bonuses: { atk: 6 } },
+        { id: "r1_1", name: "迅歩の芽生え", angleDeg: 90,  desc: "SPD+16 / CRIT+4%", bonuses: { spd: 16, crit: 4 } },
+        { id: "r1_2", name: "堅守の芽生え", angleDeg: 180, desc: "DEF+6 / MaxHP+20", bonuses: { def: 6, hp: 20 } },
+        { id: "r1_3", name: "銀狐の直感",   angleDeg: 270, desc: "LUCK+8 / CRIT+3%", bonuses: { luck: 8, crit: 3 } }
+      ]
+    },
+    {
+      ring: 2,
+      radius: 255,
+      cost: 1,
+      items: [
+        // 剛撃セクター
+        { id: "r2_0", name: "断ち割り",     angleDeg: -22, desc: "ATK+10 / ヒットストップ+0.02s", bonuses: { atk: 10, hitstop: 0.02 } },
+        { id: "r2_1", name: "重撃の構え",   angleDeg: 22,  desc: "ATK+9 / CRIT+5%", bonuses: { atk: 9, crit: 5 } },
+        // 迅雷セクター
+        { id: "r2_2", name: "疾風の足さばき",angleDeg: 68, desc: "SPD+22 / CRIT+6%", bonuses: { spd: 22, crit: 6 } },
+        { id: "r2_3", name: "連撃の呼吸",   angleDeg: 112, desc: "CRIT+10% / ATK+4", bonuses: { crit: 10, atk: 4 } },
+        // 鉄壁セクター
+        { id: "r2_4", name: "鋼の体躯",     angleDeg: 158, desc: "MaxHP+40 / DEF+5", bonuses: { hp: 40, def: 5 } },
+        { id: "r2_5", name: "不屈の守り",   angleDeg: 202, desc: "DEF+10 / MaxHP+20", bonuses: { def: 10, hp: 20 } },
+        // 銀狐・幸運セクター
+        { id: "r2_6", name: "宝探しの眼",   angleDeg: 248, desc: "LUCK+14 / ATK+4", bonuses: { luck: 14, atk: 4 } },
+        { id: "r2_7", name: "星屑の加護",   angleDeg: 292, desc: "LUCK+10 / CRIT+7% / SPD+12", bonuses: { luck: 10, crit: 7, spd: 12 } }
+      ]
+    },
+    {
+      ring: 3,
+      radius: 385,
+      cost: 2,
+      items: [
+        // 外周リング（各セクター3ノードずつ＝12ノード、リング同士の周回連結あり）
+        { id: "r3_0",  name: "業火の斬撃",   angleDeg: -36, desc: "ATK+16 / ヒットストップ+0.03s", bonuses: { atk: 16, hitstop: 0.03 } },
+        { id: "r3_1",  name: "獅子奮迅",     angleDeg: 0,   desc: "ATK+14 / CRIT+8% / MaxHP+25", bonuses: { atk: 14, crit: 8, hp: 25 } },
+        { id: "r3_2",  name: "破砕の極意",   angleDeg: 36,  desc: "ATK+15 / DEF+5", bonuses: { atk: 15, def: 5 } },
+
+        { id: "r3_3",  name: "神速の歩法",   angleDeg: 64,  desc: "SPD+30 / CRIT+8%", bonuses: { spd: 30, crit: 8 } },
+        { id: "r3_4",  name: "閃刃の連鎖",   angleDeg: 90,  desc: "CRIT+14% / ATK+8 / SPD+14", bonuses: { crit: 14, atk: 8, spd: 14 } },
+        { id: "r3_5",  name: "残像ステップ", angleDeg: 116, desc: "SPD+26 / CRIT+9%", bonuses: { spd: 26, crit: 9 } },
+
+        { id: "r3_6",  name: "金剛の壁",     angleDeg: 144, desc: "DEF+14 / MaxHP+45", bonuses: { def: 14, hp: 45 } },
+        { id: "r3_7",  name: "白銀の巨城",   angleDeg: 180, desc: "MaxHP+70 / DEF+10 / ATK+5", bonuses: { hp: 70, def: 10, atk: 5 } },
+        { id: "r3_8",  name: "揺るがぬ意志", angleDeg: 216, desc: "DEF+13 / SPD+15", bonuses: { def: 13, spd: 15 } },
+
+        { id: "r3_9",  name: "妖狐の秘宝",   angleDeg: 244, desc: "LUCK+20 / CRIT+8%", bonuses: { luck: 20, crit: 8 } },
+        { id: "r3_10", name: "天命の羅針",   angleDeg: 270, desc: "LUCK+18 / ATK+10 / CRIT+8%", bonuses: { luck: 18, atk: 10, crit: 8 } },
+        { id: "r3_11", name: "暁の導き",     angleDeg: 312, desc: "LUCK+15 / ATK+12 / SPD+18", bonuses: { luck: 15, atk: 12, spd: 18 } }
+      ]
+    },
+    {
+      ring: 4,
+      radius: 510,
+      cost: 2,
+      items: [
+        // 最外周リング（12ノード：全ステータス＆特化奥義）
+        { id: "r4_0",  name: "天破の一閃",   angleDeg: -36, desc: "ATK+24 / CRIT+10%", bonuses: { atk: 24, crit: 10 } },
+        { id: "r4_1",  name: "王者の号令",   angleDeg: 0,   desc: "ATK+20 / DEF+10 / MaxHP+50", bonuses: { atk: 20, def: 10, hp: 50 } },
+        { id: "r4_2",  name: "滅却の重圧",   angleDeg: 36,  desc: "ATK+22 / ヒットストップ+0.03s", bonuses: { atk: 22, hitstop: 0.03 } },
+
+        { id: "r4_3",  name: "光速の軌跡",   angleDeg: 64,  desc: "SPD+35 / CRIT+12%", bonuses: { spd: 35, crit: 12 } },
+        { id: "r4_4",  name: "絶技・疾風迅雷",angleDeg: 90, desc: "CRIT+18% / ATK+14 / SPD+20", bonuses: { crit: 18, atk: 14, spd: 20 } },
+        { id: "r4_5",  name: "無限の連撃",   angleDeg: 116, desc: "CRIT+15% / ATK+12", bonuses: { crit: 15, atk: 12 } },
+
+        { id: "r4_6",  name: "不死鳥の心",   angleDeg: 144, desc: "MaxHP+85 / DEF+12", bonuses: { hp: 85, def: 12 } },
+        { id: "r4_7",  name: "絶技・絶対防壁",angleDeg: 180,desc: "DEF+20 / MaxHP+80 / ATK+8", bonuses: { def: 20, hp: 80, atk: 8 } },
+        { id: "r4_8",  name: "鉄壁の守護者", angleDeg: 216, desc: "DEF+16 / MaxHP+50", bonuses: { def: 16, hp: 50 } },
+
+        { id: "r4_9",  name: "神域の鑑定眼", angleDeg: 244, desc: "LUCK+26 / CRIT+10%", bonuses: { luck: 26, crit: 10 } },
+        { id: "r4_10", name: "絶技・銀狐の奇跡",angleDeg:270,desc: "LUCK+25 / ATK+15 / CRIT+12%", bonuses: { luck: 25, atk: 15, crit: 12 } },
+        { id: "r4_11", name: "万象の共鳴",   angleDeg: 312, desc: "ATK+15 / DEF+10 / CRIT+10% / LUCK+15", bonuses: { atk: 15, def: 10, crit: 10, luck: 15 } }
+      ]
+    }
+  ];
+
+  const centerX = 0, centerY = 0;
+  for (const rs of ringSpecs) {
+    for (const it of rs.items) {
+      const rad = (it.angleDeg * Math.PI) / 180;
+      nodes.push({
+        id: it.id,
+        name: it.name,
+        ring: rs.ring,
+        angleDeg: it.angleDeg,
+        radius: rs.radius,
+        x: centerX + Math.cos(rad) * rs.radius,
+        y: centerY + Math.sin(rad) * rs.radius,
+        cost: rs.cost,
+        desc: it.desc,
+        bonuses: it.bonuses
+      });
+    }
+  }
+
+  // 接続エッジ：中心 -> Ring1
+  for (const n1 of nodes.filter(n => n.ring === 1)) {
+    edges.push(["n_core", n1.id]);
+  }
+  // Ring1 -> Ring2（近い角度のノードと接続）
+  const r1 = nodes.filter(n => n.ring === 1);
+  const r2 = nodes.filter(n => n.ring === 2);
+  for (const n2 of r2) {
+    let best = r1[0], bestDiff = 999;
+    for (const n1 of r1) {
+      const d = Math.abs(((n2.angleDeg - n1.angleDeg + 540) % 360) - 180);
+      if (d < bestDiff) { bestDiff = d; best = n1; }
+    }
+    edges.push([best.id, n2.id]);
+  }
+  // Ring2 -> Ring3
+  const r3 = nodes.filter(n => n.ring === 3);
+  for (const n3 of r3) {
+    let best = r2[0], bestDiff = 999;
+    for (const n2 of r2) {
+      const d = Math.abs(((n3.angleDeg - n2.angleDeg + 540) % 360) - 180);
+      if (d < bestDiff) { bestDiff = d; best = n2; }
+    }
+    edges.push([best.id, n3.id]);
+  }
+  // Ring3 -> Ring4
+  const r4 = nodes.filter(n => n.ring === 4);
+  for (const n4 of r4) {
+    let best = r3[0], bestDiff = 999;
+    for (const n3 of r3) {
+      const d = Math.abs(((n4.angleDeg - n3.angleDeg + 540) % 360) - 180);
+      if (d < bestDiff) { bestDiff = d; best = n3; }
+    }
+    edges.push([best.id, n4.id]);
+  }
+  // 同一リング内の周回リンク（迂回ルートを作って探索・ビルドの自由度を高める）
+  for (const rNum of [2, 3, 4]) {
+    const ringNodes = nodes.filter(n => n.ring === rNum).sort((a, b) => a.angleDeg - b.angleDeg);
+    for (let i = 0; i < ringNodes.length; i++) {
+      const cur = ringNodes[i];
+      const nxt = ringNodes[(i + 1) % ringNodes.length];
+      edges.push([cur.id, nxt.id]);
+    }
+  }
+
+  return { nodes, edges };
+}
+
+const SKILL_MAP = buildRadialSkillMap();
 
 const PREFIXES = ["疾風の", "剛力の", "業火の", "静寂の", "銀狐の", "禁忌の", "星屑の", "古の", "潮騒の"];
 
@@ -412,21 +618,27 @@ const WEAPON_TYPES = [
 ];
 
 const state = {
+  viewMode: "world", // "world" | "skill"
   lv: 1,
   xp: 0,
   nextXp: 50,
-  sp: 1,
+  sp: 2,
   gold: 80,
   returnItems: 1,
   hasMagicMirror: false,
   kills: 0,
   chapterIdx: 0,
-  unlockedSkills: new Set(),
+  unlockedSkills: new Set(["n_core"]),
+  selectedSkillId: "r1_0",
+  skillCam: { x: 0, y: 0, zoom: 0.82 },
+  isDraggingSkillMap: false,
+  dragStart: { x: 0, y: 0 },
+  dragMoved: false,
   player: {
     x: CAMP.x, y: CAMP.y, r: 15,
     hp: 100, maxHp: 100,
     baseAtk: 18, baseDef: 6, baseCrit: 12, baseLuck: 5, baseSpd: 205,
-    hitstop: 0.035, saveDurChance: 0.15,
+    hitstop: 0.035,
     facingX: 1, facingY: 0,
     facingDir: "right",
     atkCooldown: 0, slashTimer: 0, slashMaxTimer: 0.15,
@@ -494,6 +706,15 @@ function logMsg(text, cls = "") {
   while (box.children.length > 80) box.removeChild(box.lastChild);
 }
 
+function isSkillReachable(nodeId) {
+  if (state.unlockedSkills.has(nodeId)) return true;
+  for (const [a, b] of SKILL_MAP.edges) {
+    if (a === nodeId && state.unlockedSkills.has(b)) return true;
+    if (b === nodeId && state.unlockedSkills.has(a)) return true;
+  }
+  return false;
+}
+
 function getComputedStats() {
   let atk = state.player.baseAtk;
   let def = state.player.baseDef;
@@ -502,19 +723,17 @@ function getComputedStats() {
   let spd = state.player.baseSpd;
   let maxHp = state.player.maxHp;
   let hitstop = state.player.hitstop;
-  let saveDur = state.player.saveDurChance;
 
   for (const id of state.unlockedSkills) {
-    const n = SKILL_NODES.find(x => x.id === id);
-    if (!n) continue;
-    atk += n.atk || 0;
-    def += n.def || 0;
-    crit += n.crit || 0;
-    luck += n.luck || 0;
-    spd += n.spd || 0;
-    maxHp += n.hp || 0;
-    hitstop += n.hitstop || 0;
-    saveDur += n.saveDur || 0;
+    const n = SKILL_MAP.nodes.find(x => x.id === id);
+    if (!n || !n.bonuses) continue;
+    atk += n.bonuses.atk || 0;
+    def += n.bonuses.def || 0;
+    crit += n.bonuses.crit || 0;
+    luck += n.bonuses.luck || 0;
+    spd += n.bonuses.spd || 0;
+    maxHp += n.bonuses.hp || 0;
+    hitstop += n.bonuses.hitstop || 0;
   }
 
   const eq = state.equipped;
@@ -523,10 +742,9 @@ function getComputedStats() {
   if (wType.spdMult) spd *= wType.spdMult;
 
   if (eq) {
-    const brokenFactor = eq.durability <= 0 ? 0.45 : 1.0;
-    atk = (atk + eq.baseAtk) * (wType.atkMult || 1.0) * brokenFactor;
+    atk = (atk + eq.baseAtk) * (wType.atkMult || 1.0);
     for (const af of eq.affixes) {
-      if (af.key === "ATK") atk += af.val * brokenFactor;
+      if (af.key === "ATK") atk += af.val;
       if (af.key === "DEF") def += af.val;
       if (af.key === "CRIT") crit += af.val;
       if (af.key === "LUCK") luck += af.val;
@@ -537,12 +755,11 @@ function getComputedStats() {
   return {
     atk: Math.max(1, Math.round(atk)),
     def: Math.max(0, Math.round(def)),
-    crit: Math.max(1, Math.min(85, Math.round(crit))),
+    crit: Math.max(1, Math.min(90, Math.round(crit))),
     luck: Math.max(0, Math.round(luck)),
     spd: Math.max(100, Math.round(spd)),
     maxHp: Math.max(30, Math.round(maxHp)),
     hitstop: Math.min(0.14, hitstop),
-    saveDur: Math.min(0.9, saveDur),
     wType
   };
 }
@@ -575,7 +792,6 @@ function rollItem(enemyLv, luck, forcedWeaponKey = null) {
     affixes.push({ key, val });
   }
 
-  const maxDur = 26 + enemyLv * 3 + (rarity === "Mythic" ? 20 : rarity === "Epic" ? 12 : 5);
   return {
     id: Math.random().toString(36).slice(2, 8),
     weaponKey: wType.key,
@@ -583,8 +799,6 @@ function rollItem(enemyLv, luck, forcedWeaponKey = null) {
     rarity,
     lv: enemyLv,
     baseAtk: Math.round((8 + enemyLv * 4.5) * mult),
-    durability: maxDur,
-    maxDur,
     affixes
   };
 }
@@ -683,6 +897,7 @@ function damageEnemy(e, rawMultiplier, stats, labelPrefix = "") {
 }
 
 function performAttack() {
+  if (state.viewMode !== "world") return;
   const p = state.player;
   if (p.atkCooldown > 0) return;
   const stats = getComputedStats();
@@ -702,15 +917,6 @@ function performAttack() {
     p.x -= p.facingX * wType.recoil;
     p.y -= p.facingY * wType.recoil;
     clampPlayerPos(p);
-  }
-
-  if (state.equipped && state.equipped.durability > 0) {
-    if (Math.random() > stats.saveDur) {
-      state.equipped.durability = Math.max(0, state.equipped.durability - 1);
-      if (state.equipped.durability === 0) {
-        logMsg(`⚠ ${state.equipped.name} が破損！威力低下中（Hで修理）`, "log-warn");
-      }
-    }
   }
 
   if (wType.proj) {
@@ -763,6 +969,7 @@ function performAttack() {
 }
 
 function performWeaponSkill() {
+  if (state.viewMode !== "world") return;
   const p = state.player;
   if (p.weaponSkillCooldown > 0) return;
   const stats = getComputedStats();
@@ -844,8 +1051,9 @@ function handleEnemyDefeated(e, stats) {
     state.lv += 1;
     state.sp += 1;
     state.nextXp = Math.round(state.nextXp * 1.35 + 15);
-    state.player.hp = getComputedStats().maxHp;
-    logMsg(`▲ LEVEL UP! Lv.${state.lv}（SP+1 / HP全回復）`, "log-rare");
+    const newMaxHp = getComputedStats().maxHp;
+    state.player.hp = newMaxHp;
+    logMsg(`▲ LEVEL UP! Lv.${state.lv}（SP+1獲得！円形スキルマップで振ろう）`, "log-rare");
   }
 
   if (!state.hasMagicMirror && (e.lv >= 4 || e.zoneId === "sea" || e.zoneId === "river" || e.zoneId === "mountain")) {
@@ -887,6 +1095,7 @@ function useReturnItem() {
   state.player.y = CAMP.y;
   state.player.hp = st.maxHp;
   state.player.invulnTimer = 1.0;
+  setViewMode("world");
   logMsg(state.hasMagicMirror
     ? "✦ 帰還の魔法の鏡が光り、中央の銀狐の拠点へ帰還しました（永続）"
     : "✦ 帰還の魔導書を発動！中央の銀狐の拠点へ帰還しました", "log-sys");
@@ -938,23 +1147,6 @@ function handlePlayerDeath() {
   state.player.invulnTimer = 1.2;
 }
 
-function repairEquipped() {
-  const eq = state.equipped;
-  if (!eq) return;
-  if (eq.durability >= eq.maxDur) {
-    logMsg("武器の耐久は満タンです。");
-    return;
-  }
-  if (state.gold < 50) {
-    logMsg("ゴールドが足りません（50G必要）。", "log-warn");
-    return;
-  }
-  state.gold -= 50;
-  eq.durability = eq.maxDur;
-  logMsg(`🔧 ${eq.name} の耐久を全回復しました！`, "log-sys");
-  renderUI();
-}
-
 function equipItem(idx) {
   const target = state.inventory[idx];
   if (!target) return;
@@ -973,36 +1165,63 @@ function cycleEquipNext() {
   equipItem(0);
 }
 
-function toggleSkill(skillId) {
-  const node = SKILL_NODES.find(n => n.id === skillId);
+function allocateSelectedSkill() {
+  const node = SKILL_MAP.nodes.find(n => n.id === state.selectedSkillId);
   if (!node) return;
-
-  if (state.unlockedSkills.has(skillId)) {
-    state.unlockedSkills.delete(skillId);
-    state.sp += node.cost;
-    const st = getComputedStats();
-    if (state.player.hp > st.maxHp) state.player.hp = st.maxHp;
-    logMsg(`スキル解除: ${node.name} (SP+${node.cost})`);
-    renderUI();
+  if (state.unlockedSkills.has(node.id)) {
+    logMsg(`「${node.name}」はすでに習得済みです。`);
+    return;
+  }
+  if (!isSkillReachable(node.id)) {
+    logMsg(`「${node.name}」はまだ隣接ノードと繋がっていません（手前のリングから経路を繋げよう）。`, "log-warn");
+    return;
+  }
+  if (state.sp < node.cost) {
+    logMsg(`SPが足りません（${node.cost}SP必要 / 現在 ${state.sp}SP）。`, "log-warn");
     return;
   }
 
-  if (state.sp < node.cost) return;
-
-  for (const id of state.unlockedSkills) {
-    const other = SKILL_NODES.find(x => x.id === id);
-    if (other && node.group && other.group === node.group) {
-      logMsg(`排他選択「${other.name}」と競合（解除して切替可能）`, "log-warn");
-      return;
-    }
-  }
-
   state.sp -= node.cost;
-  state.unlockedSkills.add(skillId);
+  state.unlockedSkills.add(node.id);
   const st = getComputedStats();
-  if (node.hp) state.player.hp = Math.min(st.maxHp, state.player.hp + node.hp);
-  logMsg(`スキル習得: ${node.name}`, "log-sys");
+  if (node.bonuses && node.bonuses.hp) {
+    state.player.hp = Math.min(st.maxHp, state.player.hp + node.bonuses.hp);
+  }
+  logMsg(`✦ スキル習得「${node.name}」(-${node.cost}SP / ${node.desc})`, "log-rare");
   renderUI();
+}
+
+function setViewMode(mode) {
+  state.viewMode = mode;
+  document.getElementById("tabWorld").className = `tab-btn ${mode === "world" ? "active" : ""}`;
+  document.getElementById("tabSkill").className = `tab-btn ${mode === "skill" ? "active" : ""}`;
+  canvas.style.cursor = mode === "skill" ? "grab" : "crosshair";
+  renderUI();
+}
+
+function openStatusMenuModal() {
+  const st = getComputedStats();
+  const eq = state.equipped;
+  const afText = eq && eq.affixes.length > 0 ? eq.affixes.map(a => `${a.key}+${a.val}`).join(" / ") : "追加OPなし";
+  const eqHtml = eq
+    ? `<div style="margin-bottom:10px;"><strong style="color:#fde68a;">■ 現在の装備</strong><br><span class="rarity-${eq.rarity}">[${eq.rarity}] ${eq.name}</span>（基準ATK ${eq.baseAtk} / 付与: ${afText}）<br>固有モーション: ${st.wType.motionLabel} ／ 武器技: ${st.wType.skillName}</div>`
+    : `<div style="margin-bottom:10px;"><strong style="color:#fde68a;">■ 現在の装備</strong><br>なし</div>`;
+
+  const unlockedList = [...state.unlockedSkills]
+    .map(id => SKILL_MAP.nodes.find(n => n.id === id))
+    .filter(Boolean);
+
+  const skillsHtml = unlockedList.length > 0
+    ? unlockedList.map(n => `<div>・<strong style="color:#86efac;">${n.name}</strong>（Ring ${n.ring}）: ${n.desc}</div>`).join("")
+    : `<div>まだ習得スキルはありません</div>`;
+
+  document.getElementById("statusMenuContent").innerHTML =
+    `${eqHtml}<div><strong style="color:#93c5fd;">■ 習得済みスキル（${unlockedList.length}個 / 残りSP: ${state.sp}）</strong><br>${skillsHtml}</div>`;
+  document.getElementById("statusMenuModal").style.display = "flex";
+}
+
+function closeStatusMenuModal() {
+  document.getElementById("statusMenuModal").style.display = "none";
 }
 
 function openStoryModal() {
@@ -1030,11 +1249,36 @@ function renderUI() {
   document.getElementById("uiQuestTitle").textContent = ch.title;
   document.getElementById("uiQuestDesc").textContent = `${ch.shortDesc} (討伐:${state.kills}/${ch.ch === 4 ? "∞" : ch.targetKills})`;
 
-  const cdReady = state.player.weaponSkillCooldown <= 0;
-  document.getElementById("uiWeaponSkill").textContent = cdReady
-    ? `${st.wType.skillName} [OK]`
-    : `${st.wType.skillName} (${state.player.weaponSkillCooldown.toFixed(1)}s)`;
-  document.getElementById("uiMoveStyle").textContent = st.wType.motionLabel;
+  const spBadge = document.getElementById("spBadge");
+  const tabSpBadge = document.getElementById("tabSpBadge");
+  spBadge.textContent = `SP: ${state.sp}`;
+  tabSpBadge.textContent = `SP: ${state.sp}`;
+  if (state.sp > 0) {
+    spBadge.className = "pill sp-hot";
+    tabSpBadge.className = "pill sp-hot";
+  } else {
+    spBadge.className = "pill";
+    tabSpBadge.className = "pill";
+  }
+
+  document.getElementById("uiLv").textContent = state.lv;
+  document.getElementById("uiGold").textContent = state.gold;
+  document.getElementById("uiDist").textContent = `${getDistanceFromCamp(state.player.x, state.player.y)}m`;
+  document.getElementById("uiRecLv").textContent = `Lv.${recLv}`;
+  document.getElementById("uiFitLabel").textContent = fit.text;
+  document.getElementById("uiFitLabel").style.color = fit.color;
+  document.getElementById("uiAtk").textContent = st.atk;
+  document.getElementById("uiDef").textContent = st.def;
+  document.getElementById("uiCrit").textContent = `${st.crit}%`;
+  document.getElementById("uiLuck").textContent = st.luck;
+
+  const hpPct = Math.max(0, Math.min(100, (state.player.hp / st.maxHp) * 100));
+  document.getElementById("uiHpText").textContent = `${Math.max(0, Math.ceil(state.player.hp))}/${st.maxHp}`;
+  document.getElementById("uiHpBar").style.width = `${hpPct}%`;
+
+  const xpPct = Math.max(0, Math.min(100, (state.xp / state.nextXp) * 100));
+  document.getElementById("uiXpText").textContent = `${state.xp}/${state.nextXp}`;
+  document.getElementById("uiXpBar").style.width = `${xpPct}%`;
 
   const mirrorBadge = document.getElementById("uiMirrorBadge");
   const btnUse = document.getElementById("btnReturnUse");
@@ -1056,49 +1300,31 @@ function renderUI() {
     btnCraft.disabled = false;
   }
 
-  document.getElementById("spBadge").textContent = `SP: ${state.sp}`;
-  document.getElementById("uiLv").textContent = state.lv;
-  document.getElementById("uiGold").textContent = state.gold;
-  document.getElementById("uiDist").textContent = `${getDistanceFromCamp(state.player.x, state.player.y)}m`;
-  document.getElementById("uiRecLv").textContent = `Lv.${recLv}`;
-  document.getElementById("uiFitLabel").textContent = fit.text;
-  document.getElementById("uiFitLabel").style.color = fit.color;
-  document.getElementById("uiAtk").textContent = st.atk;
-  document.getElementById("uiDef").textContent = st.def;
-  document.getElementById("uiCrit").textContent = `${st.crit}%`;
-  document.getElementById("uiLuck").textContent = st.luck;
+  // 選択中スキルノードインスペクタ
+  const sel = SKILL_MAP.nodes.find(n => n.id === state.selectedSkillId) || SKILL_MAP.nodes[0];
+  const insp = document.getElementById("selectedSkillInspector");
+  if (sel) {
+    const owned = state.unlockedSkills.has(sel.id);
+    const reachable = isSkillReachable(sel.id);
+    const canAlloc = !owned && reachable && state.sp >= sel.cost;
+    let statusTxt = owned
+      ? `<span style="color:#4ade80;font-weight:bold;">習得済み</span>`
+      : reachable
+        ? `<span style="color:#fde68a;font-weight:bold;">習得可能（必要: ${sel.cost}SP）</span>`
+        : `<span style="color:#94a3b8;">未接続（手前のノードを習得すると開放 / 必要: ${sel.cost}SP）</span>`;
 
-  const hpPct = Math.max(0, Math.min(100, (state.player.hp / st.maxHp) * 100));
-  document.getElementById("uiHpText").textContent = `${Math.max(0, Math.ceil(state.player.hp))}/${st.maxHp}`;
-  document.getElementById("uiHpBar").style.width = `${hpPct}%`;
-
-  const xpPct = Math.max(0, Math.min(100, (state.xp / state.nextXp) * 100));
-  document.getElementById("uiXpText").textContent = `${state.xp}/${state.nextXp}`;
-  document.getElementById("uiXpBar").style.width = `${xpPct}%`;
-
-  const eq = state.equipped;
-  if (eq) {
-    const afText = eq.affixes.map(a => `${a.key}+${a.val}`).join(" / ");
-    const brk = eq.durability <= 0 ? " [破損!]" : "";
-    document.getElementById("uiWeapon").innerHTML =
-      `<span class="rarity-${eq.rarity}">[${eq.rarity}] ${eq.name}</span> 耐${eq.durability}/${eq.maxDur}${brk} <span style="color:#8ea1c4">(${afText || "OPなし"})</span>`;
+    insp.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <strong style="color:#fff;font-size:12px;">${sel.name}</strong>
+        <span class="pill">第${sel.ring}リング</span>
+      </div>
+      <div style="color:#cbd5e1;margin-bottom:4px;">${sel.desc}</div>
+      <div style="margin-bottom:6px;">${statusTxt}</div>
+      <button class="mini-btn accent" ${canAlloc ? "" : "disabled"} onclick="allocateSelectedSkill()">
+        ${owned ? "習得済み" : (canAlloc ? `${sel.cost}SP を割り振る` : "SP不足 または 未接続")}
+      </button>
+    `;
   }
-
-  const sList = document.getElementById("skillList");
-  sList.innerHTML = "";
-  SKILL_NODES.forEach((n, sIdx) => {
-    const active = state.unlockedSkills.has(n.id);
-    const conflict = !active && [...state.unlockedSkills].some(id => {
-      const o = SKILL_NODES.find(x => x.id === id);
-      return o && n.group && o.group === n.group;
-    });
-    const btn = document.createElement("button");
-    btn.className = `skill-btn ${active ? "active" : ""}`;
-    btn.disabled = !active && (state.sp < n.cost || conflict);
-    btn.innerHTML = `<div><strong>[F${sIdx + 1}] ${n.name}</strong> <span class="pill">${n.group}</span><div style="color:#94a3b8;font-size:10px;">${n.desc}</div></div><span>${active ? "解除" : n.cost + "SP"}</span>`;
-    btn.onclick = () => toggleSkill(n.id);
-    sList.appendChild(btn);
-  });
 
   const iList = document.getElementById("invList");
   iList.innerHTML = "";
@@ -1110,7 +1336,7 @@ function renderUI() {
       row.className = "item-row";
       const af = it.affixes.map(a => `${a.key}+${a.val}`).join(",");
       const hk = idx < 5 ? `[${idx + 1}] ` : "";
-      row.innerHTML = `<div><span class="rarity-${it.rarity}">${hk}[${it.rarity}] ${it.name}</span> (ATK${it.baseAtk} 耐${it.maxDur}) <span style="color:#94a3b8">${af}</span></div>`;
+      row.innerHTML = `<div><span class="rarity-${it.rarity}">${hk}[${it.rarity}] ${it.name}</span> (ATK${it.baseAtk}) <span style="color:#94a3b8">${af}</span></div>`;
       const b = document.createElement("button");
       b.className = "mini-btn";
       b.textContent = "装備";
@@ -1126,15 +1352,22 @@ function loop(now) {
   const rawDt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
-  if (state.hitstopTimer > 0) {
-    state.hitstopTimer -= rawDt;
-    draw();
-    requestAnimationFrame(loop);
-    return;
+  if (state.viewMode === "world") {
+    if (state.hitstopTimer > 0) {
+      state.hitstopTimer -= rawDt;
+      drawWorld();
+      requestAnimationFrame(loop);
+      return;
+    }
+    updateWorld(rawDt);
   }
 
-  update(rawDt);
-  draw();
+  if (state.viewMode === "skill") {
+    drawSkillMap();
+  } else {
+    drawWorld();
+  }
+
   if (now - state.lastUiSync > 90) {
     state.lastUiSync = now;
     renderUI();
@@ -1142,7 +1375,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
-function update(dt) {
+function updateWorld(dt) {
   const p = state.player;
   const st = getComputedStats();
 
@@ -1517,7 +1750,7 @@ function drawMinimap() {
   ctx.restore();
 }
 
-function draw() {
+function drawWorld() {
   ctx.save();
   if (state.screenShake > 0) {
     ctx.translate((Math.random() - 0.5) * state.screenShake, (Math.random() - 0.5) * state.screenShake);
@@ -1637,8 +1870,137 @@ function draw() {
   drawMinimap();
 }
 
+function skillWorldToScreen(wx, wy) {
+  return {
+    x: canvas.width / 2 + (wx - state.skillCam.x) * state.skillCam.zoom,
+    y: canvas.height / 2 + (wy - state.skillCam.y) * state.skillCam.zoom
+  };
+}
+
+function skillScreenToWorld(sx, sy) {
+  return {
+    x: state.skillCam.x + (sx - canvas.width / 2) / state.skillCam.zoom,
+    y: state.skillCam.y + (sy - canvas.height / 2) / state.skillCam.zoom
+  };
+}
+
+function drawSkillMap() {
+  ctx.save();
+  ctx.fillStyle = "#0d121c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.scale(state.skillCam.zoom, state.skillCam.zoom);
+  ctx.translate(-state.skillCam.x, -state.skillCam.y);
+
+  // 放射状ガイド＆同心円リング
+  for (const r of [130, 255, 385, 510]) {
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  for (let a = 0; a < 360; a += 30) {
+    const rad = (a * Math.PI) / 180;
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(rad) * 540, Math.sin(rad) * 540);
+    ctx.stroke();
+  }
+
+  // セクターラベル
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillStyle = "rgba(251, 191, 36, 0.45)";
+  ctx.fillText("剛撃・会心", 310, -240);
+  ctx.fillStyle = "rgba(52, 211, 153, 0.45)";
+  ctx.fillText("疾風・連撃", 240, 290);
+  ctx.fillStyle = "rgba(96, 165, 250, 0.45)";
+  ctx.fillText("鉄壁・生存", -360, 290);
+  ctx.fillStyle = "rgba(192, 132, 252, 0.45)";
+  ctx.fillText("銀狐・幸運", -360, -240);
+
+  // エッジ描画
+  const nodeMap = new Map(SKILL_MAP.nodes.map(n => [n.id, n]));
+  for (const [aId, bId] of SKILL_MAP.edges) {
+    const a = nodeMap.get(aId);
+    const b = nodeMap.get(bId);
+    if (!a || !b) continue;
+    const bothOwned = state.unlockedSkills.has(aId) && state.unlockedSkills.has(bId);
+    const activeLink = (state.unlockedSkills.has(aId) && isSkillReachable(bId)) ||
+                       (state.unlockedSkills.has(bId) && isSkillReachable(aId));
+    ctx.strokeStyle = bothOwned ? "#4ade80" : (activeLink ? "#fbbf24" : "#334155");
+    ctx.lineWidth = bothOwned ? 3.5 : (activeLink ? 2.5 : 1.5);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  }
+
+  // ノード描画
+  for (const n of SKILL_MAP.nodes) {
+    const owned = state.unlockedSkills.has(n.id);
+    const reachable = isSkillReachable(n.id);
+    const selected = state.selectedSkillId === n.id;
+    const r = n.ring === 0 ? 24 : (n.ring >= 3 ? 19 : 17);
+
+    if (selected) {
+      ctx.strokeStyle = "#fef08a";
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r + 6, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = owned ? "#166534" : (reachable ? "#1e3a5f" : "#1e2433");
+    ctx.strokeStyle = owned ? "#4ade80" : (reachable ? "#60a5fa" : "#475569");
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = owned ? "#dcfce7" : (reachable ? "#e0f2fe" : "#94a3b8");
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText(n.name, n.x - 28, n.y + r + 14);
+  }
+
+  ctx.restore();
+
+  // 左上HUD（ドラッグ操作案内＆SP表示）
+  ctx.save();
+  ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+  ctx.fillRect(12, 12, 340, 44);
+  ctx.strokeStyle = "#3b4766";
+  ctx.strokeRect(12, 12, 340, 44);
+  ctx.fillStyle = "#fde68a";
+  ctx.font = "bold 12px sans-serif";
+  ctx.fillText(`円形スキルマップ（所持SP: ${state.sp}） — ノードをクリックで選択`, 22, 30);
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "10px sans-serif";
+  ctx.fillText("ドラッグでパン移動 / ホイールで拡大縮小 / Gキーで探索復帰", 22, 46);
+  ctx.restore();
+}
+
 window.addEventListener("keydown", e => {
   state.keys[e.code] = true;
+  if (e.code === "KeyG") {
+    setViewMode(state.viewMode === "skill" ? "world" : "skill");
+    return;
+  }
+  if (e.code === "KeyC") {
+    openStatusMenuModal();
+    return;
+  }
+  if (e.code === "KeyM") {
+    openStoryModal();
+    return;
+  }
+  if (state.viewMode !== "world") return;
+
   if (e.code === "Space" || e.code === "KeyZ" || e.code === "KeyJ") { e.preventDefault(); performAttack(); }
   if (e.code === "KeyE" || e.code === "KeyX" || e.code === "KeyK") { e.preventDefault(); performWeaponSkill(); }
   if (e.code === "Tab") { e.preventDefault(); cycleEquipNext(); }
@@ -1646,29 +2008,52 @@ window.addEventListener("keydown", e => {
     const idx = Number(e.code.replace("Digit", "")) - 1;
     if (idx < state.inventory.length) equipItem(idx);
   }
-  if (["F1", "F2", "F3", "F4", "F5"].includes(e.code)) {
-    e.preventDefault();
-    const sIdx = Number(e.code.replace("F", "")) - 1;
-    if (SKILL_NODES[sIdx]) toggleSkill(SKILL_NODES[sIdx].id);
-  }
   if (e.code === "KeyR") { useReturnItem(); }
-  if (e.code === "KeyH") { repairEquipped(); }
-  if (e.code === "KeyM") { openStoryModal(); }
   if ((e.code === "ShiftLeft" || e.code === "ShiftRight") && state.player.dashCooldown <= 0) {
     state.player.dashTimer = 0.14;
     state.player.dashCooldown = 0.65;
   }
 });
+
 window.addEventListener("keyup", e => { state.keys[e.code] = false; });
+
 canvas.addEventListener("contextmenu", e => {
   e.preventDefault();
-  performWeaponSkill();
+  if (state.viewMode === "world") performWeaponSkill();
 });
+
+canvas.addEventListener("wheel", e => {
+  if (state.viewMode !== "skill") return;
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.12 : 0.89;
+  state.skillCam.zoom = Math.max(0.45, Math.min(1.85, state.skillCam.zoom * factor));
+}, { passive: false });
+
 canvas.addEventListener("mousedown", e => {
-  if (e.button !== 0) return;
   const rect = canvas.getBoundingClientRect();
-  const wx = (e.clientX - rect.left) * (canvas.width / rect.width) + state.camera.x;
-  const wy = (e.clientY - rect.top) * (canvas.height / rect.height) + state.camera.y;
+  const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const cy = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+  if (state.viewMode === "skill") {
+    state.isDraggingSkillMap = true;
+    state.dragStart = { x: e.clientX, y: e.clientY };
+    state.dragMoved = false;
+
+    const wPos = skillScreenToWorld(cx, cy);
+    for (const n of SKILL_MAP.nodes) {
+      const hitR = (n.ring === 0 ? 28 : 24) / Math.max(0.7, state.skillCam.zoom);
+      if (Math.hypot(wPos.x - n.x, wPos.y - n.y) <= hitR) {
+        state.selectedSkillId = n.id;
+        renderUI();
+        break;
+      }
+    }
+    return;
+  }
+
+  if (e.button !== 0) return;
+  const wx = cx + state.camera.x;
+  const wy = cy + state.camera.y;
   const dx = wx - state.player.x;
   const dy = wy - state.player.y;
   const len = Math.hypot(dx, dy);
@@ -1680,10 +2065,29 @@ canvas.addEventListener("mousedown", e => {
   performAttack();
 });
 
+window.addEventListener("mousemove", e => {
+  if (!state.isDraggingSkillMap || state.viewMode !== "skill") return;
+  const dx = e.clientX - state.dragStart.x;
+  const dy = e.clientY - state.dragStart.y;
+  if (Math.hypot(dx, dy) > 3) state.dragMoved = true;
+  state.dragStart = { x: e.clientX, y: e.clientY };
+  const scaleX = canvas.width / Math.max(1, canvas.getBoundingClientRect().width);
+  const scaleY = canvas.height / Math.max(1, canvas.getBoundingClientRect().height);
+  state.skillCam.x -= (dx * scaleX) / state.skillCam.zoom;
+  state.skillCam.y -= (dy * scaleY) / state.skillCam.zoom;
+  const maxPan = 420;
+  state.skillCam.x = Math.max(-maxPan, Math.min(maxPan, state.skillCam.x));
+  state.skillCam.y = Math.max(-maxPan, Math.min(maxPan, state.skillCam.y));
+});
+
+window.addEventListener("mouseup", () => {
+  state.isDraggingSkillMap = false;
+});
+
 state.equipped = rollItem(1, 5, "sword");
 state.equipped.name = "【見習いの】直剣";
 populateWorldEnemies();
-logMsg("v00.06起動！キーボードだけで移動(WASD/矢印)・攻撃(Space/Z/J)・武器技(E/X/K)・装備(1-5/Tab)・スキル(F1-F5)が可能", "log-sys");
+logMsg("v00.07起動！耐久度廃止・円形スキルマップ(Gキー)・現在の装備/スキルメニュー(Cキー)を追加", "log-sys");
 renderUI();
 requestAnimationFrame(loop);
 </script>
