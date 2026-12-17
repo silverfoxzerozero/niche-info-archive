@@ -74,42 +74,42 @@ title: "文字だけ要点ダイジェスト試作｜銀狐の書庫"
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#13 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203840-7291311726845804.html">【Salt and Sacrifice】心臓部のボス不具合修正と快適な操作環境の改善</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-204333-4543833176605603.html">【Soul&#39;s Remnant】収集や演奏がもっと快適になる修正と機能改善まとめ</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#14 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203323-7558145049831312.html">【Salt and Sacrifice】武器挙動やスタミナ調整でビルド構築と協力プレイが快適になるパッチ2.0.0.1変更点まとめ</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203840-7291311726845804.html">【Salt and Sacrifice】心臓部のボス不具合修正と快適な操作環境の改善</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#15 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203315-3153638369984575.html">【Soul&#39;s Remnant】ホリデー限定イベント開催と報酬活用法</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203323-7558145049831312.html">【Salt and Sacrifice】武器挙動やスタミナ調整でビルド構築と協力プレイが快適になるパッチ2.0.0.1変更点まとめ</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#16 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203108-7232741629512502.html">【Salt and Sacrifice】武器の挙動やマルチ仕様の調整で広がる快適なメイジ狩り</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203315-3153638369984575.html">【Soul&#39;s Remnant】ホリデー限定イベント開催と報酬活用法</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#17 | 2026-12-16 | ゲームアプデ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203048-3153638369987028.html">【Soul&#39;s Remnant】期間限定の冬イベントが開催！雪の結晶を集めて育成効率をアップさせよう</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203108-7232741629512502.html">【Salt and Sacrifice】武器の挙動やマルチ仕様の調整で広がる快適なメイジ狩り</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#18 | 2026-12-16 | ゲームアプデ</div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-203048-3153638369987028.html">【Soul&#39;s Remnant】期間限定の冬イベントが開催！雪の結晶を集めて育成効率をアップさせよう</a></div>
+ <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
+ </div>
+<div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
+ <div style="font-size:0.78rem;color:#94a3b8;">#19 | 2026-12-16 | ゲームアプデ</div>
  <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/game/20261216-193226-5672383014307807.html">【Core Keeper】MODセキュリティ強化とクラフト消費不具合の修正</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 <div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
- <div style="font-size:0.78rem;color:#94a3b8;">#19 | 2026-12-16 | OSS・インフラ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/oss/20261216-182755-tory42408804v381.html">【Traefik】CVE脆弱性修正とクロスプロバイダー参照拒否の適用</a></div>
- <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
- </div>
-<div style="padding:14px 16px;border-bottom:1px solid #334155;font-size:0.9rem;line-height:1.75;color:#e2e8f0;">
  <div style="font-size:0.78rem;color:#94a3b8;">#20 | 2026-12-16 | OSS・インフラ</div>
- <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/oss/20261216-151134-ry42408804v21166.html">【Traefik】サーバトランスポートのTLSオプション追加による設定仕様変更</a></div>
+ <div style="font-weight:700;color:#fff;margin:2px 0 4px;"><a href="/niche-info-archive/oss/20261216-182755-tory42408804v381.html">【Traefik】CVE脆弱性修正とクロスプロバイダー参照拒否の適用</a></div>
  <div style="font-size:0.82rem;color:#cbd5e1;">動画や装飾を省いたテキスト要点ダイジェスト（リンク先で比較表・考察・先回りメモを確認可能）</div>
  </div>
 </div>
