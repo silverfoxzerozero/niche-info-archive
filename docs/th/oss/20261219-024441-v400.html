@@ -1,0 +1,132 @@
+<style data-ginko-warmth="true">[data-atmosphere="lounge-glow"] { background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.24), rgba(120, 53, 15, 0.28) 65%, rgba(28, 25, 23, 0.88) 100%) !important; border-color: rgba(251, 191, 36, 0.48) !important; }[data-atmosphere="welcome-lounge"] { background: linear-gradient(145deg, rgba(69, 26, 3, 0.58) 0%, rgba(28, 25, 23, 0.92) 100%) !important; border-color: rgba(251, 191, 36, 0.48) !important; }.index-card { background: rgba(38, 29, 24, 0.82) !important; border: 1px solid rgba(251, 191, 36, 0.25) !important; border-radius: 14px !important; transition: transform 0.2s ease, border-color 0.2s ease; }.index-card:hover { border-color: rgba(251, 191, 36, 0.65) !important; transform: translateY(-2px); }.index-card h3 a { color: #fef3c7 !important; }</style>
+---
+lang: th
+layout: default
+title: "【Immich】การปล่อยเวอร์ชันหลัก v4.0.0 และขั้นตอนการอัปเกรด PostgreSQL"
+date: 2026-12-19
+---
+<!-- TEMPLATE_V3 -->
+<nav class="breadcrumb">
+  <a href="/niche-info-archive/">書庫一覧</a> &rsaquo; <span class="badge badge-oss">🛠️ OSS・インフラ</span> &rsaquo; <span>2026-12-19</span>
+</nav>
+
+<article class="article-card">
+  <header class="article-header">
+    <div class="meta-row">
+      <span class="badge badge-oss">🛠️ OSS・インフラ</span>
+      <span class="impact-pill">影響度: ★★★★☆（การเปลี่ยนแปลงที่มีผลกระทบ / มีขั้นตอนที่ต้องทำ）</span>
+      <time datetime="2026-12-19">覚書日: 2026-12-19</time>
+      <button type="button" id="bookmark-toggle-btn" class="bookmark-toggle-btn" aria-pressed="false">☆ この記事にしおりを挟む</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">Impact Level</span>
+        <span class="status-value highlight">★★★★☆ / การเปลี่ยนแปลงที่มีผลกระทบ / มีขั้นตอนที่ต้องทำ</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Curated Date</span>
+        <span class="status-value">2026-12-19</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Action Time</span>
+        <span id="reading-time-badge" class="status-value">⏱ 読了目安 約3分</span>
+      </div>
+    </div>
+    <h1>【Immich】การปล่อยเวอร์ชันหลัก v4.0.0 และขั้นตอนการอัปเกรด PostgreSQL</h1>
+    <div class="hero-gradient-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155;"><span>🛠️</span><span>【Immich】การปล่อยเวอร์ชันหลัก v4.0.0 และขั้นตอนการอัปเกรด PostgreSQL</span></div>
+  </header>
+
+  <nav class="quick-jump-bar" aria-label="記事内ジャンプ">
+    <a href="#sec-summary">⚡ 要点</a>
+    <a href="#sec-table">📊 比較表</a>
+    <a href="#sec-insight">🦊 銀狐の考察</a>
+    <a href="#sec-actions">🧭 先回りメモ</a>
+  </nav>
+
+  <section class="target-box">
+    <div class="target-title">🎯 今回の更新を確認しておきたい人</div>
+    <ul class="target-list">
+      <li>ผู้ดูแลเซิร์ฟเวอร์ภายในบ้านที่ใช้งาน Immich ด้วย Docker</li>
+<li>ผู้ที่ต้องการเตรียมพร้อมสำหรับการอัปเกรด PostgreSQL และการเปลี่ยนแปลงการตั้งค่าแคช</li>
+<li>ผู้ที่ต้องการทดลองใช้ระบบสำรองข้อมูลภายนอกและฟีเจอร์ใหม่ (Passkeys, การแจ้งเตือน Apprise ฯลฯ)</li>
+    </ul>
+  </section>
+
+  <section id="sec-summary" class="summary-box">
+    <h2>⚡ 3行要点サマリー</h2>
+    <ul>
+      <li>มีการปล่อยเวอร์ชันหลัก v4.0.0 และมีเส้นทางการย้ายไปยัง PostgreSQL เวอร์ชันใหม่ (pg19) ให้</li>
+<li>มีการเปลี่ยนข้อกำหนดให้แนะนำการเมาท์วอลיום `/cache` ไปยังคอนเทนเนอร์ immich-server</li>
+<li>เพิ่มฟีเจอร์ใหม่ เช่น FUTO Backups (Public Beta), การยืนยันตัวตนด้วย Passkeys, การแจ้งเตือน Apprise, และการตั้งค่าระบบผ่านตัวแปรสภาพแวดล้อม</li>
+    </ul>
+  </section>
+
+  <section id="sec-table" class="section-block">
+    <h2>📊 変更点・スペック比較一覧（Before / After）</h2>
+    <div class="table-scroll-wrap table-responsive">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目・対象</th>
+            <th>変更前 / 基準条件</th>
+            <th>変更後 / 今回内容</th>
+            <th>影響・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>อิมเมจ PostgreSQL</strong></td><td class="col-old">postgres:14-vectorchord0.4.3-pgvectors0.2.0</td><td class="col-new">postgres:19-vectorchord1.5.0-upgrade</td><td>จำเป็นต้องเขียนทับอิมเมจ DB ใน docker-compose.yml และทำการไมเกรต DB</td></tr>
+<tr><td><strong>วอลיום immich-server</strong></td><td class="col-old">ไม่มีการเมาท์ไดเรกทอรีแคช</td><td class="col-new">แนะนำให้เพิ่มการเมาท์ - ./cache:/cache</td><td>จำเป็นต้องจัดสรรพื้นที่แคชภายในเครื่องสำหรับคอนเทนเนอร์เซิร์ฟเวอร์</td></tr>
+<tr><td><strong>IMMICH_VERSION</strong></td><td class="col-old">v3</td><td class="col-new">v4</td><td>จำเป็นต้องเขียนทับการระบุเวอร์ชันในไฟล์ .env</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-insight" class="insight-callout">
+    <div class="insight-callout-header">
+      <span class="insight-badge">CURATOR'S INSIGHT</span>
+      <h2>🦊 銀狐の考察</h2>
+    </div>
+    <div class="insight-body" data-plain-format="auto">
+      [สรุปใน 3 บรรทัด]<br>การอัปเดต v4.0.0 นี้เป็นการอัปเดตครั้งใหญ่ที่รอคอยมานาน ซึ่งรวมถึงการเปลี่ยนแปลงที่สำคัญ เช่น การอัปเกรด PostgreSQL และการเพิ่มไดเรกทอรีแคช<br>สภาพแวดล้อมของฉันก็จำเป็นต้องมีการเตรียมตัวล่วงหน้า เช่น การเขียนทับอิมเมจ DB และการเพิ่มวอลיוםเช่นกัน การดำเนินการตามขั้นตอนอย่างรอบคอบจะช่วยให้การทำงานมีความเสถียรต่อเนื่อง<br>ฟีเจอร์ใหม่อย่าง Passkeys และการแจ้งเตือน Apprise นั้นใช้งานได้จริง และรู้สึกได้ทันทีว่าความสะดวกสบายของเซิร์ฟเวอร์ภายในบ้านดีขึ้นอีกขั้น<br><br>[ขั้นตอนการดำเนินการ]<br>ขั้นตอนที่ 1: เปลี่ยน IMMICH_VERSION ในไฟล์ .env จาก v3 เป็น v4<br>เปิดไฟล์ docker-compose.yml เปลี่ยนอิมเมจ PostgreSQL เป็นอิมเมจใหม่สำหรับ pg19 และเพิ่มวอลיום ./cache ลงใน immich-server<br>ขั้นตอนที่ 2: รันคำสั่ง `docker compose pull` ในสภาพแวดล้อมปัจจุบันเพื่อดึงอิมเมจล่าสุดมาเตรียมไว้ล่วงหน้า<br>ขั้นตอนที่ 3: รันคำสั่ง `docker compose up -d` และตรวจสอบว่าการเริ่มทำงานของคอนเทนเนอร์และการไมเกรตฐานข้อมูลเสร็จสิ้นสมบูรณ์ด้วยดี<br><br>[บันทึกการตรวจสอบและลำดับความสำคัญ]<br>1. เนื่องจากขอบเขตผลกระทบของการเปลี่ยนแปลงเวอร์ชัน PostgreSQL แตกต่างกันไปตามสภาพแวดล้อม โปรดสำรองข้อมูลฐานข้อมูล (Database Dump) ด้วยคำสั่ง docker exec ฯลฯ ก่อนเริ่มงานเสมอ<br>2. เมื่อตรวจสอบความแตกต่างของไฟล์ docker-compose.yml โปรดระวังอย่าให้ตัวแปรสภาพแวดล้อมหรือเส้นทางการเมาท์วอลיוםที่มีอยู่ถูกเขียนทับ<br>3. หลังจากอัปเดตแล้ว ให้ทำการทดสอบการทำงานเบื้องต้นเพื่อให้แน่ใจว่าวิธีการยืนยันตัวตนแบบใหม่ (เช่น Passkeys) และการตั้งค่าการแจ้งเตือน (Apprise) ทำงานได้อย่างปกติเมื่อเข้าใช้งานจากแอปพลิเคชันมือถือหรือเว็บไคลเอนต์
+    </div>
+  </section>
+
+  <section id="sec-actions" class="action-timeline-box"><h2>🧭 先回りメモ</h2><ul class="action-checklist"><li><div class="action-step-title">1. การสำรองข้อมูล PostgreSQL ล่วงหน้า</div><div class="action-step-desc">เพื่อเตรียมรับมือกับปัญหาการย้ายไปยัง pg19 โปรดสำรองข้อมูลฐานข้อมูล (pg_dump) ให้เรียบร้อยก่อนเริ่มดำเนินการ</div></li>
+<li><div class="action-step-title">2. ตรวจสอบความแตกต่างของ docker-compose.yml และ .env</div><div class="action-step-desc">ตรวจสอบว่ามีการระบุเวอร์ชัน (เปลี่ยนเป็น v4) การแทนที่แท็กอิมเมจ DB และไม่มีการลืมเพิ่มวอลיום ./cache หรือไม่</div></li>
+<li><div class="action-step-title">3. ตรวจสอบความเข้ากันได้ของเวอร์ชันแอปพลิเคชันมือถือ</div><div class="action-step-desc">หลังจากอัปเดตฝั่งเซิร์ฟเวอร์เป็น v4 แล้ว ให้ทดสอบว่าแอปพลิเคชันบนสมาร์ทโฟนสามารถเชื่อมต่อและซิง크ข้อมูลได้อย่างปกติหรือไม่</div></li></ul></section>
+
+  <div style="margin:14px 0;padding:12px 16px;background:rgba(125,211,252,0.07);border:1px solid rgba(125,211,252,0.3);border-radius:10px;font-size:0.88rem;">
+ 📚 <strong>この作品・ツールの基本ガイド：</strong>
+ <a href="/niche-info-archive/catalog/#immich">「Immich」の魅力・他との違い・最初の一歩を見る &rarr;</a>
+ </div>
+
+  <section class="cta-box sake-relax-box">
+    <div class="cta-badge">🥃 検証・攻略のあとの息抜き｜銀狐の酔酒と良肴</div>
+    <h3>今夜のセッション終わりに、ほっと一息つきませんか？</h3>
+    <p>コードや設定と向き合ったあと、あるいは強敵との死闘を終えた夜は、お気に入りの一杯と肴で肩の力を抜くのが一番です。書庫主・銀狐が今夜おすすめしたい「酔酒と良肴」の記録や、追跡中の作品・ツール図鑑もぜひ覗いてみてください。</p>
+    <div class="cta-buttons">
+      <a href="/niche-info-archive/sake/" class="btn-cta btn-amazon">🥃 今夜の酔酒と良肴を覗く &rarr;</a>
+      <a href="/niche-info-archive/catalog/" class="btn-cta btn-rakuten">📚 追跡作品・ツール図鑑を見る &rarr;</a>
+    </div>
+  </section>
+
+  <aside class="curator-card">
+    <div class="curator-card-main curator-flex">
+      <img src="/niche-info-archive/assets/avatar-ginko.jpg" alt="書庫主・銀狐" class="ginko-avatar" loading="lazy" onerror="window.__ginkoAvatarFallback(this)">
+      <div class="curator-info curator-flex-body">
+        <strong>書庫主・銀狐について</strong>
+        <p>インフラ基盤の構築・自宅サーバー運用を嗜むエンジニア兼ゲーム好き。一次情報のリリースノートを読み解き、実践に活かせる要点だけを温かみのある覚書として整理しています。「酔酒と良肴」では毎晩のおすすめ晩酌ペアリングも記録中。</p>
+      </div>
+    </div>
+    <a href="/niche-info-archive/sake/" class="nav-x-pill">🥃 今夜の酔酒と良肴を覗く &rarr;</a>
+  </aside>
+
+  
+
+  <footer class="source-footer">
+    <strong>公式発表・参照元：</strong>
+    <a href="https://github.com/immich-app/immich/releases/tag/v4.0.0" target="_blank" rel="noopener">https://github.com/immich-app/immich/releases/tag/v4.0.0</a>
+    <p class="editorial-note">※ 本記事は公式発表をもとに要点を整理・独自解説したものです。最新の正確な仕様・条件は必ず公式発表元をご確認ください。</p>
+  </footer>
+</article>
